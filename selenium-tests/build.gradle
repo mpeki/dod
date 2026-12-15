@@ -11,21 +11,14 @@ java {
 
 dependencies {
 
-	testImplementation platform('org.junit:junit-bom:6.0.2')
-	testImplementation 'org.junit.jupiter:junit-jupiter'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.bundles.selenium.test
 
-    testImplementation 'org.seleniumhq.selenium:selenium-java:4.40.0'
-    testImplementation 'org.seleniumhq.selenium:selenium-grid:4.40.0'
-//    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.13.4'
-    testImplementation 'commons-io:commons-io:2.21.0'
     // JavaFaker requests the Android classifier, but these tests run on the JVM.
     testImplementation(libs.faker) {
         exclude group: 'org.yaml', module: 'snakeyaml'
     }
-    testRuntimeOnly 'org.yaml:snakeyaml:2.7'
-	// https://github.com/artsok/rerunner-jupiter
-    testImplementation 'io.github.artsok:rerunner-jupiter:2.1.6'
+    testRuntimeOnly libs.snakeyaml
 }
 
 def seleniumRunMode = System.getProperty('seleniumRunMode', 'local')

@@ -1,5 +1,8 @@
 package dk.dodgame.selenium;
 
+import static dk.dodgame.selenium.helpers.AuthenticationHelper.logout;
+import static org.junit.jupiter.api.Assertions.*;
+
 import dk.dodgame.selenium.helpers.AuthenticationHelper;
 import dk.dodgame.selenium.helpers.CharacterHelper;
 import dk.dodgame.selenium.helpers.LanguageHelper;
@@ -25,9 +28,6 @@ import java.net.URL;
 import java.time.Duration;
 import java.util.logging.Level;
 
-import static dk.dodgame.selenium.helpers.AuthenticationHelper.logout;
-import static org.junit.jupiter.api.Assertions.*;
-
 @ExtendWith(ScreenshotOnFailureExtension.class)
 @Tag("integration")
 class CharacterTest {
@@ -38,7 +38,7 @@ class CharacterTest {
     private NavigationHelper navigationHelper;
     private LanguageHelper languageHelper;
 
-    private static String AGE_GROUP_OLD = "Old";
+    private static final String AGE_GROUP_OLD = "Old";
     private static final String AGE_GROUP_YOUNG = "Young";
     private static final String RACE_HUMAN = "Human";
     private static final String RACE_DWARF = "Dwarf";

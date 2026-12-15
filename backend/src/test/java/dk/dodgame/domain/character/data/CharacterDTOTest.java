@@ -468,13 +468,13 @@ class CharacterDTOTest {
 	class GetItemsInTests {
 
 		@Test
-		void returnsDefaultNoItemWhenNothingHasBeenPlaced() {
+		void returnsEmptyListWhenNothingHasBeenPlaced() {
 			CharacterDTO dto = new CharacterDTO();
 
 			List<CharacterItemDTO> items = dto.getItemsIn(BodyPartName.RIGHT_ARM);
 
-			assertEquals(1, items.size(), "RIGHT_ARM list should contain the default entry");
-			assertEquals(CharacterDTO.NO_ITEM, items.getFirst().getItemName());
+			assertTrue(dto.getWield().containsKey(BodyPartName.RIGHT_ARM));
+			assertTrue(items.isEmpty());
 		}
 
 		@Test
@@ -518,14 +518,9 @@ class CharacterDTOTest {
 		private CharacterDTO buildCharacter(int hp, int constitution) {
 			CharacterDTO dto = new CharacterDTO();
 
-			// TOTAL body-part hit-points
-			BodyPartDTO total =
-					BodyPartDTO.builder()
-							.name(BodyPartName.TOTAL)
-							.maxHP(hp)
-							.currentHP(hp)
-							.build();
-			dto.addBodyPart(total);
+			for (BodyPartName part : List.of(BodyPartName.TOTAL, BodyPartName.HEAD, BodyPartName.CHEST, BodyPartName.STOMACH)) {
+				dto.addBodyPart(BodyPartDTO.builder().name(part).maxHP(hp).currentHP(hp).build());
+			}
 
 			// Constitution base-trait
 			BaseTraitDTO con =
@@ -545,7 +540,7 @@ class CharacterDTOTest {
 		void hpReducesButStateRemainsWhenDamageIsNonLethal() {
 			CharacterDTO dto = buildCharacter(10, 5);
 
-			dto.applyDamage(3);
+			dto.applyDamage(BodyPartName.CHEST, 3);
 
 			assertEquals(7, dto.getBodyParts().get(BodyPartName.TOTAL).getCurrentHP());
 			assertEquals(CharacterState.IN_PLAY, dto.getState());
@@ -555,7 +550,7 @@ class CharacterDTOTest {
 		void reachingZeroHpSetsStateToIncapacitated() {
 			CharacterDTO dto = buildCharacter(10, 5);
 
-			dto.applyDamage(10);
+			dto.applyDamage(BodyPartName.CHEST,10);
 
 			assertEquals(0, dto.getBodyParts().get(BodyPartName.TOTAL).getCurrentHP());
 			assertEquals(CharacterState.INCAPACITATED, dto.getState());
@@ -565,17 +560,17 @@ class CharacterDTOTest {
 		void negativeHpAboveMinusConstitutionKeepsIncapacitatedState() {
 			CharacterDTO dto = buildCharacter(10, 5);
 
-			dto.applyDamage(12); // HP becomes −2 (-2 > −5)
+			dto.applyDamage(BodyPartName.CHEST, 12); // HP becomes −2 (-2 > −5)
 
 			assertEquals(-2, dto.getBodyParts().get(BodyPartName.TOTAL).getCurrentHP());
 			assertEquals(CharacterState.INCAPACITATED, dto.getState());
 		}
 
 		@Test
-		void hpAtOrBelowMinusConstitutionSetsStateToDead() {
+		void hpBelowMinusConstitutionSetsStateToDead() {
 			CharacterDTO dto = buildCharacter(10, 5);
 
-			dto.applyDamage(20); // HP becomes −10 (-10 ≤ −5) → DEAD
+			dto.applyDamage(BodyPartName.CHEST,20); // HP becomes −10 (-10 ≤ −5) → DEAD
 
 			assertEquals(-10, dto.getBodyParts().get(BodyPartName.TOTAL).getCurrentHP());
 			assertEquals(CharacterState.DEAD, dto.getState());
