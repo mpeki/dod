@@ -14,10 +14,6 @@ plugins {
 
 group = 'dk.dodgame'
 
-ext {
-	set('snippetsDir', file("build/generated-snippets"))
-}
-
 allprojects {
 	repositories {
 		mavenLocal()

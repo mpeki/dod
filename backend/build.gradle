@@ -14,15 +14,12 @@ java {
 }
 
 
-configurations {
-    asciidoctorExt
-}
+def snippetsDir = file("build/generated-snippets")
 
 dependencies {
-
-    asciidoctorExt 'org.springframework.restdocs:spring-restdocs-asciidoctor'
-
     implementation libs.bundles.boot.starters
+    // Keep the existing Jackson 2 serializers and deserializers during the Boot 4 migration.
+    implementation 'org.springframework.boot:spring-boot-jackson2'
 
     // https://mvnrepository.com/artifact/io.awspring.cloud/spring-cloud-aws-starter-secrets-manager
 //    implementation 'io.awspring.cloud:spring-cloud-aws-starter-secrets-manager:3.3.1'
@@ -50,6 +47,10 @@ dependencies {
         exclude group: 'junit', module: 'junit'
     }
 
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-restclient'
     testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
 
     testImplementation(libs.bundles.test) {
@@ -104,7 +105,7 @@ tasks.withType(JavaCompile).configureEach {
 
 task createSnippetsDir {
     doLast {
-        file("build/generated-snippets").mkdirs()
+        snippetsDir.mkdirs()
     }
 }
 
@@ -132,8 +133,8 @@ test {
 
 asciidoctor {
     inputs.dir snippetsDir
-    outputDir = file('build/classes/java/main/static')
-    configurations "asciidoctorExt"
+    outputDir = layout.buildDirectory.dir('classes/java/main/static').get().asFile
+    attributes 'snippets': snippetsDir.absolutePath
     dependsOn test
 }
 

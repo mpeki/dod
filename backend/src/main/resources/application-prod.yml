@@ -11,7 +11,6 @@ spring:
             entity_copy_observer: allow
         show_sql: false
         use_sql_comments: false
-        globally_quoted_identifiers: true
         cache:
           use_second_level_cache: false
     open-in-view: true

@@ -117,7 +117,7 @@ include::{snippets}/skill-resource-api-doc-test/get-skills/http-request.adoc[]
 [%collapsible]
 ====
 .Parameters used to filter skill result
-include::{snippets}/skill-resource-api-doc-test/get-skills/request-parameters.adoc[]
+include::{snippets}/skill-resource-api-doc-test/get-skills/path-parameters.adoc[]
 ====
 
 ==== Example response

@@ -1,6 +1,6 @@
 [versions]
 # Plugin versions
-springboot = "3.5.7"            # https://docs.spring.io/spring-boot/docs/current/reference/html/getting-started.html
+springboot = "4.2.0"            # https://docs.spring.io/spring-boot/docs/current/reference/html/getting-started.html
 sonar = "7.2.2.6593"            # https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
 depMgmt = "1.1.7"               # https://plugins.gradle.org/plugin/io.spring.dependency-management
 jib = "3.5.3"                   # https://plugins.gradle.org/plugin/com.google.cloud.tools.jib
@@ -11,10 +11,9 @@ frontend = "10.0.0"             # https://plugins.gradle.org/plugin/org.siouan.f
 rewrite = "7.25.0"
 
 # Library versions
-testcontainers = "1.21.3"
 drools = "10.1.0"
 drools-assert = "3.4.2"         # https://github.com/droolsassert/droolsassert
-hypersistence = "3.15.1"         #
+hypersistence = "3.16.1"         #
 lombok = "1.18.42"              # https://projectlombok.org/
 keycloak-core = "26.3.0"        # https://mvnrepository.com/artifact/org.keycloak/keycloak-core
 keycloak-test-helper = "25.0.6" # https://mvnrepository.com/artifact/org.keycloak/keycloak-test-helper
@@ -24,7 +23,6 @@ mysql-connector = "9.6.0"       # https://mvnrepository.com/artifact/com.mysql/m
 spring-retry = "2.0.12"         # https://mvnrepository.com/artifact/org.springframework.retry/spring-retry
 modelmapper = "3.2.6"           # https://mvnrepository.com/artifact/org.modelmapper/modelmapper
 guava = "33.5.0-jre"            # https://mvnrepository.com/artifact/com.google.guava/guava
-junit-jupiter = "6.0.1"
 faker = "1.0.2"                #
 
 [libraries]
@@ -39,8 +37,8 @@ logback-classic = { module = "ch.qos.logback:logback-classic" }
 logback-core = { module = "ch.qos.logback:logback-core" }
 
 # Database
-liquibase = { module = "org.liquibase:liquibase-core" }
-hypersistence = { module = "io.hypersistence:hypersistence-utils-hibernate-63", version.ref = "hypersistence" }
+liquibase = { module = "org.springframework.boot:spring-boot-starter-liquibase" }
+hypersistence = { module = "io.hypersistence:hypersistence-utils-hibernate-73", version.ref = "hypersistence" }
 mysql-connector = { module = "com.mysql:mysql-connector-j", version.ref = "mysql-connector" }
 
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
@@ -52,25 +50,24 @@ guava = { module = "com.google.guava:guava", version.ref = "guava" }
 # Spring Boot
 boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
 boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
-boot-starter-aop = { module = "org.springframework.boot:spring-boot-starter-aop" }
-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+boot-starter-aop = { module = "org.springframework.boot:spring-boot-starter-aspectj" }
+boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
 boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
 boot-starter-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
 boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
 boot-starter-hateoas = { module = "org.springframework.boot:spring-boot-starter-hateoas" }
-boot-starter-oauth2-client = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server" }
+boot-starter-oauth2-client = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server" }
 # boot-starter-amqp = { module = "org.springframework.boot:spring-boot-starter-amqp" }
 
 # Testing
-testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
-testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
-testcontainers-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
+testcontainers = { module = "org.testcontainers:testcontainers" }
+testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 keycloak-test-helper = { module = "org.keycloak:keycloak-test-helper", version.ref = "keycloak-test-helper" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
 h2database = { module = "com.h2database:h2" }
 reflections = { module = "org.reflections:reflections", version.ref = "reflections" }
-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
 
 
