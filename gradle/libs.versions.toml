@@ -15,9 +15,6 @@ drools = "10.1.0"
 drools-assert = "3.4.2"         # https://github.com/droolsassert/droolsassert
 hypersistence = "3.16.1"         #
 lombok = "1.18.42"              # https://projectlombok.org/
-keycloak-core = "26.3.0"        # https://mvnrepository.com/artifact/org.keycloak/keycloak-core
-keycloak-test-helper = "25.0.6" # https://mvnrepository.com/artifact/org.keycloak/keycloak-test-helper
-keycloak-admin-client= "26.0.8" # https://mvnrepository.com/artifact/org.keycloak/keycloak-admin-client
 reflections = "0.10.2"          # https://mvnrepository.com/artifact/org.reflections/reflections
 mysql-connector = "9.6.0"       # https://mvnrepository.com/artifact/com.mysql/mysql-connector-j
 spring-retry = "2.0.12"         # https://mvnrepository.com/artifact/org.springframework.retry/spring-retry
@@ -63,7 +60,6 @@ boot-starter-oauth2-client = { module = "org.springframework.boot:spring-boot-st
 testcontainers = { module = "org.testcontainers:testcontainers" }
 testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
-keycloak-test-helper = { module = "org.keycloak:keycloak-test-helper", version.ref = "keycloak-test-helper" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
 h2database = { module = "com.h2database:h2" }
 reflections = { module = "org.reflections:reflections", version.ref = "reflections" }
@@ -77,7 +73,6 @@ junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine" }
 
 # Tools
 boot-devtools = { module = "org.springframework.boot:spring-boot-devtools" }
-keycloak-admin-client = { module = "org.keycloak:keycloak-admin-client", version.ref = "keycloak-admin-client" }
 faker = { module = "com.github.javafaker:javafaker", version.ref = "faker" }
 
 [plugins]
@@ -96,6 +91,6 @@ database = ["liquibase", "hypersistence", "mysql-connector"]
 drools = ["drools-engine", "drools-mvel", "drools-assert"]
 boot-starters = ["boot-starter-actuator", "boot-starter-data-jpa", "boot-starter-aop", "boot-starter-security", "boot-starter-web", "boot-starter-cache", "boot-starter-validation", "boot-starter-hateoas", "boot-starter-oauth2-client"]
 logging = ["logback-classic", "logback-core"]
-test = ["spring-security-test", "keycloak-test-helper", "testcontainers", "testcontainers-junit", "h2database", "reflections", "spring-boot-starter-test", "junit-jupiter", "junit-jupiter-api", "keycloak-admin-client", "faker"]
+test = ["spring-security-test", "testcontainers", "testcontainers-junit", "h2database", "reflections", "spring-boot-starter-test", "junit-jupiter", "junit-jupiter-api", "faker"]
 test-runtime = [ "junit-platform-launcher", "junit-jupiter-engine" ]
 tools = ["boot-devtools"]
