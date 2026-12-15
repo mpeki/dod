@@ -1,0 +1,4 @@
+services:
+  db:
+    # Selenium's API and Keycloak use db:3306 on the Compose network.
+    ports: !reset []
