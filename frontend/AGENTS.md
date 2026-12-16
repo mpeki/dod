@@ -6,15 +6,15 @@ Guidance for automated tools (CI, build bots, Dependabot/Renovate, container bui
 
 ## 1 Overview
 
-* **Stack** : React 18, TypeScript, Vite/CRA build (via `react‑scripts 5.0.1`).
+* **Stack** : React, TypeScript, Vite, and Jest.
 * **Purpose** : Static SPA served by NGINX inside Docker; consumed by the main platform at `/ui`.
 
 ## 2 Prerequisites
 
 | Tool | Required Version                     | Notes                                                 |
 | ---- | ------------------------------------ | ----------------------------------------------------- |
-| Node | **≥ 24.3.0** (LTS 22 also passes CI) | Declared in `package.json > engines.node`.            |
-| npm  | **≥ 11.4.2**                         | Bundled with Node 24; lockfile created with npm `ci`. |
+| Node | **24.24.0** | Pinned in `.node-version` and the Docker builder.            |
+| npm  | **11.x**                         | Bundled with Node 24; lockfile created with npm `ci`. |
 
 ## 3 Local commands
 
@@ -23,7 +23,8 @@ npm ci          # install from lockfile
 npm start       # dev server (http://localhost:3000)
 npm run build   # production build → ./build
 npm test        # Jest + React Testing Library
-npm run lint    # ESLint + Prettier
+npm run lint    # ESLint
+npm run typecheck
 ```
 
 All scripts are defined under `package.json > scripts`.
@@ -32,7 +33,7 @@ All scripts are defined under `package.json > scripts`.
 
 ```dockerfile
 # build
-ARG NODE_VERSION=24.3.0
+ARG NODE_VERSION=24.24.0
 FROM node:${NODE_VERSION}-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -57,8 +58,8 @@ Use `docker build -t frontend-ui .`.
 
 ## 6 CI pipeline (GitHub Actions)
 
-1. Node setup (`actions/setup-node` using `package.json > engines.node`).
-2. `npm ci && npm run lint && npm test --ci`.
+1. Node setup (`actions/setup-node` using `frontend/.node-version`).
+2. `npm ci && npm run lint && npm run typecheck && npm test -- --ci --runInBand`.
 3. Build & push Docker image on merge to **main**.
 
 ## 7 Directory structure (top‑level)

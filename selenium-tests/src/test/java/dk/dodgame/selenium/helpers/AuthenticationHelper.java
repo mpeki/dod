@@ -93,8 +93,10 @@ public class AuthenticationHelper {
   }
 
   public static void logout(WebDriver driver){
-    driver.findElement(By.cssSelector(".css-nt05bc")).click();
-    driver.findElement(By.id("kc-logout")).click();
+    NavigationHelper navigation = new NavigationHelper(driver);
+    navigation.waitAndClick(By.cssSelector("#auth-tab:is([aria-label='Logout'], [aria-label='Log ud'])"));
+    navigation.waitAndClick(By.id("kc-logout"));
+    navigation.waitFor(By.cssSelector("#auth-tab:is([aria-label='Login'], [aria-label='Log ind'])"));
   }
 
 }

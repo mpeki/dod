@@ -10,7 +10,7 @@ interface IProps {
   selectSkillHandler: (skill: Skill) => void;
 }
 
-export const SkillList = ({ skills, excludedSkills, selectSkillHandler }: IProps): JSX.Element => {
+export const SkillList = ({ skills, excludedSkills, selectSkillHandler }: IProps): React.JSX.Element => {
 
   const [selectedValue, setSelectedValue] = useState(null)
   const { t } = useTranslation("skills");

@@ -4,5 +4,7 @@
   "cityTab": "Byen",
   "wildernessTab": "Ødemarken",
   "aboutTab": "Om",
-  "settingsAboutTab": "Om / Indstillinger"
+  "settingsAboutTab": "Om / Indstillinger",
+  "loginTab": "Log ind",
+  "logoutTab": "Log ud"
 }

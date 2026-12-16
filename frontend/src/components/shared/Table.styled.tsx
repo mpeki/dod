@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { TableRow } from "@mui/material";
+import { styled as muiStyled } from "@mui/material/styles";
 
 export const StyledTable = styled.div`
   color: ${(props) => props.theme.colors.text};
@@ -14,7 +15,7 @@ export const StyledTable = styled.div`
   }
 `;
 
-export const StyledTableRow = styled(TableRow)(({ theme }) => ({
+export const StyledTableRow = muiStyled(TableRow)(({ theme }) => ({
   '&:nth-of-type(odd)': {
     backgroundColor: theme.palette.action.hover,
   },

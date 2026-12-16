@@ -1,5 +1,4 @@
-import { Theme } from '@mui/material';
-import { createGlobalStyle, ThemeProps } from 'styled-components';
+import { createGlobalStyle } from 'styled-components';
 
 /**
  * In order to keep App.tsx clean, global styles, Material UI overrides need to be here:
@@ -7,8 +6,8 @@ import { createGlobalStyle, ThemeProps } from 'styled-components';
 
 export const GlobalStyles = createGlobalStyle`
   body {
-    background-color: ${(props: ThemeProps<Theme>) => props.theme.colors.bodyBackground};
-    color: ${(props: ThemeProps<Theme>) => props.theme.colors.text};
+    background-color: ${(props) => props.theme.colors.bodyBackground};
+    color: ${(props) => props.theme.colors.text};
     margin: 0;
     font-size: 14px;
   }
@@ -35,8 +34,8 @@ export const GlobalStyles = createGlobalStyle`
   // ----- DIALOG ------
 
   div.MuiDialogContent-dividers {
-    border-top: 1px solid ${(props: ThemeProps<Theme>) => props.theme.colors.separator};
-    border-bottom: 1px solid ${(props: ThemeProps<Theme>) => props.theme.colors.separator};
+    border-top: 1px solid ${(props) => props.theme.colors.separator};
+    border-bottom: 1px solid ${(props) => props.theme.colors.separator};
   }
 
   button {
@@ -80,7 +79,7 @@ export const GlobalStyles = createGlobalStyle`
 
     .MuiOutlinedInput-root {
       border-radius: 6px;
-      border: 1px solid ${(props: ThemeProps<Theme>) => props.theme.colors.componentBorder};
+      border: 1px solid ${(props) => props.theme.colors.componentBorder};
 
       &.Mui-error {
         border: 1px solid ${(props) => props.theme.colors.validations.error} !important;
@@ -88,7 +87,7 @@ export const GlobalStyles = createGlobalStyle`
 
       &:hover,
       &:focus-within {
-        border: 1px solid ${(props: ThemeProps<Theme>) => props.theme.colors.componentBorderHover};
+        border: 1px solid ${(props) => props.theme.colors.componentBorderHover};
 
         & .MuiOutlinedInput-notchedOutline {
           border: 0;
@@ -138,7 +137,7 @@ export const GlobalStyles = createGlobalStyle`
 
   div.MuiDialogActions-root {
     padding: 16px 24px;
-    border-top: 1px solid ${(props: ThemeProps<Theme>) => props.theme.colors.componentBorder};
+    border-top: 1px solid ${(props) => props.theme.colors.componentBorder};
   }
 
   // ----- Select dropdown: -----
@@ -146,27 +145,27 @@ export const GlobalStyles = createGlobalStyle`
     margin-top: 50px;
 
     & ul.MuiList-root {
-      background: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+      background: ${(props) => props.theme.colors.componentBackground};
     }
 
     li.MuiButtonBase-root {
-      color: ${(props: ThemeProps<Theme>) => props.theme.colors.text};
+      color: ${(props) => props.theme.colors.text};
 
       &:hover {
-        color: ${(props: ThemeProps<Theme>) => props.theme.colors.selectTextColor};
-        background: ${(props: ThemeProps<Theme>) => props.theme.colors.selectDropdownHover};
+        color: ${(props) => props.theme.colors.selectTextColor};
+        background: ${(props) => props.theme.colors.selectDropdownHover};
       }
     }
   }
 
   // ----- Material-ui Tabs : -----
   span.MuiTabs-indicator {
-    background-color: ${(props: ThemeProps<Theme>) => props.theme.colors.selectedTab};
+    background-color: ${(props) => props.theme.colors.selectedTab};
   }
 
   button.MuiTab-root {
     &.Mui-selected {
-      color: ${(props: ThemeProps<Theme>) => props.theme.colors.selectedTab}
+      color: ${(props) => props.theme.colors.selectedTab}
     }
   }
 
@@ -174,27 +173,27 @@ export const GlobalStyles = createGlobalStyle`
 
   div.MuiAutocomplete-endAdornment {
     svg.MuiSvgIcon-root {
-      background-color: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+      background-color: ${(props) => props.theme.colors.componentBackground};
     }
 
     .MuiAutocomplete-clearIndicator {
-      background-color: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+      background-color: ${(props) => props.theme.colors.componentBackground};
     }
 
     span.MuiTouchRipple-root {
-      color: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+      color: ${(props) => props.theme.colors.componentBackground};
     }
 
     span.MuiIconButton-label {
       color: grey;
 
       &:hover {
-        background: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+        background: ${(props) => props.theme.colors.componentBackground};
       }
     }
 
     button.MuiButtonBase-root {
-      background: ${(props: ThemeProps<Theme>) => props.theme.colors.componentBackground};
+      background: ${(props) => props.theme.colors.componentBackground};
       box-shadow: none;
     }
 

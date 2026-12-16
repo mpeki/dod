@@ -100,7 +100,7 @@ export const CreateMeleeWeapon = ({onConfirm}: IProps) => {
             <div>
                 <TextField required {...register("weight", {required: true})} id="weight" label="Weight (BEP)"
                            variant={"filled"}
-                           type={"number"} inputProps={{inputMode: 'numeric', step: '.1'}}/>
+                           type={"number"} slotProps={{ htmlInput: {inputMode: 'numeric', step: '.1'} }}/>
             </div>
             <div>
                 <TextField required {...register("breakingPoint", {required: true})} id="breakingPoint" label="BV"

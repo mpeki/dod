@@ -6,7 +6,7 @@ import {StyledList} from "../../components/shared/List.styled";
 import {BaseTraitValue} from "../../types/character";
 import useCharacterItems from "./useCharacterItems";
 import {useTranslation} from "react-i18next";
-import {RemoveCircleOutline} from "@mui/icons-material";
+import {RemoveCircleOutlined} from "@mui/icons-material";
 import React, {useContext, useState} from "react";
 import {CharacterItem} from "../../types/item";
 import {showSuccessSnackbar, showWarningSnackbar} from "../../utils/DODSnackbars";
@@ -50,7 +50,7 @@ export const ItemsContainer = () => {
             });
     };
     const itemRows = function (): any[] {
-        const result: JSX.Element[] = [];
+        const result: React.JSX.Element[] = [];
         items.forEach((charItem, key) => {
             let itemName = ""
             if (charItem.item.itemType === "COIN") return;
@@ -63,7 +63,7 @@ export const ItemsContainer = () => {
             result.push(<TableRow key={charItem.item.id}>
                     <TableCell height={12} colSpan={5}>{itemName}</TableCell>
                     <TableCell>{charItem.item.weight}</TableCell>
-                    <TableCell><RemoveCircleOutline fontSize={"small"} color={"error"} onClick={removeItemHandler(charItem)}/></TableCell>
+                    <TableCell><RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeItemHandler(charItem)}/></TableCell>
                 </TableRow>
             );
         });
@@ -79,15 +79,13 @@ export const ItemsContainer = () => {
                 </IconButton>
             </Stack>
             <Grid container direction={"row"}>
-                <Grid item justifyContent={"left"}>
+                <Grid sx={{ justifyContent: "left" }}>
                     <List dense={true}>
                         <StyledList>
                             <ListItem dense={true}>
                                 <ListItemText primary="Total Weight Carried (Capacity)"
                                               secondary={`${weightCarried.toFixed(2)} BEP (${baseTraitMap.get("STRENGTH")?.currentValue} BEP)` || "N/A"}
-                                              secondaryTypographyProps={{
-                                                  color: color,
-                                              }}/>
+                                              slotProps={{ secondary: { color } }}/>
                             </ListItem>
                         </StyledList>
                     </List>

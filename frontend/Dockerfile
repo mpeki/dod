@@ -1,6 +1,6 @@
 # ---------- Builder stage ----------
-# Pin the exact Node patch you’ve standardised on
-ARG NODE_VERSION=24.3.0
+# Keep the default in sync with .node-version.
+ARG NODE_VERSION=24.24.0
 FROM node:${NODE_VERSION}-alpine AS builder
 
 # Faster, repeatable installs

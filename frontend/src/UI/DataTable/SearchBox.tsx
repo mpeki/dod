@@ -11,7 +11,7 @@ interface SearchBoxProps {
 const SearchBox: FC<SearchBoxProps> = ({ onInput, placeholder, style }: SearchBoxProps) => {
   return (
     <StyledSearchBox style={style}>
-      <TextField type="search" onInput={onInput} placeholder={placeholder} InputProps={{ disableUnderline: true }} />
+      <TextField type="search" onChange={onInput} placeholder={placeholder} slotProps={{ input: { disableUnderline: true } }} />
     </StyledSearchBox>
   );
 };

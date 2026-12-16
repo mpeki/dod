@@ -98,12 +98,12 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
 
   return (
       <Grid container>
-        <Grid item paddingLeft={4}>
+        <Grid sx={{ paddingLeft: 4 }}>
           {FiltersComponent && <FiltersComponent items={items} setFilteredItems={setFilteredItems} t={t} />}
           <ItemSelector label={t(`buy.${itemType}.selectPlaceholder`)} items={filteredItems} charSize={charSize} onChange={handleItemChange}
                         itemType={itemType} />
         </Grid>
-        <Grid item>
+        <Grid>
         <Payment handleClose={onConfirm} paymentHandler={doPaymentRequest}
                  itemName={itemSelected ? itemSelected.itemKey : "none"}
                  goldOwned={orgGold} silverOwned={orgSilver} copperOwned={orgCopper}

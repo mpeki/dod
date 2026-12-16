@@ -41,7 +41,7 @@ function findArmorByBodyPart(itemsMap: Map<string, CharacterItem>, bodyPart: str
   return undefined;
 }
 
-export const BodyContainer = ({ parts, items }: IProps): JSX.Element => {
+export const BodyContainer = ({ parts, items }: IProps): React.JSX.Element => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation("char");
   const charContext = useContext(CharacterContext);

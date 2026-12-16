@@ -10,7 +10,7 @@ export const PrintMagicSchools = ({character} : IProps) => {
 
   const { t } = useTranslation("char");
   const magicSchoolRows = () => {
-    const result: JSX.Element[] = [];
+    const result: React.JSX.Element[] = [];
     let emptyRows = 5
     for(let i = 0; i < emptyRows; i++) {
       result.push(<TableRow key={i} style={{ height: "22px" }}>

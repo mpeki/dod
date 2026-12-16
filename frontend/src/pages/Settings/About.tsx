@@ -1,9 +1,9 @@
 import { List, ListItem, ListItemIcon, ListItemText, Typography } from "@mui/material";
 import useGameInfoService from "../../services/gameInfo.service";
 import { useEffect, useState } from "react";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlined";
+import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import { useAuth } from "react-oidc-context";
 
 export const About = () => {

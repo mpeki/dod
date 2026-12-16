@@ -13,13 +13,17 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.time.Duration;
+import java.util.logging.Level;
 
 import static dk.dodgame.selenium.helpers.AuthenticationHelper.logout;
 import static org.junit.jupiter.api.Assertions.*;
@@ -50,6 +54,9 @@ class CharacterTest {
 
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--window-size=1920,1080");
+        LoggingPreferences logging = new LoggingPreferences();
+        logging.enable(LogType.BROWSER, Level.SEVERE);
+        options.setCapability("goog:loggingPrefs", logging);
 
         // Only add headless argument if headlessMode is "true"
         if ("true".equalsIgnoreCase(headlessMode)) {
@@ -81,8 +88,13 @@ class CharacterTest {
 
     @AfterAll
     static void tearDown() {
-        logout(driver);
-        driver.quit();
+        if (driver != null) {
+            try {
+                logout(driver);
+            } finally {
+                driver.quit();
+            }
+        }
     }
 
     @BeforeEach
@@ -90,8 +102,64 @@ class CharacterTest {
         characterHelper = new CharacterHelper(driver);
         navigationHelper = new NavigationHelper(driver);
         languageHelper = new LanguageHelper(driver);
-        navigationHelper.goHome();
         languageHelper.setLanguage(driver, LanguageHelper.ENGLISH);
+        navigationHelper.goHome();
+    }
+
+    @Test
+    @DisplayName("Retain language and authentication on reload, and render the grid and print sheet")
+    void verifyUpgradedBrowserFlows() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        driver.manage().logs().get(LogType.BROWSER);
+
+        languageHelper.setLanguage(driver, LanguageHelper.DANISH);
+        By danishCharactersTab = By.xpath("//a[normalize-space(.)='Karakterer']");
+        navigationHelper.waitFor(danishCharactersTab);
+        driver.get("http://ui:80/items");
+        navigationHelper.waitFor(danishCharactersTab);
+        wait.until(browser -> !browser.findElements(By.cssSelector("[role='grid'] [role='row'][data-id]")).isEmpty());
+        assertTrue(driver.getCurrentUrl().endsWith("/items"));
+
+        languageHelper.setLanguage(driver, LanguageHelper.ENGLISH);
+        String charName = characterHelper.getRandomBo();
+        navigationHelper.gotoCharacters();
+        characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        navigationHelper.findElement(By.xpath("//span[text()='" + charName + "']"));
+        characterHelper.selectCharacter(charName);
+        wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
+        String characterUrl = driver.getCurrentUrl();
+        driver.navigate().refresh();
+        wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
+        assertEquals(characterUrl, driver.getCurrentUrl());
+
+        // Verify the generated print document without opening Chrome's native dialog.
+        js.executeScript("""
+            const descriptor = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "contentWindow");
+            Object.defineProperty(HTMLIFrameElement.prototype, "contentWindow", {
+              ...descriptor,
+              get() {
+                const frameWindow = descriptor.get.call(this);
+                if (frameWindow && this.id === "printWindow") {
+                  frameWindow.print = () => {
+                    window.printedSheetValues = Array.from(frameWindow.document.querySelectorAll("input"),
+                      input => input.value);
+                  };
+                }
+                return frameWindow;
+              }
+            });
+            """);
+        navigationHelper.waitAndClick(By.cssSelector("button[title='print']"));
+        navigationHelper.waitAndClick(By.cssSelector("button[aria-label='Print']"));
+        wait.until(browser -> Boolean.TRUE.equals(js.executeScript(
+                "return window.printedSheetValues?.includes(arguments[0]) ?? false", charName)));
+        navigationHelper.gotoCharacters();
+        characterHelper.deleteCharacter(charName);
+
+        var uncaughtErrors = driver.manage().logs().get(LogType.BROWSER).getAll().stream()
+                .filter(entry -> entry.getMessage().contains("Uncaught"))
+                .toList();
+        assertTrue(uncaughtErrors.isEmpty(), uncaughtErrors::toString);
     }
 
     //  @RepeatedTest(value = TEST_NUM_RETRY, failureThreshold = TEST_FAIL_THRESHOLD)

@@ -2,7 +2,7 @@ import { CharacterSkill } from "../../types/skill";
 import { SkillDetails } from "./SkillDetails";
 import { useCallback, useContext, useState } from "react";
 import { TableCell, TableRow } from "@mui/material";
-import { RemoveCircleOutline } from "@mui/icons-material";
+import { RemoveCircleOutlined } from "@mui/icons-material";
 import { useChangeService } from "../../services/change.service";
 import { Change, createChange } from "../../types/change";
 import { showSuccessSnackbar, showWarningSnackbar } from "../../utils/DODSnackbars";
@@ -19,7 +19,7 @@ interface IProps {
 export const CharacterSkillItem = ({ charSkill,
                                      canRemoveSkill,
                                      isPrinting
-                                   }: IProps): JSX.Element => {
+                                   }: IProps): React.JSX.Element => {
 
   const [showSkillDetails, setShowSkillDetails] = useState<boolean>();
   const { doCharacterChange } = useChangeService();
@@ -91,7 +91,7 @@ export const CharacterSkillItem = ({ charSkill,
         {!isPrinting && (
           <TableCell>
             {(canRemoveSkill && (charSkill.skill.key !== "dodge" && charSkill.skill.key !== "hand.to.hand")) && (
-              <RemoveCircleOutline fontSize={"small"} color={"error"} onClick={removeSkillHandler} />
+              <RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeSkillHandler} />
             )}
           </TableCell>
         )}

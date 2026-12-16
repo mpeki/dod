@@ -19,6 +19,7 @@ def snippetsDir = file("build/generated-snippets")
 
 dependencies {
     implementation libs.bundles.boot.starters
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
     // Keep the existing Jackson 2 serializers and deserializers during the Boot 4 migration.
     implementation 'org.springframework.boot:spring-boot-jackson2'
 
@@ -49,7 +50,6 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
-    testImplementation 'org.springframework.boot:spring-boot-starter-restclient'
     testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
 
     testImplementation(libs.bundles.test) {

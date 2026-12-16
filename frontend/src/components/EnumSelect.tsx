@@ -7,7 +7,7 @@ interface IProps {
   selectType: typeof GroupType | typeof BaseChance | typeof Category;
 }
 
-export const EnumSelect = ({ selectType, onChange }: IProps): JSX.Element => {
+export const EnumSelect = ({ selectType, onChange }: IProps): React.JSX.Element => {
   const renderOption = (text: string) => {
     return <option key={text} value={text.toUpperCase()}>{text}</option>;
   };

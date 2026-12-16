@@ -1,67 +1,47 @@
+import { renderHook } from "@testing-library/react";
+import axios from "axios";
+import useCharacterService from "./character.service";
 import { Character } from "../types/character";
-import { Race } from "../types/race";
-import useCharacterService from "../services/character.service";
 
-const raceData: Race = {
+const character: Character = {
   id: "1",
-  name: 'human',
-  motherTongue: 'common',
-}
-const charPostData: Character = {
-  id: "1",
-  name: 'Børge Blåtand',
-  race: raceData,
-  ageGroup: 'MATURE',
-  hero: true
-}
+  name: "vokan fagerhård",
+  race: { id: "1", name: "human", motherTongue: "common" },
+  ageGroup: "MATURE",
+  hero: true,
+};
 
-describe( 'Character Service', () => {
+afterEach(() => jest.restoreAllMocks());
 
-  const { getCharacters, getCharacter, createCharacter, getCharactersByName, deleteCharacter } = useCharacterService();
-
-  it('get all characters',async () => {
-    await getCharacters().then((data) => {
-      expect(data).toBeTruthy();
-      expect(data.length).toBeGreaterThanOrEqual(1);
-      expect(data[0].id).toBeTruthy();
-      expect(data[0].name).toBe("vokan fagerhård");
-      expect(data[0].hero).toBe(true);
-    });
+describe("Character Service", () => {
+  it("gets all characters", async () => {
+    const get = jest.spyOn(axios, "get").mockResolvedValue({ data: [character] });
+    const { result } = renderHook(useCharacterService);
+    await expect(result.current.getCharacters()).resolves.toEqual([character]);
+    expect(get).toHaveBeenCalledWith("/char");
   });
 
-  it('get character by id',async () => {
-    await getCharacter("1").then((data) => {
-      expect(data).toBeTruthy();
-      expect(data.id).toBeTruthy();
-      expect(data.name).toBe("vokan fagerhård");
-      expect(data.hero).toBe(true);
-    });
+  it("gets a character by id", async () => {
+    const data = { ...character, skills: {} };
+    const get = jest.spyOn(axios, "get").mockResolvedValue({ data });
+    const { result } = renderHook(useCharacterService);
+    await expect(result.current.getCharacter("1")).resolves.toEqual(data);
+    expect(get).toHaveBeenCalledWith("/char/1");
   });
 
-  it('create new character',async () => {
-    await createCharacter(charPostData).then((data) => {
-      expect(data).toBeTruthy();
-      expect(data.id).toBe("1");
-      expect(data.name).toBe("Børge Blåtand");
-      expect(data.hero).toBe(true);
-    });
+  it("creates a character", async () => {
+    const data = { ...character, name: "Børge Blåtand" };
+    const post = jest.spyOn(axios, "post").mockResolvedValue({ data });
+    const { result } = renderHook(useCharacterService);
+    await expect(result.current.createCharacter(data)).resolves.toEqual(data);
+    expect(post).toHaveBeenCalledWith("/char", data);
   });
 
-  it('create new character - find by name',async () => {
-    charPostData.name = "Hansi Hinterseer"
-    await createCharacter(charPostData).then((data) => {
-      expect(data).toBeTruthy();
-
-      // expect(data.id).toBeGreaterThan(1);
-      expect(data.name).toBe("Hansi Hinterseer");
-      expect(data.hero).toBe(true);
-    });
-    await getCharactersByName("Hansi Hinterseer").then((data) => {
-      expect(data).toBeTruthy();
-      expect(data.length).toBeGreaterThanOrEqual(1);
-      expect(data[0].id).toBeGreaterThan(1);
-      expect(data[0].name).toBe("Hansi Hinterseer");
-      expect(data[0].hero).toBe(true);
-    });
+  it("finds a character by name", async () => {
+    const data = { ...character, id: "2", name: "Hansi Hinterseer" };
+    const get = jest.spyOn(axios, "get").mockResolvedValue({ data: [data] });
+    const { result } = renderHook(useCharacterService);
+    await expect(result.current.getCharactersByName(data.name)).resolves.toEqual([data]);
+    expect(get).toHaveBeenCalledWith("/char/name/Hansi Hinterseer");
   });
 });

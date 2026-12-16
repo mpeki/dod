@@ -86,21 +86,21 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
   const ageGroups = [{ key: 1, value: "YOUNG" }, { key: 2, value: "MATURE" }, { key: 3, value: "OLD" }];
   return (
     <form onSubmit={onSubmit}>
-      <Grid container spacing={1} pt={2} padding={2}>
-        <Grid item>
+      <Grid container spacing={1} sx={{ pt: 2, padding: 2 }}>
+        <Grid>
           <TextField placeholder={t("new.name.label")} {...register("characterName", { required: true })} autoFocus
                      variant="standard" />
           {errors.characterName?.type === "required" && <div className="error">{t('errors.name.missing')}</div>}
         </Grid>
-        <Grid item>
+        <Grid>
           <FormGroup>
             <FormControlLabel {...register("hero")} control={<Checkbox />} label={t("new.hero.label")}
                               labelPlacement={"start"} />
           </FormGroup>
         </Grid>
       </Grid>
-      <Grid container spacing={1} pt={2} padding={2}>
-        <Grid item>
+      <Grid container spacing={1} sx={{ pt: 2, padding: 2 }}>
+        <Grid>
           <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
             <InputLabel>{t("detail.info.age.title")}</InputLabel>
             <Select {...register("ageGroup")} defaultValue={"MATURE"}
@@ -111,7 +111,7 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
             </Select>
           </FormControl>
         </Grid>
-        <Grid item padding={2}>
+        <Grid sx={{ padding: 2 }}>
           <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
             <InputLabel>{t("new.race.label")}</InputLabel>
             <Select {...register("raceName", { required: true })} >
@@ -123,13 +123,13 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
         </Grid>
       </Grid>
       <footer className={classes.actions}>
-        <Grid container spacing={1} padding={2} direction={"row"}>
-          <Grid item>
+        <Grid container spacing={1} sx={{ padding: 2 }} direction={"row"}>
+          <Grid>
             <Button type="submit" variant="contained" color="success">
               {t('new.button.ok')}
             </Button>
           </Grid>
-          <Grid item>
+          <Grid>
             <Button color="secondary" onClick={onConfirm}>
               {t('new.button.cancel')}
             </Button>

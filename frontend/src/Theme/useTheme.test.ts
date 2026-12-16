@@ -1,43 +1,28 @@
-// import { act } from '@testing-library/react';
-// import { renderHook } from '@testing-library/react-hooks';
-import * as themesFile from '../../public/themes.json';
-// import { useTheme } from './useTheme';
+import { act, renderHook, waitFor } from "@testing-library/react";
 import axios from "axios";
+import { themes } from "../../public/themes.json";
+import { useTheme } from "./useTheme";
 
 beforeEach(() => {
-  jest.spyOn(axios, 'get').mockImplementation(() => Promise.resolve({ data: themesFile }));
+  jest.spyOn(axios, "get").mockResolvedValue({ data: { themes } });
 });
 
-afterEach(() => {
-  jest.restoreAllMocks();
+afterEach(() => jest.restoreAllMocks());
+
+it("starts with the first configured theme", async () => {
+  const { result } = renderHook(useTheme);
+  await waitFor(() => expect(result.current.currentTheme?.name).toBe(themes[0].name));
 });
 
-describe('Dynamic themes', () => {
+it("applies the dark theme", async () => {
+  const { result } = renderHook(useTheme);
+  await waitFor(() => expect(result.current.currentTheme).toBeDefined());
+  act(() => result.current.setActiveTheme("dark"));
+  expect(result.current.currentTheme?.name).toBe("dark");
+});
 
-  it('First config theme is set as initial', async() => {
-    // const { result, waitForNextUpdate } = renderHook(() => useTheme());
-
-    // await waitForNextUpdate();
-    // expect(result.current.currentTheme?.name).toBe(themesFile.themes[0].name);
-  });
-
-  it('Dark mode is applied', async() => {
-    const newTheme = 'dark';
-    // const { result, waitForNextUpdate } = renderHook(() => useTheme());
-
-    // await waitForNextUpdate();
-    // act(() => {
-      // result.current.setActiveTheme(newTheme);
-    // })
-    // expect(result.current.currentTheme?.name).toBe(newTheme);
-  });
-
-  it('Setting non-existent theme fails', async() => {
-    // const { result, waitForNextUpdate } = renderHook(() => useTheme());
-
-    // await waitForNextUpdate();
-    // act(() => {
-    //   expect(() => {result.current.setActiveTheme('non-existent')}).toThrow(Error);
-    // });
-  })
+it("rejects an unknown theme", async () => {
+  const { result } = renderHook(useTheme);
+  await waitFor(() => expect(result.current.currentTheme).toBeDefined());
+  expect(() => result.current.setActiveTheme("non-existent")).toThrow("could not be found");
 });

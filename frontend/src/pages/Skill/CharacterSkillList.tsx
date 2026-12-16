@@ -10,12 +10,12 @@ interface IProps {
   isPrinting: boolean;
 }
 
-export const CharacterSkillList = ({ skills, canRemoveSkill, isPrinting }: IProps): JSX.Element => {
+export const CharacterSkillList = ({ skills, canRemoveSkill, isPrinting }: IProps): React.JSX.Element => {
 
   const { t } = useTranslation("char");
 
   const charSkillItems = () => {
-    const result: JSX.Element[] = [];
+    const result: React.JSX.Element[] = [];
     if (skills) {
       const skillMap: Map<string, CharacterSkill> = new Map(Object.entries(skills));
       skillMap.forEach((value, key) => {

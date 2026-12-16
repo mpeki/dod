@@ -1,7 +1,7 @@
 import { Slider, Switch, Typography } from "@mui/material";
 
 export const Settings = () => {
-  const label = { inputProps: { 'aria-label': 'Switch demo' } };
+  const label = { slotProps: { input: { 'aria-label': 'Switch demo' } } };
   return (
     <>
       <Typography sx={{ p: 2 }} variant="h5" align={"justify"}>

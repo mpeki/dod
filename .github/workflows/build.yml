@@ -38,6 +38,18 @@ jobs:
       - uses: ./.github/actions/pre-build
         with:
           use-java: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: frontend/.node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test -- --ci --runInBand
       - name: Build UI docker image
         run: ./dod.sh build ui
 
