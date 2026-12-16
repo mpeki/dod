@@ -6,7 +6,7 @@ apply plugin: "com.avast.gradle.docker-compose"
 
 group = 'dk.dodgame'
 java {
-    sourceCompatibility = JavaVersion.VERSION_20
+    sourceCompatibility = JavaVersion.VERSION_25
 }
 
 dependencies {

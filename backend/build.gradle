@@ -7,10 +7,12 @@ apply plugin: 'com.gorylenko.gradle-git-properties'
 
 apply plugin: 'org.openrewrite.rewrite'
 
-group 'dk.dodgame'
+group = 'dk.dodgame'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 

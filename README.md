@@ -49,7 +49,7 @@ For browser access, make sure `ui`, `api` and `security` resolve to your machine
 `./gradlew :backend:jibDockerBuild :security:keycloak:theme:makeJar` followed by
 `./dod.sh run docker --build`. Add `-d` after `docker` to run in the background.
 
-**Local mode** requires Java 21, Node.js, npm, curl and GNOME Terminal.
+**Local mode** requires Java 25, Node.js, npm, curl and GNOME Terminal.
 Run `npm ci` in `frontend/` before the first launch. The script waits for both
 containers to be healthy before launching the API with the Spring `dev` profile
 and the React dev server. The API, UI and database/Keycloak logs open in
@@ -57,8 +57,11 @@ separate tabs in the same GNOME Terminal window. When a command exits, its
 tab stays open at a shell prompt. Local mode uses the Gradle wrapper by default. Use
 `./dod.sh run -l local` for a locally installed Gradle.
 
-Stop local processes in their terminal tabs with Ctrl+C. Run
-`docker compose -f infra/docker-compose.yml down` to stop the containers
+Stop local processes in their terminal tabs with Ctrl+C. Run:
+```bash
+docker compose -f infra/docker-compose.yml down
+```
+to stop the containers
 before switching modes. Both modes use the same development database, which
 Liquibase resets on startup by default.
 
