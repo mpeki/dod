@@ -5,7 +5,6 @@ apply plugin: 'jacoco'
 apply plugin: 'org.asciidoctor.jvm.convert'
 apply plugin: 'com.gorylenko.gradle-git-properties'
 
-apply plugin: 'org.openrewrite.rewrite'
 
 group = 'dk.dodgame'
 
@@ -59,14 +58,6 @@ dependencies {
 
     developmentOnly libs.bundles.tools
 
-	rewrite(platform("org.openrewrite.recipe:rewrite-recipe-bom:latest.release"))
-	rewrite("io.moderne.recipe:rewrite-spring:0.16.0")
-
-}
-
-rewrite {
-	activeRecipe('io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5')
-	setExportDatatables(true)
 }
 
 //dependencyManagement {
@@ -151,7 +142,7 @@ resolveMainClassName {
 }
 
 jacoco {
-    toolVersion = "0.8.10"
+    toolVersion = "0.8.14"
 }
 
 jacocoTestReport {

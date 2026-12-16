@@ -3,12 +3,11 @@
 springboot = "4.2.0"            # https://docs.spring.io/spring-boot/docs/current/reference/html/getting-started.html
 sonar = "7.2.2.6593"            # https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
 depMgmt = "1.1.7"               # https://plugins.gradle.org/plugin/io.spring.dependency-management
-jib = "3.5.3"                   # https://plugins.gradle.org/plugin/com.google.cloud.tools.jib
+jib = "3.5.6"                   # https://plugins.gradle.org/plugin/com.google.cloud.tools.jib
 asciidoctor = "4.0.5"           # https://plugins.gradle.org/plugin/org.asciidoctor.jvm.convert
 dockerCompose = "0.17.12"       # https://plugins.gradle.org/plugin/com.avast.gradle.docker-compose
 gitProps = "2.5.6"              # https://plugins.gradle.org/plugin/com.gorylenko.gradle-git-properties
 frontend = "10.0.0"             # https://plugins.gradle.org/plugin/org.siouan.frontend-jdk11
-rewrite = "7.25.0"
 
 # Library versions
 drools = "10.1.0"
@@ -20,7 +19,7 @@ mysql-connector = "9.6.0"       # https://mvnrepository.com/artifact/com.mysql/m
 spring-retry = "2.0.12"         # https://mvnrepository.com/artifact/org.springframework.retry/spring-retry
 modelmapper = "3.2.6"           # https://mvnrepository.com/artifact/org.modelmapper/modelmapper
 guava = "33.5.0-jre"            # https://mvnrepository.com/artifact/com.google.guava/guava
-faker = "1.0.2"                #
+faker = "1.0.2"                 #
 
 [libraries]
 # Drools
@@ -84,7 +83,6 @@ asciidoctor = { id = "org.asciidoctor.jvm.convert", version.ref = "asciidoctor" 
 docker-compose = { id = "com.avast.gradle.docker-compose", version.ref = "dockerCompose" }
 git-props = { id = "com.gorylenko.gradle-git-properties", version.ref = "gitProps" }
 frontend = { id = "org.siouan.frontend-jdk11", version.ref = "frontend" }
-rewrite = { id = "org.openrewrite.rewrite", version.ref = "rewrite" }
 
 [bundles]
 database = ["liquibase", "hypersistence", "mysql-connector"]

@@ -9,7 +9,6 @@ plugins {
 	alias(libs.plugins.frontend)                   apply false
 	alias(libs.plugins.asciidoctor)                apply false
 	alias(libs.plugins.docker.compose)             apply false
-	alias(libs.plugins.rewrite)                    apply false
 }
 
 group = 'dk.dodgame'
