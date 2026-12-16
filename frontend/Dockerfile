@@ -6,7 +6,7 @@ FROM node:${NODE_VERSION}-alpine AS builder
 # Faster, repeatable installs
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # Copy the rest only after deps are cached
 COPY . .
