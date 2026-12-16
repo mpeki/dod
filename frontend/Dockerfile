@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build   # outputs static files in /app/build
 
 # ---------- Runtime stage ----------
-FROM nginx:1.27.1-alpine
+FROM nginx:1.30.9-alpine
 
 # Clean default HTML & copy our build
 RUN rm -rf /usr/share/nginx/html/*
