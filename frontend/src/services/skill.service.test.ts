@@ -1,12 +1,13 @@
+import { renderHook } from "@testing-library/react";
+import axios from "axios";
 import { useSkillService } from "./skill.service";
 
-describe( 'Skill Service', () => {
-  const { getAllSkills } = useSkillService();
-  it('get all skills',async () => {
-    await getAllSkills().then((data) => {
-      expect(data).toBeTruthy();
-      expect(data.length).toBeGreaterThanOrEqual(1);
-      expect(data[0].id).toBeTruthy();
-    });
-  });
+afterEach(() => jest.restoreAllMocks());
+
+it("gets all skills", async () => {
+  const skills = [{ id: "1" }];
+  const get = jest.spyOn(axios, "get").mockResolvedValue({ data: skills });
+  const { result } = renderHook(useSkillService);
+  await expect(result.current.getAllSkills()).resolves.toEqual(skills);
+  expect(get).toHaveBeenCalledWith("/skill");
 });

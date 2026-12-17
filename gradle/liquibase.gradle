@@ -5,14 +5,7 @@ configurations {
 }
 
 dependencies {
-    implementation 'com.mysql:mysql-connector-j:9.3.0'
-    //https://github.com/liquibase/liquibase-hibernate/blob/master/README.md
-    implementation 'org.liquibase.ext:liquibase-hibernate6:4.20.0'
-    implementation 'org.liquibase:liquibase-core:4.20.0'
-    //https://github.com/liquibase/liquibase-gradle-plugin
-    implementation 'org.liquibase:liquibase-gradle-plugin:2.2.0'
-    implementation 'org.springframework.data:spring-data-jpa'
-
+    liquibase 'org.liquibase.ext:liquibase-hibernate7:5.0.4'
     runtimeOnly 'com.h2database:h2'
 }
 

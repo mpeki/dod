@@ -7,7 +7,6 @@ import LockOpenOutlinedIcon from "@mui/icons-material/LockOpenOutlined";
 import { Tooltip } from "@mui/material";
 import { showFatalConnectionErrorSnackbar } from "../../utils/DODSnackbars";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
 
 export const AppTabs = () => {
 
@@ -51,6 +50,7 @@ export const AppTabs = () => {
   };
 
   const currentTab = useRouteMatch(["/home", "/characters", "/city", "/wilderness", "/settings"]);
+  const authLabel = t(auth.isAuthenticated ? "logoutTab" : "loginTab");
 
   return (
     <Tabs value={currentTab || "/home"} centered style={{ paddingBottom: 2}}>
@@ -63,8 +63,10 @@ export const AppTabs = () => {
       <Tab label={auth.isAuthenticated ? t("settingsAboutTab") : t("aboutTab")} value="/settings" to="/settings"
            component={Link} />
 
-      <Tab icon={auth.isAuthenticated ? <Tooltip title="Logout"><LockOutlinedIcon /></Tooltip> :
-        <Tooltip title="Login"><LockOpenOutlinedIcon /></Tooltip>}
+      <Tab id="auth-tab" aria-label={authLabel}
+           icon={<Tooltip title={authLabel}>
+             {auth.isAuthenticated ? <LockOutlinedIcon /> : <LockOpenOutlinedIcon />}
+           </Tooltip>}
            iconPosition="end"
            onClick={() => void authHandler()}
       />

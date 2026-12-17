@@ -5,29 +5,26 @@ apply plugin: 'jacoco'
 apply plugin: 'org.asciidoctor.jvm.convert'
 apply plugin: 'com.gorylenko.gradle-git-properties'
 
-apply plugin: 'org.openrewrite.rewrite'
 
-group 'dk.dodgame'
+group = 'dk.dodgame'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 
-configurations {
-    asciidoctorExt
-}
+def snippetsDir = file("build/generated-snippets")
 
 dependencies {
-
-    asciidoctorExt 'org.springframework.restdocs:spring-restdocs-asciidoctor'
-
     implementation libs.bundles.boot.starters
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
+    // Keep the existing Jackson 2 serializers and deserializers during the Boot 4 migration.
+    implementation 'org.springframework.boot:spring-boot-jackson2'
 
     // https://mvnrepository.com/artifact/io.awspring.cloud/spring-cloud-aws-starter-secrets-manager
 //    implementation 'io.awspring.cloud:spring-cloud-aws-starter-secrets-manager:3.3.1'
-
-    implementation 'org.keycloak:keycloak-core:26.4.5'
 
     implementation libs.bundles.database
 
@@ -50,6 +47,9 @@ dependencies {
         exclude group: 'junit', module: 'junit'
     }
 
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
     testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
 
     testImplementation(libs.bundles.test) {
@@ -58,14 +58,6 @@ dependencies {
 
     developmentOnly libs.bundles.tools
 
-	rewrite(platform("org.openrewrite.recipe:rewrite-recipe-bom:latest.release"))
-	rewrite("io.moderne.recipe:rewrite-spring:0.16.0")
-
-}
-
-rewrite {
-	activeRecipe('io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5')
-	setExportDatatables(true)
 }
 
 //dependencyManagement {
@@ -104,7 +96,7 @@ tasks.withType(JavaCompile).configureEach {
 
 task createSnippetsDir {
     doLast {
-        file("build/generated-snippets").mkdirs()
+        snippetsDir.mkdirs()
     }
 }
 
@@ -132,8 +124,8 @@ test {
 
 asciidoctor {
     inputs.dir snippetsDir
-    outputDir = file('build/classes/java/main/static')
-    configurations "asciidoctorExt"
+    outputDir = layout.buildDirectory.dir('classes/java/main/static').get().asFile
+    attributes 'snippets': snippetsDir.absolutePath
     dependsOn test
 }
 
@@ -150,7 +142,7 @@ resolveMainClassName {
 }
 
 jacoco {
-    toolVersion = "0.8.10"
+    toolVersion = "0.8.14"
 }
 
 jacocoTestReport {

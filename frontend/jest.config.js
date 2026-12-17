@@ -1,6 +1,9 @@
 module.exports = {
-  preset: 'ts-jest',
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
   transform: {
-    '^.+\\.(ts|tsx)?$': 'ts-jest',
+    '^.+\\.tsx?$': ['ts-jest', {
+      tsconfig: { module: 'CommonJS', moduleResolution: 'node' },
+    }],
   }
 };

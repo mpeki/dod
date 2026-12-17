@@ -9,7 +9,7 @@ interface ICharacterProps {
 export const PrintHeroDetails = ({ character }: ICharacterProps) => {
 
   const heroDeedRows = () => {
-    const result: JSX.Element[] = [];
+    const result: React.JSX.Element[] = [];
     let emptyRows = 8;
     for(let i = 0; i < emptyRows; i++) {
       result.push(<TableRow key={i} style={{ height: "22px" }}>

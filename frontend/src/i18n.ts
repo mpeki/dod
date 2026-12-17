@@ -18,11 +18,11 @@ i18n
 // init i18next
 // for all options read: https://www.i18next.com/overview/configuration-options
 .init({
-  lng: 'en',
   fallbackLng: 'en',
   supportedLngs: ['en', 'da'],
   debug: false,
-  defaultNS: 'common',
+  ns: ['home', 'tabs'],
+  defaultNS: 'home',
   interpolation: {
     escapeValue: false,
   },
@@ -30,8 +30,8 @@ i18n
     loadPath: translationsPath,
   },
   detection: {
-    order: ['htmlTag', 'cookie', 'localStorage', 'sessionStorage', 'querystring', 'navigator'],
-    caches: ['cookie', 'localStorage'],
+    order: ['localStorage', 'cookie', 'navigator'],
+    caches: ['localStorage'],
   },
 });
 

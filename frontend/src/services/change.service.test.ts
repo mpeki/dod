@@ -1,15 +1,14 @@
-import { Change, createChange } from "../types/change";
+import { renderHook } from "@testing-library/react";
+import axios from "axios";
+import { createChange } from "../types/change";
 import { useChangeService } from "./change.service";
 
-const changeData: Change = createChange("", "", "", 10);
-describe( 'Change Service', () => {
+afterEach(() => jest.restoreAllMocks());
 
-  const { doChange } = useChangeService();
-
-  it('buy new skill',async () => {
-    await doChange("2", changeData).then((data) => {
-      expect(data).toBeTruthy();
-    });
-  });
-
+it("posts a skill purchase for the character", async () => {
+  const change = createChange("", "", "", 10);
+  const post = jest.spyOn(axios, "post").mockResolvedValue({ data: change });
+  const { result } = renderHook(useChangeService);
+  await expect(result.current.doChange("2", change)).resolves.toEqual(change);
+  expect(post).toHaveBeenCalledWith("/change/char/2", change);
 });

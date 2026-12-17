@@ -1,0 +1,25 @@
+name: DoD build environment
+description: Shared build environment setup for this repository
+
+inputs:
+  use-java:
+    description: Whether the step needs Java configured
+    required: false
+    default: 'true'
+  java-version:
+    description: Java version to use
+    required: false
+    default: '25'
+  use-docker:
+    description: Whether the step needs Docker authentication
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - uses: mpeki/build-env/pre-build@v1.0.7
+      with:
+        use-java: ${{ inputs.use-java }}
+        java-version: ${{ inputs.java-version }}
+        use-docker: ${{ inputs.use-docker }}

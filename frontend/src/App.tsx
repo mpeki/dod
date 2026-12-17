@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 import { ThemeProvider } from "styled-components";
 import { useTheme } from "./Theme/useTheme";
@@ -21,6 +21,12 @@ import { PrintCharacter } from "./pages/Character/print/PrintCharacter";
 import PrintButtonWithModal from "./components/print/PrintButtonWithModal";
 import { DeleteCharacterButton } from "./components/Character/DeleteCharacterButton";
 import { useAuth } from "react-oidc-context";
+
+function AuthenticatedRoutes() {
+  const auth = useAuth();
+  if (auth.isLoading) return null;
+  return auth.isAuthenticated ? <Outlet /> : <Navigate to="/home" replace />;
+}
 
 function App() {
 
@@ -59,7 +65,7 @@ function App() {
             sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer - 1 }}
             open={loadingData}
           >
-            <Box position="fixed" top={0} left={0} right={0}>
+            <Box sx={{ position: "fixed", top: 0, left: 0, right: 0 }}>
               <LinearProgress />
             </Box>
           </Backdrop>
@@ -71,18 +77,20 @@ function App() {
                 <Routes>
                   <Route index element={<Home />} />
                   <Route path="/home" element={<Home />} />
-                  <Route path="/characters" element={<CharacterOverview />} />
-                  <Route path="/city" element={<TheCity />} />
-                  <Route path="/items" element={<ViewItems />} />
-                  <Route path="/skill/:skillKey" element={<ViewSkill />} />
-                  <Route path="/characters/:charId" element={<ViewCharacter />} />
-                  <Route path="/wilderness" element={<TheWilderness />} />
+                  <Route element={<AuthenticatedRoutes />}>
+                    <Route path="/characters" element={<CharacterOverview />} />
+                    <Route path="/city" element={<TheCity />} />
+                    <Route path="/items" element={<ViewItems />} />
+                    <Route path="/skill/:skillKey" element={<ViewSkill />} />
+                    <Route path="/characters/:charId" element={<ViewCharacter />} />
+                    <Route path="/wilderness" element={<TheWilderness />} />
+                  </Route>
                   <Route path="/settings" element={<AboutSettings />} />
                 </Routes>
-                <Box display="flex" justifyContent="flex-end">
+                <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                   {
                     (() => {
-                      if (location.pathname.startsWith("/characters/")) {
+                      if (auth.isAuthenticated && location.pathname.startsWith("/characters/")) {
                         return (
                           <>
                             <DeleteCharacterButton inGutter={true} />

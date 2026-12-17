@@ -18,7 +18,6 @@ spring:
       initialization-fail-timeout: -1
       validation-timeout: 1000 #1s
   jpa:
-    database-platform: org.hibernate.dialect.MySQL8Dialect
     hibernate:
       ddl-auto: none
     #      use-new-id-generator-mappings: false
@@ -31,7 +30,6 @@ spring:
         show_sql: true
         use_sql_comments: true
         format_sql: true
-        globally_quoted_identifiers: true
         cache:
           use_second_level_cache: false
     open-in-view: true

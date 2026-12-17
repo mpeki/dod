@@ -81,7 +81,7 @@ const Pagination: FC<PaginationProps> = ({ currentPage, rowsPerPage, totalRecord
 
 export default Pagination;
 
-const GeneratedPages: FC<{fromPage: number; toPage: number; currentPage: number; onClick: (pg: number) => void}> = (props): JSX.Element => {
+const GeneratedPages: FC<{fromPage: number; toPage: number; currentPage: number; onClick: (pg: number) => void}> = (props): React.JSX.Element => {
   return (
     <>
       {Array(props.toPage - props.fromPage + 1).fill(1)
@@ -100,7 +100,7 @@ const GeneratedPages: FC<{fromPage: number; toPage: number; currentPage: number;
   );
 }
 
-const PagesDropDown: FC<{id: string; fromPage: number; toPage: number; onPageChange: (pg: number) => void}> = (props): JSX.Element => {
+const PagesDropDown: FC<{id: string; fromPage: number; toPage: number; onPageChange: (pg: number) => void}> = (props): React.JSX.Element => {
   const [dropdownAnchorEl, setdropdownAnchorEl] = useState<HTMLLIElement | null>(null);
 
   const handleDropdownPage = (event: React.MouseEvent<HTMLLIElement>) => {
@@ -137,10 +137,9 @@ const PagesDropDown: FC<{id: string; fromPage: number; toPage: number; onPageCha
           vertical: 'bottom',
           horizontal: 'center',
         }}
-        PaperProps={{
-          style: {
-            maxHeight: 218,
-            width: '5ch',
+        slotProps={{
+          paper: {
+            style: { maxHeight: 218, width: '5ch' },
           },
         }}
       >

@@ -19,30 +19,29 @@ const setup = (currentPage: number, rowsPerPage: number, totalRecords: number) =
   );
 
 describe('Pagination component', () => {
-/*
   it('renders regular version when limit is not exceeded', () => {
-    const { getByTestId } = setup(2, 1, 11);
-    for (let pg = 1; pg <= 11; pg++) {
+    const { getByTestId } = setup(2, 1, 10);
+    for (let pg = 1; pg <= 10; pg++) {
       expect(getByTestId(`pg${pg}`)).toHaveTextContent(`${pg}`);
     }
   });
 
-  it('renders truncated version with dropdown before last page when limit is exceeded', () => {
+  it('renders truncated version with dropdown before last page when limit is exceeded', async () => {
     const { getByTestId } = setup(4, 1, 12);
     for (let pg = 1; pg <= 10; pg++) {
       expect(getByTestId(`pg${pg}`)).toHaveTextContent(`${pg}`);
     }
     expect(getByTestId('pg12')).toHaveTextContent('12');
 
-    userEvent.click(getByTestId('...before-last'));
+    await userEvent.click(getByTestId('...before-last'));
     expect(getByTestId('pg11')).toHaveTextContent('11');
   });
 
-  it('renders truncated version with dropdown after first page when limit is exceeded', () => {
+  it('renders truncated version with dropdown after first page when limit is exceeded', async () => {
     const { getByTestId } = setup(11, 1, 12);
     expect(getByTestId('pg1')).toHaveTextContent('1');
 
-    userEvent.click(getByTestId('...after-first'));
+    await userEvent.click(getByTestId('...after-first'));
     expect(getByTestId('pg2')).toHaveTextContent('2');
 
     for (let pg = 3; pg <= 12; pg++) {
@@ -50,11 +49,11 @@ describe('Pagination component', () => {
     }
   });
 
-  it('renders truncated version with two dropdowns when limit is exceeded', () => {
+  it('renders truncated version with two dropdowns when limit is exceeded', async () => {
     const { getByTestId } = setup(11, 1, 21);
     expect(getByTestId('pg1')).toHaveTextContent('1');
 
-    userEvent.click(getByTestId('...before-current'));
+    await userEvent.click(getByTestId('...before-current'));
     for (let pg = 2; pg <= 9; pg++) {
       expect(getByTestId(`pg${pg}`)).toHaveTextContent(`${pg}`);
     }
@@ -63,11 +62,10 @@ describe('Pagination component', () => {
       expect(getByTestId(`pg${pg}`)).toHaveTextContent(`${pg}`);
     }
 
-    userEvent.click(getByTestId('...after-current'));
+    await userEvent.click(getByTestId('...after-current'));
     for (let pg = 13; pg <= 20; pg++) {
       expect(getByTestId(`pg${pg}`)).toHaveTextContent(`${pg}`);
     }
     expect(getByTestId('pg21')).toHaveTextContent('21');
   });
-*/
 });

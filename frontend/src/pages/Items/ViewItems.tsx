@@ -28,7 +28,7 @@ export const ViewItems = () => {
       })
       .catch((e) => showWarningSnackbar((e as Error).message));
     }
-    setItems(itemJSON === null ? null : JSON.parse(itemJSON));
+    setItems(itemJSON === null ? [] : JSON.parse(itemJSON) ?? []);
   }, []);
 
   const columns: GridColDef[] = [

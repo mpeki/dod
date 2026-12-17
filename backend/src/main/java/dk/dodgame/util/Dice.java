@@ -58,7 +58,6 @@ public class Dice {
 			}
 		}
 		String[] dieSpecArr = dieSpec.toLowerCase().split(ADD_REGEX, 3);
-		System.out.println("here i am: " + dieSpecArr.length);
 		for (int i = 0; i < Integer.parseInt(dieSpecArr[0]); i++) {
 			result += roll(Integer.parseInt(dieSpecArr[1]));
 		}

@@ -35,7 +35,7 @@ export const StatusLinearProgress = ({ label, maxValue, currentValue, yellowThre
   return (
     <Tooltip title={createTooltip(currentValue, maxValue)}>
       <Box>
-        <Typography variant="body2" width={180} paddingLeft={1} style={{ fontSize: 12 }}>
+        <Typography variant="body2" sx={{ width: 180, paddingLeft: 1 }} style={{ fontSize: 12 }}>
           {label}
         </Typography>
         <LinearProgress variant="determinate" value={normalisedValue} color={getStatusColor(currentValue)} />

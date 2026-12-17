@@ -22,7 +22,7 @@ interface IProps {
   skills: Record<string, CharacterSkill> | undefined;
 }
 
-export const SkillContainer = ({ character, skills }: IProps): JSX.Element => {
+export const SkillContainer = ({ character, skills }: IProps): React.JSX.Element => {
 
   const [showBuySkill, setShowBuySkill] = useState<boolean>();
   const FlashingAddButton = withFlashing(Fab);

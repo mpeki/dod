@@ -16,7 +16,7 @@ export const PrintWeapons = ({ character }: IProps) => {
     const [items, setItems] = useState<Map<string, Item>>(new Map());
 
     const itemRows = () => {
-      const result: JSX.Element[] = [];
+      const result: React.JSX.Element[] = [];
       items.forEach((item, key) => {
         if (item.itemType !== "MELEE_WEAPON" && item.itemType !== "RANGED_WEAPON" && item.itemType !== "SHIELD") return;
         result.push(<TableRow key={item.id}>

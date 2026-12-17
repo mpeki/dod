@@ -10,7 +10,7 @@ import { CharacterState } from "../../types/character-state";
 import { useTranslation } from "react-i18next";
 import CharacterContext from "../Character/CharacterContext";
 import { showSuccessSnackbar, showWarningSnackbar } from "../../utils/DODSnackbars";
-import { RemoveCircleOutline } from "@mui/icons-material";
+import { RemoveCircleOutlined } from "@mui/icons-material";
 import { Change, createChange } from "../../types/change";
 import { useChangeService } from "../../services/change.service";
 import {BuyItem} from "./BuyItem";
@@ -86,7 +86,7 @@ export const WeaponsContainer = () => {
     const handleClose = () => setOpen(false);
 
     const itemRows = () => {
-      const result: JSX.Element[] = [];
+      const result: React.JSX.Element[] = [];
       items.forEach((charItem, key) => {
         if (charItem.item.itemType !== "MELEE_WEAPON" && charItem.item.itemType !== "RANGED_WEAPON" && charItem.item.itemType !== "SHIELD") return;
         result.push(<TableRow key={charItem.itemName}>
@@ -98,7 +98,7 @@ export const WeaponsContainer = () => {
           <TableCell></TableCell>
           <TableCell>{charItem.item.bowCast}</TableCell>
           <TableCell>{charItem.item.weight}</TableCell>
-          { canSell && (<TableCell><RemoveCircleOutline fontSize={"small"} color={"error"} onClick={removeWeaponHandler(charItem)} /></TableCell>)}
+          { canSell && (<TableCell><RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeWeaponHandler(charItem)} /></TableCell>)}
         </TableRow>);
       });
       return result;

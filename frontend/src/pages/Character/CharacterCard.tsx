@@ -76,7 +76,7 @@ export const CharacterCard = ({ character }: IProps) => {
   const opacity: number = (normalise(bpLeft, maxBPs) / 100);
 
   return (
-    <Grid item xs={2} sm={3} md={3} padding={.2}>
+    <Grid size={{ xs: 2, sm: 3, md: 3 }} sx={{ padding: .2 }}>
       <Card elevation={5} variant="elevation" square={false} style={styles.card}
             sx={{ backgroundColor: `rgba(255, 255, 255, ${opacity < .4 ? .4 : opacity})` }}>
         <CardActionArea component={Link} to={"/characters/" + character.id}>
@@ -91,7 +91,7 @@ export const CharacterCard = ({ character }: IProps) => {
             {character.state === CharacterState.INIT_COMPLETE && (
               <Stack spacing={.5}>
                 <Stack direction={"column"}>
-                  <Typography variant="body2" width={180} paddingLeft={1} style={{ fontSize: 12 }}>
+                  <Typography variant="body2" sx={{ width: 180, paddingLeft: 1 }} style={{ fontSize: 12 }}>
                     Skill Points
                   </Typography>
                   <CharacterBasePoints character={character} />

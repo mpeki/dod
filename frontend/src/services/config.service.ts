@@ -20,7 +20,7 @@ export let config: UIOptions = {
  * From here variables can be requested as config.variableName
  *
  * In production:
- *    Will fetch variables from json file from public/environment/environment.json
+ *    Will fetch variables from public/env/environment.json
  *    The json should be compliant with the UIOptions interface definition above
  *
  * In development:
@@ -29,26 +29,16 @@ export let config: UIOptions = {
  * NB: register() is asynchronous, and will have to be
  * awaited before mounting the root component to the DOM
  */
-export const registerConfig = async (): Promise<void> => {
+export const registerConfig = async (developmentConfig?: UIOptions): Promise<void> => {
   console.log("Registering configuration...")
-  if (process.env.NODE_ENV === "production") {
-    console.log(`Reading production configuration from ${process.env.PUBLIC_URL}/env/environment.json ...`);
-    const optionsJson: AxiosResponse = await axios.get(`${process.env.PUBLIC_URL}/env/environment.json`);
+  if (developmentConfig) {
+    config = developmentConfig;
+  } else {
+    const url = new URL("env/environment.json", document.baseURI);
+    console.log(`Reading production configuration from ${url} ...`);
+    const optionsJson: AxiosResponse = await axios.get(url.href);
     config = await interpolate(optionsJson);
     console.log("Production configuration loaded.");
-    console.log(config);
-  } else {
-    console.log("Reading development configuration from .env.* ...");
-    const dateFormatOrder = process.env.REACT_APP_DATE_FORMAT_ORDER
-      ? process.env.REACT_APP_DATE_FORMAT_ORDER.split(",")
-      : ["D", "D", "M", "M", "Y", "Y", "Y", "Y"];
-
-    config = {
-      contextPath: process.env.REACT_APP_CONTEXT_PATH || "",
-      gameApiUri: process.env.REACT_APP_GAME_API_URI || "",
-      authRedirectUri: process.env.REACT_APP_AUTH_REDIRECT_URI || "",
-      authority: process.env.REACT_APP_AUTHORITY || ""
-    };
   }
   console.log(`Application configuration: ${JSON.stringify(config)}`);
 };

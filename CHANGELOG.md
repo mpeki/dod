@@ -1,3 +1,16 @@
+## [1.20.62-rc.1](https://github.com/mpeki/dod/compare/v1.20.61...v1.20.62-rc.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **security:** fix build ([d60f352](https://github.com/mpeki/dod/commit/d60f35283ae237933f53dbf1d21bd32d8075d22a))
+* **security:** new keycloak baseline ([7cef877](https://github.com/mpeki/dod/commit/7cef877f25b9cd53551aacafd1f2b86e7e971113))
+* **security:** update github build action ([6fd58f9](https://github.com/mpeki/dod/commit/6fd58f90350ee0b79f25247984c4b64902c19d77))
+* **security:** update ui dependencies ([d1bb2d4](https://github.com/mpeki/dod/commit/d1bb2d45524a85c6c65ec3b03224aa07ee9ed49d))
+* **security:** updated gradle and java ([8b4302d](https://github.com/mpeki/dod/commit/8b4302dfd973f9eafec68b456626d8b0bf4f7bea))
+* **security:** updated Nginx ([e85a96c](https://github.com/mpeki/dod/commit/e85a96c7212e56c13f939916f7c07ca34c922b0c))
+* **security:** upgrade Keycloak to 26.8.3 and remove unused Java clients ([bf93783](https://github.com/mpeki/dod/commit/bf937837d221370531abb2d5282696b82ca61bb3))
+
 ## [1.20.61](https://github.com/mpeki/dod/compare/v1.20.60...v1.20.61) (2026-02-10)
 
 
