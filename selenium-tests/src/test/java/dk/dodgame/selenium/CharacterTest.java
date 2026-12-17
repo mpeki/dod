@@ -102,7 +102,7 @@ class CharacterTest {
         characterHelper = new CharacterHelper(driver);
         navigationHelper = new NavigationHelper(driver);
         languageHelper = new LanguageHelper(driver);
-        languageHelper.setLanguage(driver, LanguageHelper.ENGLISH);
+        languageHelper.setLanguage(LanguageHelper.ENGLISH);
         navigationHelper.goHome();
     }
 
@@ -112,7 +112,7 @@ class CharacterTest {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         driver.manage().logs().get(LogType.BROWSER);
 
-        languageHelper.setLanguage(driver, LanguageHelper.DANISH);
+        languageHelper.setLanguage(LanguageHelper.DANISH);
         By danishCharactersTab = By.xpath("//a[normalize-space(.)='Karakterer']");
         navigationHelper.waitFor(danishCharactersTab);
         driver.get("http://ui:80/items");
@@ -120,7 +120,7 @@ class CharacterTest {
         wait.until(browser -> !browser.findElements(By.cssSelector("[role='grid'] [role='row'][data-id]")).isEmpty());
         assertTrue(driver.getCurrentUrl().endsWith("/items"));
 
-        languageHelper.setLanguage(driver, LanguageHelper.ENGLISH);
+        languageHelper.setLanguage(LanguageHelper.ENGLISH);
         String charName = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
         characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN, js);
@@ -134,20 +134,30 @@ class CharacterTest {
 
         // Verify the generated print document without opening Chrome's native dialog.
         js.executeScript("""
-            const descriptor = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "contentWindow");
-            Object.defineProperty(HTMLIFrameElement.prototype, "contentWindow", {
-              ...descriptor,
-              get() {
-                const frameWindow = descriptor.get.call(this);
-                if (frameWindow && this.id === "printWindow") {
-                  frameWindow.print = () => {
-                    window.printedSheetValues = Array.from(frameWindow.document.querySelectorAll("input"),
-                      input => input.value);
-                  };
-                }
-                return frameWindow;
+            const capturePrint = frame => {
+              if (!frame.contentWindow) return false;
+              const frameWindow = frame.contentWindow;
+              frameWindow.print = () => {
+                window.printedSheetValues = Array.from(
+                  frameWindow.document.querySelectorAll("input"), input => input.value);
+              };
+              return true;
+            };
+
+            const observer = new MutationObserver(() => {
+              const frame = document.getElementById("printWindow");
+              if (!frame) return;
+
+              const patchAfterLoad = () => {
+                if (capturePrint(frame)) observer.disconnect();
+              };
+              if (frame.contentDocument?.readyState === "complete") {
+                patchAfterLoad();
+              } else {
+                frame.addEventListener("load", patchAfterLoad, { once: true });
               }
             });
+            observer.observe(document.body, { childList: true, subtree: true });
             """);
         navigationHelper.waitAndClick(By.cssSelector("button[title='print']"));
         navigationHelper.waitAndClick(By.cssSelector("button[aria-label='Print']"));
