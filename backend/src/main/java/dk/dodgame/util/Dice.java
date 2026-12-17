@@ -4,6 +4,7 @@ package dk.dodgame.util;
 import java.security.SecureRandom;
 
 public class Dice {
+	private static final SecureRandom RANDOM = new SecureRandom();
 
 	public static final String PLAIN_REGEX = "[t]";
 	public static final String ADD_REGEX   = "[t+]";
@@ -163,6 +164,6 @@ public class Dice {
 	/* -------- raw random roll -------- */
 
 	private static int rollOnce(int sides) {
-		return new SecureRandom().nextInt(Math.max(1, sides)) + 1;
+		return RANDOM.nextInt(Math.max(1, sides)) + 1;
 	}
 }

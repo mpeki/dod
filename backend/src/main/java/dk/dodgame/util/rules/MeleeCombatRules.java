@@ -117,11 +117,20 @@ public class MeleeCombatRules {
       MeleeWeaponBlockAction blockAction) {
     Fighter defendingFighter = (Fighter) blockAction.getActor();
     CharacterDTO defendingCharacter = defendingFighter.getCharacter();
-    CharacterItemDTO primaryWeapon = FightRules.getPrimaryWeapon(defendingCharacter);
-    //        log.info("{} is trying to block with a {}", defendingCharacter.getName(), primaryWeapon.getItemName());
-    blockAction.setActionResult(SkillRules.testSkill(
-        defendingCharacter.getSkill(primaryWeapon.getItemName()), Dice.roll("1t20"), blockAction.getModifier(),
-        blockAction.getDifficulty()));
+    CharacterItemDTO blockingWeapon = blockAction.getMeleeWeapon();
+    int roll = Dice.roll("1t20");
+    if (blockingWeapon == null) {
+      blockAction.setActionResult(ActionResult.FAILURE);
+    } else {
+      var blockingSkill = defendingCharacter.getSkill(blockingWeapon.getItemName());
+      if (blockingSkill == null) {
+        blockAction.setActionResult(SkillRules.testSkill(
+            blockAction.getFv() + blockAction.getModifier(), roll, blockAction.getDifficulty()));
+      } else {
+        blockAction.setActionResult(SkillRules.testSkill(
+            blockingSkill, roll, blockAction.getModifier(), blockAction.getDifficulty()));
+      }
+    }
     if (attackAction.getActionResult().isSuccess() && blockAction.getActionResult().isFailure()) {
       //			log.info("Attack was successful and block failed, applying damage");
       MeleeCombatRules.doHit(attackAction);
@@ -200,7 +209,7 @@ public class MeleeCombatRules {
     }
     if (action instanceof MeleeWeaponBlockAction blockAction && blockAction.getActor() instanceof Fighter blocker) {
       result.actorName(blocker.getCharacter().getName());
-      result.actionItemName(action.getMeleeWeapon().getItemName());
+      result.actionItemName(action.getMeleeWeapon() == null ? "no weapon" : action.getMeleeWeapon().getItemName());
       result.actionResult(action.getActionResult().name());
       result.difficulty(action.getDifficulty().name());
 

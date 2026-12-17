@@ -2,7 +2,6 @@ package dk.dodgame.system.rule;
 
 import java.util.List;
 
-import org.kie.api.KieBase;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.kie.api.runtime.rule.AgendaFilter;
@@ -33,35 +32,30 @@ public class DroolsService {
 	}
 
 	public int executeGroupFlowRulesFor(List<DODFact> dodFacts, String... agendaGroups) {
-		KieBase kieBase = kieContainer.getKieBase();
-/*
-		for (KiePackage kp : kieBase.getKiePackages()) {
-			for (Rule rule : kp.getRules()) {
-				log.debug("Package {} rule {}", kp, rule.getName());
-			}
-		}
-*/
 		KieSession kieSession = kieContainer.newKieSession();
-		kieSession.addEventListener(new LoggingAgendaEventListener());
+		try {
+			kieSession.addEventListener(new LoggingAgendaEventListener());
 //		kieSession.addEventListener(new DebugAgendaEventListener());          // agenda tracing
 //		kieSession.addEventListener(new DebugRuleRuntimeEventListener());
-		kieSession.setGlobal("skillService", skillService);
-		kieSession.setGlobal("itemService", itemService);
+			kieSession.setGlobal("skillService", skillService);
+			kieSession.setGlobal("itemService", itemService);
 
-		for (String ruleFlowGroup : agendaGroups) {
-			kieSession.getAgenda().getAgendaGroup(ruleFlowGroup).setFocus();
+			for (String ruleFlowGroup : agendaGroups) {
+				kieSession.getAgenda().getAgendaGroup(ruleFlowGroup).setFocus();
+			}
+			for (DODFact dodFact : dodFacts) {
+				kieSession.insert(dodFact);
+			}
+			return kieSession.fireAllRules();
+		} finally {
+			kieSession.dispose();
 		}
-		for (DODFact dodFact : dodFacts) {
-			kieSession.insert(dodFact);
-		}
-		int numRulesFired = kieSession.fireAllRules();
-		kieSession.dispose();
-		return numRulesFired;
 	}
 
 	public int executeRulesFor(List<DODFact> dodFacts, AgendaFilter filter) {
 		KieSession kieSession = kieContainer.newKieSession();
-		log.debug("KieSession created - listing rules in session: ");
+		try {
+			log.debug("KieSession created - listing rules in session: ");
 /*
 		for (KiePackage kiePackage : kieSession.getKieBase().getKiePackages()) {
 			for (Rule rule : kiePackage.getRules()) {
@@ -69,14 +63,15 @@ public class DroolsService {
 			}
 		}
 */
-		kieSession.addEventListener(new LoggingAgendaEventListener());
-		kieSession.setGlobal("itemService", itemService);
-		kieSession.setGlobal("skillService", skillService);
-		for (DODFact dodFact : dodFacts) {
-			kieSession.insert(dodFact);
+			kieSession.addEventListener(new LoggingAgendaEventListener());
+			kieSession.setGlobal("itemService", itemService);
+			kieSession.setGlobal("skillService", skillService);
+			for (DODFact dodFact : dodFacts) {
+				kieSession.insert(dodFact);
+			}
+			return kieSession.fireAllRules(filter);
+		} finally {
+			kieSession.dispose();
 		}
-		int numRulesFired = kieSession.fireAllRules(filter);
-		kieSession.dispose();
-		return numRulesFired;
 	}
 }
