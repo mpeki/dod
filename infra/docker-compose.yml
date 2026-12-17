@@ -32,7 +32,7 @@ services:
 #      - ./security/dodgame.jks:/tmp/dodgame.jks
 
   security:
-    image: "macp/dod-keycloak:26.3"
+    image: "macp/dod-keycloak:26.8.3"
     build:
       context: ../security/keycloak
     entrypoint: ''
@@ -43,8 +43,8 @@ services:
     depends_on:
       - db
     environment:
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
       KEYCLOAK_LOGLEVEL: DEBUG
       ROOT_LOGLEVEL: DEBUG
       KC_DB_URL_DATABASE: keycloakDB

@@ -10,7 +10,7 @@ export const PrintStatusStats = ({ character: Character }: IProps) => {
 
   return (
     <>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextField
           id="standard-multiline-static"
           label="Rygte"
@@ -18,14 +18,13 @@ export const PrintStatusStats = ({ character: Character }: IProps) => {
           rows={2}
           defaultValue=""
           variant="standard"
-          InputProps={{
+          slotProps={{ input: {
             readOnly: true,
             style: {fontSize: inputTextSize}
-          }}
-          InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+          }, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextField
           id="standard-multiline-static"
           label="Status"
@@ -33,11 +32,10 @@ export const PrintStatusStats = ({ character: Character }: IProps) => {
           rows={2}
           defaultValue=""
           variant="standard"
-          InputProps={{
+          slotProps={{ input: {
             readOnly: true,
             style: {fontSize: inputTextSize}
-          }}
-          InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+          }, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
         />
       </Grid>
     </>

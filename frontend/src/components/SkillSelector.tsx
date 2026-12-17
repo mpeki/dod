@@ -3,12 +3,11 @@ import { GroupType } from "../types/group";
 import { useCallback, useEffect, useState } from "react";
 import { useSkillService } from "../services/skill.service";
 import { Skill } from "../types/skill";
-import Select from "react-select";
+import Select, { type OnChangeValue } from "react-select";
 // import Select, { SelectChangeEvent } from '@mui/material/Select';
 import { EnumHelpers } from "../utils/EnumHelpers";
 import makeAnimated from "react-select/animated";
 import { SkillList } from "../pages/Skill/SkillList";
-import { OnChangeValue } from "react-select/dist/declarations/src/types";
 import { showFatalConnectionErrorSnackbar } from "../utils/DODSnackbars";
 import { Grid } from "@mui/material";
 import { useTranslation } from "react-i18next";
@@ -28,7 +27,7 @@ export interface GroupedOption {
 
 const animatedComponents = makeAnimated();
 
-export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: IProps): JSX.Element => {
+export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: IProps): React.JSX.Element => {
 
   const { getAllSkills } = useSkillService();
   const [shownSkills, setShownSkills] = useState<Skill[]>([]);
@@ -107,7 +106,7 @@ export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: 
   const allExcludedSkills : Record<string,Skill> = { ...excludedSkills, ...racialExcludedSkills };
   return (
     <Grid container spacing={1} direction={"row"}>
-      <Grid item xs={6} md={6}>
+      <Grid size={{ xs: 6, md: 6 }}>
         <Select
           autoFocus={true}
           isMulti
@@ -125,7 +124,7 @@ export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: 
           noOptionsMessage={() => <NoFiltersMessageComponent/>}
         />
       </Grid>
-      <Grid item xs={6} md={6}>
+      <Grid size={{ xs: 6, md: 6 }}>
           <SkillList excludedSkills={allExcludedSkills} skills={shownSkills.length === 0 && !hasFiltersApplied? skills : shownSkills} selectSkillHandler={selectSkillHandler}/>
       </Grid>
     </Grid>

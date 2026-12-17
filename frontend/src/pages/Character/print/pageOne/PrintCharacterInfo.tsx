@@ -21,66 +21,58 @@ export const PrintCharacterInfo = ({ character, username }: ICharacterProps) => 
   return (
     <>
       <Grid container spacing={2} >
-        <Grid item xs={3}>
+        <Grid size={3}>
           <TextField label={t("char:detail.info.name")}
                      defaultValue={character.name}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size={"small"}/>
           <TextField label={t("char:detail.info.socialStatus.title")}
                      defaultValue={t(`char:detail.info.socialStatus.${character.socialStatus}`)}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
         </Grid>
-        <Grid item xs={3}>
+        <Grid size={3}>
           <TextField label={t("char:detail.info.player")}
                      defaultValue={username}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
           <TextField label={t("char:detail.info.profession")}
                      defaultValue={"-"}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
         </Grid>
-        <Grid item xs={2}>
+        <Grid size={2}>
           <TextField label={t("char:detail.info.race")}
                      defaultValue={t(`races:${character.race.name}`)}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
           <TextField label={t("char:detail.info.height")}
                      defaultValue={character.looks.height}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
         </Grid>
-        <Grid item xs={2}>
+        <Grid size={2}>
           <TextField label={t("char:detail.info.age.title")}
                      defaultValue={t(`char:detail.info.age.${character.ageGroup}`)}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
           <TextField label={t("char:detail.info.weight")}
                      defaultValue={character.looks.weight}
                      variant="standard"
-                     inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-                     InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+                     slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
 
         </Grid>
       </Grid>
       <Grid container spacing={2}>
-        <Grid item xs={11}>
+        <Grid size={11}>
           <TextField
             id="standard-multiline-static"
             label={t("char:detail.info.looks")}
@@ -89,12 +81,11 @@ export const PrintCharacterInfo = ({ character, username }: ICharacterProps) => 
             maxRows={2}
             defaultValue={`Has ${character.looks.hairLength} ${character.looks.hairColor} hair and ${character.looks.eyeColor} eyes, a ${character.looks.voice} voice, and a ${character.looks?.beardLength}.`}
             variant="standard"
-            inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-            InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+            slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
             fullWidth={true}
           />
         </Grid>
-        <Grid item xs={11}>
+        <Grid size={11}>
           <TextField
             id="standard-multiline-static"
             label={t("char:detail.info.goals")}
@@ -104,8 +95,7 @@ export const PrintCharacterInfo = ({ character, username }: ICharacterProps) => 
             defaultValue="-"
             variant="standard"
             fullWidth={true}
-            inputProps={{style: {fontSize: inputTextSize}}} // font size of input text
-            InputLabelProps={{style: {fontSize: inputTextLabelSize}}}
+            slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
           />
         </Grid>
       </Grid>

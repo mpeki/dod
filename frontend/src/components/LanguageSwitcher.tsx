@@ -1,25 +1,10 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import ReactFlagsSelect from "react-flags-select";
 import classes from "./LanguageSwitcher.module.css";
 
-const getBrowserLanguage = () => {
-  const browserLang = navigator.language || navigator.languages[0];
-  const lang = browserLang.split('-')[0]; // Get the language part (e.g., "en" from "en-US")
-  return lang;
-};
-
-const LanguageSwitcher: React.FC = () => {
-  const { i18n } = useTranslation();
-  const defaultLanguage = (["en", "da"].includes(getBrowserLanguage()) ? getBrowserLanguage() : "en") === "en" ? "GB" : "DK";
-  const [selected, setSelected] = useState(defaultLanguage);
-
-  const changeLanguage = useCallback((lng: string) => {
-    i18n.changeLanguage(lng).then();
-  }, [i18n]);
-  useEffect(() => {
-    changeLanguage(selected === 'GB' ? 'en' : 'da');
-  }, [changeLanguage, selected]);
+const LanguageSwitcher = () => {
+  const { i18n } = useTranslation("tabs");
+  const selected = i18n.resolvedLanguage === "da" ? "DK" : "GB";
 
   return (
     <div className={classes.languageSwitcher}>
@@ -27,13 +12,13 @@ const LanguageSwitcher: React.FC = () => {
         countries={["GB", "DK"]}
         showSelectedLabel={false}
         selected={selected}
-        onSelect={(code) => { changeLanguage(code === 'GB' ? 'en' : 'da'); setSelected(code); }}
+        onSelect={(code) => void i18n.changeLanguage(code === "DK" ? "da" : "en")}
         selectedSize={14}
         fullWidth={false}
         showOptionLabel={false}
       />
     </div>
   );
-}
+};
 
 export default LanguageSwitcher;

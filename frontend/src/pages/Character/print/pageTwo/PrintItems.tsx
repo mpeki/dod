@@ -16,7 +16,7 @@ export const PrintItems = ({ character }: IProps) => {
     const [items, setItems] = useState<Map<string, Item>>(new Map());
 
     const itemRows = () => {
-      const result: JSX.Element[] = [];
+      const result: React.JSX.Element[] = [];
       items.forEach((item, key) => {
         if (item.itemType !== "MELEE_WEAPON" && item.itemType !== "RANGED_WEAPON" && item.itemType !== "SHIELD") return;
         result.push(<TableRow key={item.id}>
@@ -39,7 +39,7 @@ export const PrintItems = ({ character }: IProps) => {
 
     return (
       <>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <StyledTable style={{ marginTop: '40px' }}>
             <Table>
               <TableHead>
@@ -54,7 +54,7 @@ export const PrintItems = ({ character }: IProps) => {
             </Table>
           </StyledTable>
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <StyledTable style={{ marginTop: '40px' }}>
             <Table>
               <TableHead>

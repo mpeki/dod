@@ -23,8 +23,8 @@ const styles = {
 export const Error401 = () => {
   return (
     <Grid container style={styles.settingsContainer}>
-      <Grid item style={styles.imageContainer}></Grid>
-      <Grid item style={styles.textContainer}>
+      <Grid style={styles.imageContainer}></Grid>
+      <Grid style={styles.textContainer}>
         <Typography sx={{ p: 2 }} variant="h5" align={"justify"}>
           None Shall Pass!
         </Typography>

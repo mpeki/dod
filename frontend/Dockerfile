@@ -1,19 +1,19 @@
 # ---------- Builder stage ----------
-# Pin the exact Node patch you’ve standardised on
-ARG NODE_VERSION=24.3.0
+# Keep the default in sync with .node-version.
+ARG NODE_VERSION=24.24.0
 FROM node:${NODE_VERSION}-alpine AS builder
 
 # Faster, repeatable installs
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # Copy the rest only after deps are cached
 COPY . .
 RUN npm run build   # outputs static files in /app/build
 
 # ---------- Runtime stage ----------
-FROM nginx:1.27.1-alpine
+FROM nginx:1.30.9-alpine
 
 # Clean default HTML & copy our build
 RUN rm -rf /usr/share/nginx/html/*

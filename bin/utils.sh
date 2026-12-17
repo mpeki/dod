@@ -1,23 +1,14 @@
 #!/usr/bin/env bash
 
 utils_help() {
-  printf "\nThis is a project helper for the %s, it will help you get up and running.\n\n\
-    Usage: \n\n\
-        \$ ./%s.sh <command> [<options>] [<subcommand>]\n\n\
-    Available commands: \n\n\
-        git\n\
-            Handles git specific tasks, like adding a project to the Tia GitLab server.\n\n\
-        build\n\
-            Build the project.\n\n\
-        run\n\
-            Run the project with dependencies.\n\n\
-        deploy\n\
-            Deploy the project.\n\n\
-        help\n\
-            Prints this message or to get help with a specific command use: \"./dod.sh <command> help\".\n\n\
-    Examples:
-        \$ ./dod.sh git addProject\n\
-        \$ ./dod.sh build help\n\n"
+  cat <<'HELP'
+Usage: ./dod.sh <command> [options] [subcommand]
+
+  run local     Run MySQL and Keycloak in Docker, and the API and UI locally.
+  run docker    Run the entire application in Docker.
+  run help      Show startup options.
+  build help    Show build options.
+HELP
 }
 
 utils_selectOp() {

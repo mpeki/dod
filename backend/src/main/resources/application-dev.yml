@@ -7,11 +7,6 @@ spring:
   ###
   datasource:
     url: jdbc:mysql://localhost:3306/dodcoreDB
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/dodgame
 logging:
   level:
     root: INFO

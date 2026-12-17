@@ -11,7 +11,7 @@ export const PrintSpells = ({character} : IProps) => {
 
   const { t } = useTranslation("char");
   const spellRows = () => {
-    const result: JSX.Element[] = [];
+    const result: React.JSX.Element[] = [];
     let emptyRows = 14
     for(let i = 0; i < emptyRows; i++) {
       result.push(<TableRow key={i} style={{ height: "22px" }}>

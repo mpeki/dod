@@ -4,7 +4,7 @@ import { CharacterCard } from "./CharacterCard";
 import { AddCharacter } from "./AddCharacter";
 import { Fab, Stack, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import Grid from "@mui/system/Unstable_Grid";
+import Grid from "@mui/material/Grid";
 import charCreationImg from "../../img/new_character.png";
 import { EmptyCharacterCard } from "./EmptyCharacterCard";
 import withFlashing from "../../components/withFlashing";
@@ -81,7 +81,7 @@ export const CharacterOverview = (): React.JSX.Element => {
             <Typography sx={{ p: 2 }} variant="body2" gutterBottom align={"justify"}>
               {t("master.description")}
             </Typography>
-            <Grid container justifyContent="center" style={styles.characterContainer}>
+            <Grid container sx={{ justifyContent: "center" }} style={styles.characterContainer}>
               {characters && characters.map((char: Character) => <CharacterCard key={char.id} character={char} />)}
               {[...Array(10 - characters.length)].map((_, index) => (
                 <EmptyCharacterCard key={index}>

@@ -14,7 +14,14 @@ function Loading() {
   return <h2>🌀 Loading...</h2>;
 }
 
-registerConfig().then(() => {
+const developmentConfig = import.meta.env.DEV ? {
+  contextPath: import.meta.env.REACT_APP_CONTEXT_PATH || "",
+  gameApiUri: import.meta.env.REACT_APP_GAME_API_URI || "",
+  authRedirectUri: import.meta.env.REACT_APP_AUTH_REDIRECT_URI || "",
+  authority: import.meta.env.REACT_APP_AUTHORITY || "",
+} : undefined;
+
+registerConfig(developmentConfig).then(() => {
   const root = ReactDOM.createRoot(
     document.getElementById("root") as HTMLElement
   );
@@ -24,6 +31,13 @@ registerConfig().then(() => {
     client_id: "dodgame-api",
     redirect_uri: `${config.authRedirectUri}`,
     post_logout_redirect_uri: `${config.authRedirectUri}`,
+    onSigninCallback: () => {
+      const url = new URL(window.location.href);
+      for (const parameter of ["code", "state", "session_state", "iss"]) {
+        url.searchParams.delete(parameter);
+      }
+      window.history.replaceState(window.history.state, "", url);
+    },
     response_type: "code",
     grant_type: "authorization_code"
   };

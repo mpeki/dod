@@ -61,7 +61,8 @@ class JwtAuthConverterTest {
     AbstractAuthenticationToken token = converter.convert(jwt);
 
     assertNotNull(token);
-    assertEquals(null, token.getName());
+    // Spring Security 7 represents a missing principal name with an empty string.
+    assertEquals("", token.getName());
     assertEquals(2, token.getAuthorities().size());
     assertTrue(token.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ROLE1")));
     assertTrue(token.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ROLE2")));

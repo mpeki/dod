@@ -2,27 +2,24 @@ package dk.dodgame.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.springframework.http.HttpMethod.DELETE;
-import static org.springframework.http.HttpMethod.GET;
-
-import java.util.List;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
-import org.springframework.boot.web.client.RestTemplateBuilder;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.FormHttpMessageConverter;
-import org.springframework.http.converter.StringHttpMessageConverter;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.HttpServerErrorException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.extern.slf4j.Slf4j;
@@ -45,19 +42,14 @@ public class FlowTestHelper {
 
 	private final String serviceUrl;
 	private final HttpHeaders headers;
-	private final RestTemplate restTemplate;
+	private final HttpClient httpClient;
+	private final ObjectMapper mapper;
 
 	public FlowTestHelper(String authUrl, String serviceUrl, HttpHeaders headers) {
 		this.serviceUrl = serviceUrl;
-		ObjectMapper mapper = new ObjectMapper()
+		this.mapper = new ObjectMapper()
 				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-		restTemplate = new RestTemplateBuilder()
-				.additionalMessageConverters(
-					new MappingJackson2HttpMessageConverter(mapper),
-					new FormHttpMessageConverter(),
-					new StringHttpMessageConverter()
-				)
-				.build();
+		httpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
 		try {
 			headers.setBearerAuth(getAuthToken(authUrl));
 		} catch (JsonProcessingException e) {
@@ -69,13 +61,11 @@ public class FlowTestHelper {
 	String getAuthToken(String authUrl) throws JsonProcessingException {
 
 		String authRequest = "username=msp&password=msp123&client_id=dodgame-api&grant_type=password";
-		HttpHeaders headers = new HttpHeaders();
-		headers.set("Content-Type", "application/x-www-form-urlencoded");
-		HttpEntity<String> authRequestEntity = new HttpEntity<>(authRequest, headers);
+		HttpHeaders requestHeaders = new HttpHeaders();
+		requestHeaders.set("Content-Type", "application/x-www-form-urlencoded");
 		
 		// Use Map instead of String to properly deserialize the JSON response
-		ResponseEntity<Map> authResponse = restTemplate.postForEntity(
-				authUrl, authRequestEntity, Map.class);
+		ResponseEntity<Map> authResponse = send("POST", authUrl, requestHeaders, authRequest, Map.class);
 
 		assertEquals(HttpStatus.OK, authResponse.getStatusCode());
 		assertNotNull(authResponse.getBody());
@@ -91,7 +81,7 @@ public class FlowTestHelper {
 	void assertDeleted(String charId) {
 		String getCharacterUrl = serviceUrl + "/char/" + charId;
 		HttpClientErrorException thrown = Assertions.assertThrows(
-				HttpClientErrorException.class, () -> restTemplate.exchange(getCharacterUrl, GET, new HttpEntity<>(headers), Void.class));
+				HttpClientErrorException.class, () -> get(getCharacterUrl, Void.class));
 		assertEquals(HttpStatus.NOT_FOUND, thrown.getStatusCode());
 	}
 
@@ -101,8 +91,7 @@ public class FlowTestHelper {
 
 	String[] createManyCharacters(int numChar, String race) {
 		String bulkCreateCharactersUrl = serviceUrl + "/char/bulk/create/" + numChar + "/" + race;
-		HttpEntity<List<String>> request = new HttpEntity<>(headers);
-		ResponseEntity<String[]> createdResponse = restTemplate.postForEntity(bulkCreateCharactersUrl, request, String[].class);
+		ResponseEntity<String[]> createdResponse = post(bulkCreateCharactersUrl, null, String[].class);
 		return createdResponse.getBody();
 	}
 
@@ -116,9 +105,7 @@ public class FlowTestHelper {
 				.hero(isHero)
 				.build();
 
-		HttpEntity<CharacterDTO> request = new HttpEntity<>(character, headers);
-		ResponseEntity<CharacterDTO> createdResponse = restTemplate.postForEntity(
-				createCharacterUrl, request, CharacterDTO.class);
+		ResponseEntity<CharacterDTO> createdResponse = post(createCharacterUrl, character, CharacterDTO.class);
 
 		assertEquals(expectedStatus, createdResponse.getStatusCode());
 		if (doAsserts) {
@@ -131,7 +118,7 @@ public class FlowTestHelper {
 
 	CharacterDTO getCharById(String charId) {
 		String getCharacterUrl = serviceUrl + "/char/" + charId;
-		ResponseEntity<CharacterDTO> getResponse = restTemplate.exchange(getCharacterUrl, GET, new HttpEntity<>(headers), CharacterDTO.class);
+		ResponseEntity<CharacterDTO> getResponse = get(getCharacterUrl, CharacterDTO.class);
 		assertEquals(HttpStatus.OK, getResponse.getStatusCode());
 		return getResponse.getBody();
 	}
@@ -146,9 +133,7 @@ public class FlowTestHelper {
 				.modifier(amountToBuy)
 				.build();
 
-		HttpEntity<ChangeRequest> changeRequest = new HttpEntity<>(increaseHeroPoints, headers);
-		ResponseEntity<ChangeRequest> changeResponse = restTemplate.postForEntity(
-				changeCharUrl, changeRequest, ChangeRequest.class);
+		ResponseEntity<ChangeRequest> changeResponse = post(changeCharUrl, increaseHeroPoints, ChangeRequest.class);
 		assertEquals(HttpStatus.OK, changeResponse.getStatusCode());
 		assertNotNull(changeResponse.getBody());
 		assertEquals(ChangeStatus.APPROVED, changeResponse.getBody().getStatus());
@@ -166,9 +151,7 @@ public class FlowTestHelper {
 				.changeKey(baseTrait)
 				.build();
 
-		HttpEntity<ChangeRequest> changeRequest = new HttpEntity<>(increaseBaseTrait, headers);
-		ResponseEntity<ChangeRequest> changeResponse = restTemplate.postForEntity(
-				changeCharUrl, changeRequest, ChangeRequest.class);
+		ResponseEntity<ChangeRequest> changeResponse = post(changeCharUrl, increaseBaseTrait, ChangeRequest.class);
 		assertEquals(HttpStatus.OK, changeResponse.getStatusCode());
 		assertNotNull(changeResponse.getBody());
 		assertEquals(ChangeStatus.APPROVED, changeResponse.getBody().getStatus());
@@ -208,9 +191,7 @@ public class FlowTestHelper {
 				.changeKey(skill.getKey())
 				.build();
 		//Buy skills
-		HttpEntity<ChangeRequest> changeRequest = new HttpEntity<>(buySkillRequest, headers);
-		ResponseEntity<ChangeRequest> buySkillResponse = restTemplate.postForEntity(
-				changeCharUrl, changeRequest, ChangeRequest.class, headers);
+		ResponseEntity<ChangeRequest> buySkillResponse = post(changeCharUrl, buySkillRequest, ChangeRequest.class);
 
 		assertEquals(HttpStatus.OK, buySkillResponse.getStatusCode());
 		return buySkillResponse;
@@ -218,7 +199,7 @@ public class FlowTestHelper {
 
 	SkillDTO[] fetchAvailableSkills() {
 		String fetchSkillsUrl = serviceUrl + "/skill";
-		ResponseEntity<SkillDTO[]> skillsResponse = restTemplate.exchange(fetchSkillsUrl, GET, new HttpEntity<>(headers), SkillDTO[].class);
+		ResponseEntity<SkillDTO[]> skillsResponse = get(fetchSkillsUrl, SkillDTO[].class);
 		return skillsResponse.getBody();
 	}
 
@@ -231,9 +212,7 @@ public class FlowTestHelper {
 				.changeKey(CharacterState.READY_TO_PLAY)
 				.build();
 
-		HttpEntity<ChangeRequest> changeRequest = new HttpEntity<>(readyForPlayRequest, headers);
-		ResponseEntity<ChangeRequest> response = restTemplate.postForEntity(
-				changeCharUrl, changeRequest, ChangeRequest.class, headers);
+		ResponseEntity<ChangeRequest> response = post(changeCharUrl, readyForPlayRequest, ChangeRequest.class);
 
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		return response;
@@ -241,7 +220,7 @@ public class FlowTestHelper {
 
 	void deleteCharacter(String charId) {
 		String deleteCharacterUrl = serviceUrl + "/char/" + charId;
-		restTemplate.exchange(deleteCharacterUrl, DELETE, new HttpEntity<>(headers), Void.class);
+		send("DELETE", deleteCharacterUrl, headers, null, Void.class);
 		//Make sure it is gone!
 		assertDeleted(charId);
 	}
@@ -249,9 +228,60 @@ public class FlowTestHelper {
 	public CharacterDTO[] fetchAllCharacters() {
 		String fetchAllCharactersUrl = serviceUrl + "/char";
 
-		ResponseEntity<CharacterDTO[]> skillsResponse = restTemplate.exchange(
-				fetchAllCharactersUrl, GET, new HttpEntity<>(headers), CharacterDTO[].class);
+		ResponseEntity<CharacterDTO[]> skillsResponse = get(fetchAllCharactersUrl, CharacterDTO[].class);
 
 		return skillsResponse.getBody();
+	}
+
+	private <T> ResponseEntity<T> get(String url, Class<T> responseType) {
+		return send("GET", url, headers, null, responseType);
+	}
+
+	private <T> ResponseEntity<T> post(String url, Object body, Class<T> responseType) {
+		return send("POST", url, headers, body, responseType);
+	}
+
+	private <T> ResponseEntity<T> send(String method, String url, HttpHeaders requestHeaders,
+			Object body, Class<T> responseType) {
+		HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(url));
+		requestHeaders.forEach((name, values) -> values.forEach(value -> request.header(name, value)));
+		try {
+			HttpRequest.BodyPublisher publisher;
+			if (body == null) {
+				publisher = HttpRequest.BodyPublishers.noBody();
+			} else if (body instanceof String text
+					&& requestHeaders.getContentType() != null
+					&& requestHeaders.getContentType().isCompatibleWith(
+							org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED)) {
+				publisher = HttpRequest.BodyPublishers.ofString(text);
+			} else {
+				if (requestHeaders.getContentType() == null) {
+					request.header(HttpHeaders.CONTENT_TYPE, "application/json");
+				}
+				publisher = HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body));
+			}
+			HttpResponse<byte[]> response = httpClient.send(
+					request.method(method, publisher).build(), HttpResponse.BodyHandlers.ofByteArray());
+			HttpStatusCode status = HttpStatusCode.valueOf(response.statusCode());
+			HttpHeaders responseHeaders = new HttpHeaders();
+			response.headers().map().forEach(responseHeaders::put);
+			byte[] responseBody = response.body();
+			if (status.is4xxClientError()) {
+				throw HttpClientErrorException.create(status, status.toString(), responseHeaders, responseBody,
+						StandardCharsets.UTF_8);
+			}
+			if (status.is5xxServerError()) {
+				throw HttpServerErrorException.create(status, status.toString(), responseHeaders, responseBody,
+						StandardCharsets.UTF_8);
+			}
+			T responseValue = responseBody.length == 0 || responseType == Void.class
+					? null : mapper.readValue(responseBody, responseType);
+			return ResponseEntity.status(status).headers(responseHeaders).body(responseValue);
+		} catch (IOException e) {
+			throw new RuntimeException("HTTP request failed: " + method + " " + url, e);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new RuntimeException("HTTP request interrupted: " + method + " " + url, e);
+		}
 	}
 }

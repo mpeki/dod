@@ -12,7 +12,7 @@ export const PrintBonusXpHp = ({ character: Character }: IProps) => {
 
   return (
     <>
-      <Grid item xs={5}>
+      <Grid size={5}>
         <TextField style={{ marginLeft: "10px" }}
                    id="standard-multiline-static"
                    label={t("detail.skills.bonusExp")}
@@ -20,25 +20,23 @@ export const PrintBonusXpHp = ({ character: Character }: IProps) => {
                    rows={2}
                    defaultValue=""
                    variant="standard"
-                   InputProps={{
+                   slotProps={{ input: {
                      readOnly: true,
                      style: { fontSize: inputTextSize }
-                   }}
-                   InputLabelProps={{ style: { fontSize: inputTextLabelSize } }}
+                   }, inputLabel: { style: { fontSize: inputTextLabelSize } } }}
         />
       </Grid>
-      <Grid item xs={5}>
+      <Grid size={5}>
         <TextField id="standard-multiline-static"
                    label={"Heltepoint"}
                    multiline
                    rows={2}
                    defaultValue=""
                    variant="standard"
-                   InputProps={{
+                   slotProps={{ input: {
                      readOnly: true,
                      style: { fontSize: inputTextSize }
-                   }}
-                   InputLabelProps={{ style: { fontSize: inputTextLabelSize } }}
+                   }, inputLabel: { style: { fontSize: inputTextLabelSize } } }}
         />
       </Grid>
     </>

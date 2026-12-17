@@ -21,7 +21,7 @@ export const CharacterStatus = ({ character }: IProps) => {
   const maxWeightAllowed = baseTraitMap.get("STRENGTH")?.currentValue || 1;
 
   return (
-    <Box width={112} paddingLeft={1}>
+    <Box sx={{ width: 112, paddingLeft: 1 }}>
       <StatusLinearProgress label="Total Hit Points" maxValue={maxTotalKP} currentValue={currentTotalKP} yellowThreshold={maxTotalKP - 3} redThreshold={3} />
       <StatusLinearProgress label={"Psyche"} maxValue={maxPsychePoints} currentValue={currentPsychePoints} yellowThreshold={maxPsychePoints - 3} redThreshold={2}/>
       <StatusLinearProgress label={"Sanity"} maxValue={maxPsychePoints * 2} currentValue={currentPsychePoints * 2} yellowThreshold={maxPsychePoints - 10} redThreshold={6}/>

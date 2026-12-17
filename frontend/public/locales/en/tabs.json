@@ -4,5 +4,7 @@
   "cityTab": "City",
   "wildernessTab": "Wilderness",
   "aboutTab": "About",
-  "settingsAboutTab": "About / Settings"
+  "settingsAboutTab": "About / Settings",
+  "loginTab": "Login",
+  "logoutTab": "Logout"
 }

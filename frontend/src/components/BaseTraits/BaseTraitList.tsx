@@ -8,7 +8,7 @@ interface IProps {
   baseTraits: Record<string, BaseTraitValue> | undefined;
 }
 
-export const BaseTraitList = ({ baseTraits }: IProps): JSX.Element => {
+export const BaseTraitList = ({ baseTraits }: IProps): React.JSX.Element => {
   const {t} = useTranslation("char");
 
   if (baseTraits) {

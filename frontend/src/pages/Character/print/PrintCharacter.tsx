@@ -33,7 +33,7 @@ export const PrintCharacter = () => {
   return (
     <Container maxWidth="md">
       <Grid container spacing={2}>
-        <Grid item xs={5}>
+        <Grid size={5}>
           <BaseTraitList baseTraits={currentCharacter.baseTraits} />
           <Grid container direction={"row"} spacing={2}>
             <PrintBonusXpHp character={currentCharacter} />
@@ -41,7 +41,7 @@ export const PrintCharacter = () => {
           <PrintCharacterSkillList skills={currentCharacter?.skills || {}}
                                    canRemoveSkill={false} isPrinting={true} />
         </Grid>
-        <Grid item xs={7} style={{ marginTop: '10px' }}>
+        <Grid size={7} style={{ marginTop: '10px' }}>
           <PrintCharacterInfo character={currentCharacter} username={username}  />
           <PrintHeroDetails character={currentCharacter} />
           <Grid container>
@@ -57,7 +57,7 @@ export const PrintCharacter = () => {
       </Grid>
       <div className="page-break" />
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <PrintCharacterBody parts={currentCharacter.bodyParts}/>
           <PrintWeapons character={currentCharacter}/>
           <Grid container spacing={2}>

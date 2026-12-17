@@ -10,7 +10,7 @@ export const PrintButton: React.FC<PrintButtonProps> = ({ show, onPrint }) => {
   if (!show) return null;
 
   return (
-    <IconButton size="small" onClick={onPrint}>
+    <IconButton size="small" onClick={onPrint} aria-label="Print">
       <PrintIcon style={{ fontSize: '16px' }} />
     </IconButton>
   );

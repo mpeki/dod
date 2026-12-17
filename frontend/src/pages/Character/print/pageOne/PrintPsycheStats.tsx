@@ -15,7 +15,7 @@ export const PrintPsycheStats = ({ character }: IProps) => {
 
   return (
     <>
-      <Grid item xs={6} >
+      <Grid size={6} >
         <TextField
           id="standard-multiline-static"
           label="Nervepoint"
@@ -23,14 +23,13 @@ export const PrintPsycheStats = ({ character }: IProps) => {
           rows={2}
           defaultValue={`(${maxPsykePoints * 2}):`}
           variant="standard"
-          InputProps={{
+          slotProps={{ input: {
             readOnly: true,
             style: { fontSize: inputTextSize }
-          }}
-          InputLabelProps={{ style: { fontSize: inputTextLabelSize } }}
+          }, inputLabel: { style: { fontSize: inputTextLabelSize } } }}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextField
           id="standard-multiline-static"
           label="Psykepoint"
@@ -38,11 +37,10 @@ export const PrintPsycheStats = ({ character }: IProps) => {
           rows={2}
           defaultValue={`(${maxPsykePoints}):`}
           variant="standard"
-          InputProps={{
+          slotProps={{ input: {
             readOnly: true,
             style: { fontSize: inputTextSize }
-          }}
-          InputLabelProps={{ style: { fontSize: inputTextLabelSize } }}
+          }, inputLabel: { style: { fontSize: inputTextLabelSize } } }}
         />
       </Grid>
     </>

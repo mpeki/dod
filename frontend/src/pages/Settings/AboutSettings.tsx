@@ -28,8 +28,8 @@ export const AboutSettings = () => {
 
   return (
     <Grid container style={styles.settingsContainer}>
-      <Grid item style={styles.imageContainer}></Grid>
-      <Grid item style={styles.textContainer}>
+      <Grid style={styles.imageContainer}></Grid>
+      <Grid style={styles.textContainer}>
         <About />
         {auth.isAuthenticated && <Settings />}
       </Grid>

@@ -183,11 +183,13 @@ public class CharacterHelper {
 	}
 
 	public void buyWeapon(String weaponKey) {
-		WebElement buyWeaponButton = driver.findElement(By.xpath(".//button[@title='Buy Weapon/Shield']"));
-		buyWeaponButton.click();
-		actions.sendKeys(Keys.TAB, Keys.ARROW_DOWN, weaponKey, Keys.ENTER).perform();
-		actions.sendKeys(Keys.TAB, Keys.TAB, "25", Keys.ENTER).perform();
-		driver.findElement(By.xpath("//button[text()='Buy']")).click();
+		navigationHelper.waitAndClick(By.cssSelector("button[title='Buy Weapon/Shield']"));
+		navigationHelper.waitAndClick(By.cssSelector("#select[role='combobox']"));
+		navigationHelper.waitAndClick(By.cssSelector("[role='option'][data-value='" + weaponKey + "']"));
+		WebElement silver = wait.until(ExpectedConditions.elementToBeClickable(By.name("silver")));
+		silver.click();
+		silver.sendKeys("25");
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[text()='Buy']"))).click();
 	}
 
 	public void sellWeapon(String weaponKey) {

@@ -1,5 +1,4 @@
-import { MemoryRouter, useNavigate } from "react-router-dom";
-import { StaticRouter } from "react-router-dom/server";
+import { BrowserRouter, StaticRouter, useNavigate } from "react-router-dom";
 import { KeyboardShortcutProvider } from "../KeyboardShortcutProvider";
 import { ReactNode } from "react";
 
@@ -28,11 +27,11 @@ export const AppRouter = (props: { children?: ReactNode }) => {
   }
 
   return (
-    <MemoryRouter initialEntries={["/home"]} initialIndex={0}>
+    <BrowserRouter basename={new URL(document.baseURI).pathname}>
       <GlobalShortcuts>
         {children}
       </GlobalShortcuts>
-    </MemoryRouter>
+    </BrowserRouter>
   );
 
 };

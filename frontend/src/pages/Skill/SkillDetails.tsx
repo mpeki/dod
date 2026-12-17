@@ -23,7 +23,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert(
 });
 
 
-export const SkillDetails = ({ characterId, charSkill, onConfirm }: IProps): JSX.Element => {
+export const SkillDetails = ({ characterId, charSkill, onConfirm }: IProps): React.JSX.Element => {
 
   const { doChange } = useChangeService();
   // const { trainSkill } = useSkillService();
@@ -35,7 +35,7 @@ export const SkillDetails = ({ characterId, charSkill, onConfirm }: IProps): JSX
     setOpen(true);
   };
 
-  const handleClose = (event?: React.SyntheticEvent | Event, reason?: string) => {
+  const handleClose = (event?: React.SyntheticEvent | Event | null, reason?: string) => {
     if (reason === 'clickaway') {
       return;
     }

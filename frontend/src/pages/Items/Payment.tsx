@@ -109,34 +109,35 @@ export const Payment = ({ handleClose, paymentHandler, itemName, goldOwned, silv
     setQuantity(q)
   }
 
-  const showPayment = ( amountOwned: number, currency: Currency, price: number): JSX.Element => {
+  const showPayment = ( amountOwned: number, currency: Currency, price: number): React.JSX.Element => {
     const currencyPayed = currency === 'silver' ? silverPayed : currency === 'gold' ? goldPayed : copperPayed;
 
     return (
-      <Grid container direction={"row"} alignItems={"center"} >
-        <Grid item marginLeft={-1}>
-          <Typography alignItems={"center"} id="modal-modal-title" component="h6">
+      <Grid container direction={"row"} sx={{ alignItems: "center" }} >
+        <Grid sx={{ marginLeft: -1 }}>
+          <Typography sx={{ alignItems: "center" }} id="modal-modal-title" component="h6">
             {t("form.funds.leading.text", { amountOwned: amountOwned, currency: t(currency) })}
           </Typography>
         </Grid>
-        <Grid item marginLeft={2} marginBottom={3}>
+        <Grid sx={{ marginLeft: 2, marginBottom: 3 }}>
           <TextField
               // disabled={price === 0}
               label={t(currency)}
+              name={currency}
               value={currencyPayed}
               type="number"
               margin="none"
               variant={"standard"}
-              InputLabelProps={{
-                shrink: true
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: { min: 0, max: amountOwned },
               }}
-              InputProps={{ inputProps: { min: 0, max: amountOwned } }}
               onChange={event => handlePaymentChange(event, currency)}
               onFocus={event => {event.target.select()}}
           />
         </Grid>
-        <Grid item>
-          <Typography alignItems={"center"} id="modal-modal-title" component="h6">
+        <Grid>
+          <Typography sx={{ alignItems: "center" }} id="modal-modal-title" component="h6">
             {t("form.funds.trailing.text", { remaining: (amountOwned - currencyPayed), currency: currency })}
           </Typography>
         </Grid>
@@ -148,8 +149,8 @@ export const Payment = ({ handleClose, paymentHandler, itemName, goldOwned, silv
   const noBuy : boolean = silverPrice === 0 || state.payedTotalInSilver < (silverPrice * quantity)
 
   return (
-    <Grid container padding={2} alignItems={"center"} columns={2} direction={"row"}>
-      <Grid item marginLeft={2} >
+    <Grid container sx={{ padding: 2, alignItems: "center" }} columns={2} direction={"row"}>
+      <Grid sx={{ marginLeft: 2 }} >
         <TextField
           sx={{ width: 100 }}
           variant={"standard"}
@@ -157,31 +158,30 @@ export const Payment = ({ handleClose, paymentHandler, itemName, goldOwned, silv
           value={quantity}
           type="number"
           margin="normal"
-          InputLabelProps={{
-            shrink: true
+          slotProps={{
+            inputLabel: { shrink: true },
+            htmlInput: { inputMode: "numeric", pattern: "[0-9]*", min: 1, max: 10 },
           }}
           onChange={event => handleQuantityChange(event)}
-          inputProps={{ inputMode: "numeric", pattern: "[0-9]*" }}
-          InputProps={{ inputProps: { min: 1, max: 10 } }}
           label={t("form.payment.quantity.header")}
         />
       </Grid>
-      <Grid item marginLeft={2} marginTop={4}>
-        <Typography margin={1} alignItems={"center"} id="modal-modal-title" component="h6">
+      <Grid sx={{ marginLeft: 2, marginTop: 4 }}>
+        <Typography sx={{ margin: 1, alignItems: "center" }} id="modal-modal-title" component="h6">
           {t("form.total.payment.text", { price: silverPrice * quantity, due: (silverPrice * quantity) - state.payedTotalInSilver })}
         </Typography>
-        <Typography margin={1} alignItems={"center"} id="modal-modal-title" component="h6">
+        <Typography sx={{ margin: 1, alignItems: "center" }} id="modal-modal-title" component="h6">
           {t("form.payment.missing", {paymentMissing: silverPrice * quantity - state.payedTotalInSilver})}
         </Typography>
       </Grid>
-      <Grid item>
-        <Typography margin={3} alignItems={"center"} id="modal-modal-title" variant="h6" component="h3">
+      <Grid>
+        <Typography sx={{ margin: 3, alignItems: "center" }} id="modal-modal-title" variant="h6" component="h3">
           {goldOwned > 0 && showPayment(goldOwned, Currency.Gold,  0)}
           {silverOwned > 0 && showPayment(silverOwned, Currency.Silver, silverPrice*quantity)}
           {copperOwned > 0 && showPayment(copperOwned, Currency.Copper, 0)}
         </Typography>
       </Grid>
-      <Grid item>
+      <Grid>
         <ButtonGroup disableElevation variant="text">
           <Button variant="contained" color="success" disabled={noBuy} onClick={() => paymentHandler(paymentItem, quantity)}>
             {t("form.buy.button")}

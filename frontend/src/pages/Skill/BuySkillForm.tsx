@@ -163,12 +163,12 @@ export const BuySkillForm = ({ character, onConfirm }: IProps) => {
           />
         </ListItem>
         {(selected && (selected?.key === "primary.weapon" || selected?.key === "secondary.weapon")) && (
-          <ListItem><Box ml={1}><ItemSelector label={t("buySkillsForm.itemPlaceholder", { item: t(selected.key) })}
+          <ListItem><Box sx={{ ml: 1 }}><ItemSelector label={t("buySkillsForm.itemPlaceholder", { item: t(selected.key) })}
                                               items={weapons}
                                               onChange={handleItemChange} /></Box></ListItem>
         )}
         <ListItem>
-          <Box ml={1}>
+          <Box sx={{ ml: 1 }}>
             <TextField required type="number" disabled={selected === undefined} variant="standard"
                        placeholder={t("buySkillsForm.fvInputField")}
                        {...register("modifier", {
@@ -187,19 +187,19 @@ export const BuySkillForm = ({ character, onConfirm }: IProps) => {
           </Box>
         </ListItem>
       </List>
-      <Box pt={4}>
+      <Box sx={{ pt: 4 }}>
         <Divider textAlign="left">{t("buySkillsForm.BPDivider")}</Divider>
-        <Box ml={2} pt={2}>
+        <Box sx={{ ml: 2, pt: 2 }}>
           <CharacterBasePoints character={character} expected={bspCost} />
         </Box>
       </Box>
       <footer className={classes.actions}>
-        <Grid container spacing={1} pt={2}>
-          <Grid item>
+        <Grid container spacing={1} sx={{ pt: 2 }}>
+          <Grid>
             <Button disabled={Object.keys(errors).length > 0 || isSubmitting || !watchModifier || bspLeft < 0} variant="contained" color="success"
                     type="submit">{t("buySkillsForm.buyButton")}</Button>
           </Grid>
-          <Grid item>
+          <Grid>
             <Button color="secondary" onClick={onConfirm}>{t("buySkillsForm.cancelButton")}</Button>
           </Grid>
         </Grid>

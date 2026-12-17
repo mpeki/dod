@@ -1,7 +1,5 @@
 package dk.dodgame.domain.character.model;
 
-import static org.hibernate.annotations.CascadeType.ALL;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Map;
@@ -9,7 +7,6 @@ import java.util.Objects;
 
 import jakarta.persistence.*;
 
-import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.Formula;
 
 import io.hypersistence.utils.hibernate.id.Tsid;
@@ -65,8 +62,7 @@ public class DODCharacter implements Serializable {
   private int heroPoints = -1;
 
   @NonNull
-  @Cascade(ALL)
-  @OneToOne(fetch = FetchType.EAGER, orphanRemoval = true)
+  @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
   private BaseBody body;
 
   private boolean hero;
@@ -79,8 +75,7 @@ public class DODCharacter implements Serializable {
   private SocialStatus socialStatus;
 
   @MapKey(name = "skillKey.value")
-  @Cascade(ALL)
-  @OneToMany(fetch = FetchType.EAGER, orphanRemoval = true)
+  @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
   @JoinTable(name = "character_skill_mapping",
       joinColumns = {@JoinColumn(name = "character_id", referencedColumnName = "id")},
       inverseJoinColumns = {@JoinColumn(name = "skill_id", referencedColumnName = "id")})
@@ -88,8 +83,7 @@ public class DODCharacter implements Serializable {
   private Map<String, CharacterSkill> skills;
 
   @MapKey(name = "itemName")
-  @Cascade(ALL)
-  @OneToMany(fetch = FetchType.EAGER, orphanRemoval = true)
+  @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
   @JoinTable(name = "character_item_mapping",
       joinColumns = {@JoinColumn(name = "character_id", referencedColumnName = "id")},
       inverseJoinColumns = {@JoinColumn(name = "item_id", referencedColumnName = "id")})

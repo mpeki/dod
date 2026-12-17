@@ -1,4 +1,6 @@
-FROM keycloak/keycloak:26.3 AS builder
+FROM quay.io/keycloak/keycloak:26.8.3 AS keycloak
+
+FROM keycloak AS builder
 
 # Enable health and metrics support
 ENV KC_HEALTH_ENABLED=true
@@ -16,20 +18,14 @@ FROM registry.access.redhat.com/ubi9 AS ubi-micro-build
 RUN mkdir -p /mnt/rootfs
 RUN dnf install --installroot /mnt/rootfs wget --releasever 9 --setopt install_weak_deps=false --nodocs -y; dnf --installroot /mnt/rootfs clean all
 
-FROM keycloak/keycloak:26.3
+FROM keycloak
 COPY --from=ubi-micro-build /mnt/rootfs /
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 COPY dodgame-realm.json /opt/keycloak/data/import/
 
-USER root
+COPY --chmod=755 wait-for-it.sh /usr/local/sbin/
+COPY --chmod=644 theme/build/libs/dodgame-keycloak-theme.jar /opt/keycloak/providers/
 
-COPY wait-for-it.sh /usr/local/sbin/
-RUN chmod +x /usr/local/sbin/wait-for-it.sh
-
-COPY theme/build/libs/dodgame-keycloak-theme.jar /opt/keycloak/providers
-RUN chmod +x /opt/keycloak/providers/dodgame-keycloak-theme.jar
-
-# change these values to point to a running postgres instance
 ENV KC_DB=mysql
 ENV KC_DB_URL_HOST=db
 ENV KC_DB_URL_PORT=3306

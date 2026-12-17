@@ -1,5 +1,5 @@
 # Actions used
-# build-env: mpeki/build-env/pre-build@v1.0.6 (https://github.com/mpeki/build-env)
+# build-env version is centralized in .github/actions/pre-build/action.yml
 # cache: actions/cache@v4.2.4 (https://github.com/actions/cache)
 # test-reporter: dorny/test-reporter@v2.1.0 (https://github.com/dorny/test-reporter)
 name: Main CI
@@ -24,7 +24,8 @@ jobs:
   build-backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
         with:
           use-docker: false
       - name: Build backend
@@ -33,16 +34,30 @@ jobs:
   build-frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
         with:
           use-java: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: frontend/.node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test -- --ci --runInBand
       - name: Build UI docker image
         run: ./dod.sh build ui
 
   build-security:
     runs-on: ubuntu-latest
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
         with:
           use-java: true
       - name: Build Security docker image
@@ -56,7 +71,8 @@ jobs:
       actions: read
       checks: write
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
       - name: run regression tests
         run: ./gradlew :b:test
       - name: JUnit Report - Integration Tests
@@ -76,7 +92,8 @@ jobs:
       actions: read
       checks: write
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
       - name: Build
         run: ./dod.sh build all
       - name: Integration Test
@@ -99,7 +116,8 @@ jobs:
       actions: read
       checks: write
     steps:
-      - uses: mpeki/build-env/pre-build@v1.0.6
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/pre-build
       - name: Build backend / security
         run: ./gradlew :b:test --tests '*ResourceApiDocTest' :b:build :b:jDB
       - name: Build & Test
@@ -118,7 +136,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [end-to-end-test,test-backend-integration]
     steps:
-    - uses: mpeki/build-env/pre-build@v1.0.6
+    - uses: actions/checkout@v6
+    - uses: ./.github/actions/pre-build
       with:
         use-docker: true
         docker-user: ${{ secrets.DOCKERHUB_USER }}
