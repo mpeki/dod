@@ -61,6 +61,7 @@ export const HomeImageMenu = () => {
       img: combatImg,
       title: t("homeImgMenu.combat.title"),
       description: t("homeImgMenu.combat.description"),
+      page: "/combat",
       loginRequired: true
     },
     {

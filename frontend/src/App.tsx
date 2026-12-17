@@ -16,6 +16,7 @@ import { useLoadAppDataWithRetry } from "./services/axios/useLoadAppDataWithRetr
 import { AboutSettings } from "./pages/Settings/AboutSettings";
 import { CharacterContextProvider } from "./pages/Character/CharacterContextProvider";
 import { TheWilderness } from "./pages/Wilderness/TheWilderness";
+import { TheCombat } from "./pages/Combat/TheCombat";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { PrintCharacter } from "./pages/Character/print/PrintCharacter";
 import PrintButtonWithModal from "./components/print/PrintButtonWithModal";
@@ -85,6 +86,7 @@ function App() {
                     <Route path="/characters/:charId" element={<ViewCharacter />} />
                     <Route path="/wilderness" element={<TheWilderness />} />
                   </Route>
+                  <Route path="/combat/*" element={auth.isAuthenticated ? <TheCombat /> : <Navigate to="/home" replace />} />
                   <Route path="/settings" element={<AboutSettings />} />
                 </Routes>
                 <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
