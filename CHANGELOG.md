@@ -1,3 +1,24 @@
+# [1.21.0](https://github.com/mpeki/dod/compare/v1.20.61...v1.21.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **DOD-581:** fixed sonar blockers ([48cb085](https://github.com/mpeki/dod/commit/48cb0853c730e1686cf5ba66c05da964485e75a1))
+* **security:** fix build ([d60f352](https://github.com/mpeki/dod/commit/d60f35283ae237933f53dbf1d21bd32d8075d22a))
+* **security:** new keycloak baseline ([7cef877](https://github.com/mpeki/dod/commit/7cef877f25b9cd53551aacafd1f2b86e7e971113))
+* **security:** update github build action ([6fd58f9](https://github.com/mpeki/dod/commit/6fd58f90350ee0b79f25247984c4b64902c19d77))
+* **security:** update ui dependencies ([d1bb2d4](https://github.com/mpeki/dod/commit/d1bb2d45524a85c6c65ec3b03224aa07ee9ed49d))
+* **security:** updated gradle and java ([8b4302d](https://github.com/mpeki/dod/commit/8b4302dfd973f9eafec68b456626d8b0bf4f7bea))
+* **security:** updated Nginx ([e85a96c](https://github.com/mpeki/dod/commit/e85a96c7212e56c13f939916f7c07ca34c922b0c))
+* **security:** updated release packages ([dd00ea3](https://github.com/mpeki/dod/commit/dd00ea393189ae00df84cc692a868c0f18eaaf6c))
+* **security:** upgrade Keycloak to 26.8.3 and remove unused Java clients ([bf93783](https://github.com/mpeki/dod/commit/bf937837d221370531abb2d5282696b82ca61bb3))
+
+
+### Features
+
+* **DOD-581:** Implement body-part-based auto-combat ([0da2294](https://github.com/mpeki/dod/commit/0da229447ffb4bd1bd50c7e4a7b0666f69086bf4))
+* **DOD-581:** version updates: ([d1b953b](https://github.com/mpeki/dod/commit/d1b953bdf31156ebf7fb986dff4024b5e715b33a))
+
 # [1.21.0-rc.2](https://github.com/mpeki/dod/compare/v1.21.0-rc.1...v1.21.0-rc.2) (2026-12-17)
 
 
