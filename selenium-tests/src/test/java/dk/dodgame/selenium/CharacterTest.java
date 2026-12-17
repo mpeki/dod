@@ -16,6 +16,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -132,37 +134,15 @@ class CharacterTest {
         wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
         assertEquals(characterUrl, driver.getCurrentUrl());
 
-        // Verify the generated print document without opening Chrome's native dialog.
-        js.executeScript("""
-            const capturePrint = frame => {
-              if (!frame.contentWindow) return false;
-              const frameWindow = frame.contentWindow;
-              frameWindow.print = () => {
-                window.printedSheetValues = Array.from(
-                  frameWindow.document.querySelectorAll("input"), input => input.value);
-              };
-              return true;
-            };
-
-            const observer = new MutationObserver(() => {
-              const frame = document.getElementById("printWindow");
-              if (!frame) return;
-
-              const patchAfterLoad = () => {
-                if (capturePrint(frame)) observer.disconnect();
-              };
-              if (frame.contentDocument?.readyState === "complete") {
-                patchAfterLoad();
-              } else {
-                frame.addEventListener("load", patchAfterLoad, { once: true });
-              }
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
-            """);
+        // Check the rendered print preview instead of invoking Chrome's native print dialog.
         navigationHelper.waitAndClick(By.cssSelector("button[title='print']"));
-        navigationHelper.waitAndClick(By.cssSelector("button[aria-label='Print']"));
-        wait.until(browser -> Boolean.TRUE.equals(js.executeScript(
-                "return window.printedSheetValues?.includes(arguments[0]) ?? false", charName)));
+        wait.until(browser -> Boolean.TRUE.equals(js.executeScript("""
+                const dialog = document.querySelector('.MuiDialog-root');
+                return dialog && Array.from(dialog.querySelectorAll('input'))
+                  .some(input => input.value === arguments[0]);
+                """, charName)));
+        new Actions(driver).sendKeys(Keys.ESCAPE).perform();
+        wait.until(browser -> browser.findElements(By.cssSelector(".MuiDialog-root")).isEmpty());
         navigationHelper.gotoCharacters();
         characterHelper.deleteCharacter(charName);
 

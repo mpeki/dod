@@ -1,3 +1,10 @@
+# [1.21.0-rc.2](https://github.com/mpeki/dod/compare/v1.21.0-rc.1...v1.21.0-rc.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **security:** updated release packages ([dd00ea3](https://github.com/mpeki/dod/commit/dd00ea393189ae00df84cc692a868c0f18eaaf6c))
+
 # [1.21.0-rc.1](https://github.com/mpeki/dod/compare/v1.20.62-rc.1...v1.21.0-rc.1) (2026-12-17)
 
 

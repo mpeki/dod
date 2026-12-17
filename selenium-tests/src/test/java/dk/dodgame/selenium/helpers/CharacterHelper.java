@@ -53,7 +53,8 @@ public class CharacterHelper {
 		navigationHelper.waitAndClick(By.name("characterName"));
 		navigationHelper.findElement(By.name("characterName")).sendKeys(name);
 		if (hero) {
-			navigationHelper.waitAndClick(By.name("hero"));
+			// MUI hides the checkbox input and makes the label the visible click target.
+			navigationHelper.waitAndClick(By.xpath("//label[.//input[@name='hero']]"));
 		}
 		selectAgeGroup(ageGroup);
 		selectRace(raceName);
