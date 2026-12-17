@@ -49,7 +49,7 @@ export const AppTabs = () => {
     }
   };
 
-  const currentTab = useRouteMatch(["/home", "/characters", "/city", "/wilderness", "/settings"]);
+  const currentTab = useRouteMatch(["/home", "/characters", "/city", "/wilderness", "/combat", "/settings"]);
   const authLabel = t(auth.isAuthenticated ? "logoutTab" : "loginTab");
 
   return (
@@ -59,6 +59,8 @@ export const AppTabs = () => {
            disabled={!auth.isAuthenticated} />
       <Tab label={t("cityTab")} value="/city" to="/city" component={Link} disabled={!auth.isAuthenticated} />
       <Tab label={t("wildernessTab")} value="/wilderness" to="/wilderness" component={Link}
+           disabled={!auth.isAuthenticated} />
+      <Tab label={t("combatTab")} value="/combat" to="/combat" component={Link}
            disabled={!auth.isAuthenticated} />
       <Tab label={auth.isAuthenticated ? t("settingsAboutTab") : t("aboutTab")} value="/settings" to="/settings"
            component={Link} />

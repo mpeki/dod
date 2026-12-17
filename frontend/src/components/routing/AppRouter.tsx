@@ -9,7 +9,8 @@ const GlobalShortcuts = ({ children }: { children?: ReactNode }) => {
     { key: "2", callback: () => navigate("/characters") },
     { key: "3", callback: () => navigate("/city") },
     { key: "4", callback: () => navigate("/wilderness") },
-    { key: "5", callback: () => navigate("/settings") }
+    { key: "5", callback: () => navigate("/combat") },
+    { key: "6", callback: () => navigate("/settings") }
   ];
 
   return (

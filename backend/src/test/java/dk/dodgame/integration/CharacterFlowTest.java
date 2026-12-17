@@ -37,19 +37,20 @@ public class CharacterFlowTest {
   private static final Integer SEC_PORT = 8181;
   public static final String AUTH_TOKEN_PATH = "/realms/dodgame/protocol/openid-connect/token";
   public static final String DB_SERVICE_NAME = "db-1";
-  private static final Integer DATABASE_PORT = 3306;
 
   public static final Integer NUM_FREE_SKILLS = 2;
 
   private static final WaitStrategy waitStrategy = Wait.forHealthcheck().withStartupTimeout(Duration.ofMinutes(5));
 
   @Container
-  public static ComposeContainer compose = new ComposeContainer(new File("../infra/docker-compose.yml"))
+  public static ComposeContainer compose = new ComposeContainer(
+      new File("../infra/docker-compose.yml"), new File("../infra/docker-compose.integration.yml"))
       .withPull(false)
       .withStartupTimeout(java.time.Duration.ofMinutes(15))
-      .withExposedService(DB_SERVICE_NAME, DATABASE_PORT)
       .withExposedService(SEC_SERVICE_NAME, SEC_PORT, waitStrategy)
-      .withExposedService(API_SERVICE_NAME, API_PORT).withEnv("SPRING_PROFILES_ACTIVE", "test")
+      .withExposedService(API_SERVICE_NAME, API_PORT,
+          Wait.forHttp(API_SERVICE_PATH + "/health").withStartupTimeout(Duration.ofMinutes(5)))
+      .withEnv("SPRING_PROFILES_ACTIVE", "test")
       .withLogConsumer(DB_SERVICE_NAME, new Slf4jLogConsumer(log))
       .withLogConsumer(API_SERVICE_NAME, new Slf4jLogConsumer(log))
       .withLogConsumer(SEC_SERVICE_NAME, new Slf4jLogConsumer(log));
@@ -58,9 +59,6 @@ public class CharacterFlowTest {
 
   @BeforeAll
   public static void startup() {
-
-    compose.start();
-
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(MediaType.APPLICATION_JSON);
     String serviceUrl = REQUEST_PROTOCOL + compose.getServiceHost(API_SERVICE_NAME, API_PORT) + ":" + compose.getServicePort(

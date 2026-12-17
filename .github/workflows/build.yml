@@ -97,10 +97,14 @@ jobs:
       - name: Build
         run: ./dod.sh build all
       - name: Integration Test
+        id: backend-integration-tests
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
-        run: ./gradlew :b:test -DrunTestTags="integration" --info
+        run: ./gradlew :b:test -DrunTestTags="integration"
       - name: JUnit Report - Integration Tests
-        if: github.actor != 'dependabot[bot]'
+        if: >-
+          ${{ !cancelled()
+          && (steps.backend-integration-tests.outcome == 'success' || steps.backend-integration-tests.outcome == 'failure')
+          && hashFiles('backend/build/test-results/test/*.xml') != '' }}
         uses: dorny/test-reporter@v2.1.0
         with:
           name: Test Reports - test-backend-integration
@@ -122,8 +126,18 @@ jobs:
         run: ./gradlew :b:test --tests '*ResourceApiDocTest' :b:build :b:jDB
       - name: Build & Test
         run: ./gradlew clean :b:jDB :sel:test -DseleniumRunMode=hub
-      - name: JUnit Report - Integration Tests
-        if: github.actor != 'dependabot[bot]'
+      - name: Upload Selenium failure artifacts
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: selenium-failure-${{ github.run_attempt }}
+          path: |
+            selenium-tests/build/reports/tests/test/
+            selenium-tests/build/test-results/test/TEST-*.xml
+            /tmp/selenium-screenshots/
+          if-no-files-found: ignore
+      - name: JUnit Report - Selenium Tests
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && hashFiles('selenium-tests/build/test-results/test/TEST-*.xml') != '' }}
         uses: dorny/test-reporter@v2.1.0
         with:
           name: Test Reports - end-to-end-test-full

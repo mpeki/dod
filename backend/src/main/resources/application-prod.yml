@@ -1,7 +1,7 @@
 spring:
   liquibase:
     contexts: test
-    drop-first: true
+    drop-first: false
   jpa:
     properties:
       hibernate:

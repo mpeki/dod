@@ -32,6 +32,10 @@ public class DroolsService {
 	}
 
 	public int executeGroupFlowRulesFor(List<DODFact> dodFacts, String... agendaGroups) {
+    return executeGroupFlowRulesFor(dodFacts, -1, agendaGroups);
+  }
+
+  public int executeGroupFlowRulesFor(List<DODFact> dodFacts, int maxFirings, String... agendaGroups) {
 		KieSession kieSession = kieContainer.newKieSession();
 		try {
 			kieSession.addEventListener(new LoggingAgendaEventListener());
@@ -46,7 +50,7 @@ public class DroolsService {
 			for (DODFact dodFact : dodFacts) {
 				kieSession.insert(dodFact);
 			}
-			return kieSession.fireAllRules();
+			return kieSession.fireAllRules(maxFirings);
 		} finally {
 			kieSession.dispose();
 		}

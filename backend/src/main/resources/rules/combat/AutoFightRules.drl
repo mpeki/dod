@@ -81,6 +81,7 @@ rule "Melee weapons - initialization"
 
         if (turn.getActions().isEmpty()) {
             MeleeCombatRules.checkForEndOfMelee(fight, turn);
+            update(fight);
         } else {
             insert(MeleeCombatRules.createFightAction(fight));
         }

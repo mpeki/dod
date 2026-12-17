@@ -1,0 +1,86 @@
+{
+  "title": "Intern duel",
+  "back": "Tilbage til kamp",
+  "loading": "Indlæser kæmpere",
+  "retry": "Prøv igen",
+  "characters": "Karakterer",
+  "fewerThanTwo": "Du skal have to aktiverede karakterer, der kan kæmpe og har brugbare nærkampsvåben.",
+  "choose": "Vælg en karakter",
+  "fighterOne": "Første kæmper",
+  "fighterTwo": "Anden kæmper",
+  "condition": "Sejrsbetingelse",
+  "warning": "Skader varer ved. Selv et enkelt træf kan dræbe en karakter permanent.",
+  "running": "Duellen er i gang…",
+  "start": "Start duel",
+  "confirm": "Bekræft duel",
+  "cancel": "Annuller",
+  "recover": "Hent duelresultat",
+  "result": "Duelresultat",
+  "winner": "{{name}} vinder",
+  "draw": "Uafgjort",
+  "hp": "{{hp}} / {{maxHP}} KP",
+  "turns_one": "{{count}} runde",
+  "turns_other": "{{count}} runder",
+  "score_one": "{{count}} træf",
+  "score_other": "{{count}} træf",
+  "limb": "{{percent}} % tilbage",
+  "lost": "Mistede {{weapon}}",
+  "log": "Kamplog",
+  "logTurn": "Runde {{turn}}.",
+  "change": "Skift kæmpere",
+  "rematch": "Omkamp",
+  "errors": {
+    "roster": "Kunne ikke indlæse mulige kæmpere.",
+    "busy": "En kæmper eller duellen er optaget. Prøv at hente resultatet igen om lidt.",
+    "rejected": "Duellen kunne ikke starte. Tjek begge kæmpere, og prøv igen.",
+    "uncertain": "Resultatet kunne ikke hentes. Hent det med den oprindelige anmodning, før du starter en ny duel."
+  },
+  "eligibility": {
+    "READY_TO_PLAY": "Spilleklar",
+    "DEAD": "Død",
+    "INCAPACITATED": "Ukampdygtig",
+    "IN_PLAY": "Allerede i spil",
+    "NO_WEAPON": "Intet brugbart nærkampsvåben",
+    "NOT_READY": "Aktivér først"
+  },
+  "modes": {
+    "THREE_STRIKES": {
+      "label": "Tre træf",
+      "description": "Land tre træf, der ikke pareres. Et træf kan tælle, selv hvis rustningen tager skaden."
+    },
+    "FIRST_BLOOD": {
+      "label": "Første blod",
+      "description": "Vær den første til at gøre skade gennem rustningen."
+    },
+    "TO_THE_DEATH": {
+      "label": "Til døden",
+      "description": "Kæmp, indtil en karakter dør, eller duellen ender uafgjort."
+    }
+  },
+  "reasons": {
+    "THREE_STRIKES": "Tre træf",
+    "FIRST_BLOOD": "Første blod",
+    "DEATH": "Modstanderen døde",
+    "STOPPAGE": "Modstanderen kunne ikke fortsætte",
+    "BOTH_DEAD": "Begge kæmpere døde",
+    "BOTH_DOWN": "Ingen af kæmperne kunne fortsætte",
+    "STALEMATE": "Ingen af kæmperne kunne ændre udfaldet",
+    "TURN_LIMIT": "Rundegrænsen blev nået"
+  },
+  "parts": {
+    "HEAD": "Hoved",
+    "CHEST": "Bryst",
+    "STOMACH": "Mave",
+    "LEFT_ARM": "Venstre arm",
+    "RIGHT_ARM": "Højre arm",
+    "LEFT_LEG": "Venstre ben",
+    "RIGHT_LEG": "Højre ben"
+  },
+  "events": {
+    "HIT": "{{name}} rammer {{target}} ({{part}}) og gør {{damage}} skade.",
+    "MISS": "{{name}} rammer ikke {{target}}.",
+    "BLOCK": "{{target}} parerer et angreb fra {{name}}.",
+    "BLEEDING": "{{name}} mister {{damage}} KP på grund af blødning.",
+    "WEAPON_LOST": "{{name}} taber sit våben ({{part}})."
+  }
+}

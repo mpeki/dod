@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.Duration;
 
 import org.openqa.selenium.*;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -16,7 +15,6 @@ public class CharacterHelper {
 	private final WebDriver driver;
 	private final NavigationHelper navigationHelper;
 
-	private Actions actions;
 	private WebDriverWait wait;
 	private Faker faker;
 
@@ -24,43 +22,35 @@ public class CharacterHelper {
 	public CharacterHelper(WebDriver webDriver) {
 		this.driver = webDriver;
 		this.navigationHelper = new NavigationHelper(driver);
-		this.actions = new Actions(driver);
 		this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		this.faker = new Faker();
 	}
 
-	public void createCharacter(String name, Boolean hero, String ageGroup, String raceName, JavascriptExecutor js) {
-		boolean isReady;
-		do {
-			isReady = js.executeScript("return document.readyState").equals("complete");
-			navigationHelper.wait(500);
-		} while (!isReady);
+	public void createCharacter(String name, boolean hero, String ageGroup, String raceName) {
+		WebDriverWait creationWait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		navigationHelper.gotoCharacters();
+		navigationHelper.waitAndClick(By.cssSelector("button[aria-label='add']"));
 
-		navigationHelper.waitAndClick(By.cssSelector(".MuiButtonBase-root:nth-child(2)"));
-		{
-
-			WebElement element = driver.findElement(
-					navigationHelper.waitFor(By.cssSelector(".MuiFab-root > .MuiSvgIcon-root")));
-			Actions builder = new Actions(driver);
-			builder.moveToElement(element).perform();
-		}
-		navigationHelper.waitAndClick(By.cssSelector(".MuiFab-root > .MuiSvgIcon-root"));
-		{
-			WebElement element = driver.findElement(By.tagName("body"));
-			Actions builder = new Actions(driver);
-			builder.moveToElement(element, 0, 0).perform();
-		}
-		navigationHelper.waitAndClick(By.name("characterName"));
-		navigationHelper.findElement(By.name("characterName")).sendKeys(name);
+		By dialogTitle = By.id("create-character-title");
+		creationWait.until(ExpectedConditions.visibilityOfElementLocated(dialogTitle));
+		navigationHelper.findElement(By.cssSelector("[role='dialog'] input[name='characterName']")).sendKeys(name);
 		if (hero) {
-			// MUI hides the checkbox input and makes the label the visible click target.
-			navigationHelper.waitAndClick(By.xpath("//label[.//input[@name='hero']]"));
+			navigationHelper.waitAndClick(By.xpath("//div[@role='dialog']//label[.//input[@name='hero']]"));
 		}
-		selectAgeGroup(ageGroup);
-		selectRace(raceName);
-		navigationHelper.waitAndClick(By.xpath("//button[contains(@type, 'submit')]"));
+		selectCreateOption("create-character-age", ageGroup);
+		selectCreateOption("create-character-race", raceName);
+		navigationHelper.waitAndClick(By.cssSelector("[role='dialog'] button[type='submit']"));
+		creationWait.until(ExpectedConditions.invisibilityOfElementLocated(dialogTitle));
 
+		String cardTitle = name.length() > 15 ? name.substring(0, 15) + "..." : name;
+		creationWait.withMessage("Character card did not appear for " + name)
+				.until(browser -> browser.findElements(By.cssSelector("a[href*='/characters/'] .MuiCardHeader-title"))
+						.stream().anyMatch(title -> cardTitle.equals(title.getText())));
+	}
 
+	private void selectCreateOption(String fieldId, String label) {
+		navigationHelper.waitAndClick(By.id(fieldId));
+		navigationHelper.waitAndClick(By.xpath("//*[@role='listbox']//*[@role='option'][normalize-space(.)='" + label + "']"));
 	}
 
 	public void deleteCharacter(String name) {
@@ -196,20 +186,4 @@ public class CharacterHelper {
 	public void sellWeapon(String weaponKey) {
 		navigationHelper.waitAndClick(By.xpath("//td[contains(text(), '" + weaponKey + "')]/following-sibling::td[8]"));
 	}
-
-	public void selectAgeGroup(String ageGroup) {
-		WebElement ageDropdown = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("div[role='combobox']")));
-		ageDropdown.click(); // Open the dropdown
-		WebElement ageOption = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//li[contains(@role, 'option')][.//text()='" + ageGroup + "']")));
-		ageOption.click();
-	}
-
-	public void selectRace(String race) {
-		actions.sendKeys(Keys.TAB, Keys.ARROW_DOWN).perform();
-		WebElement raceOption = wait.until(ExpectedConditions.elementToBeClickable(
-				By.xpath("//ul[contains(@role, 'listbox')]//li[contains(text(), '" + race + "')]")));
-		raceOption.click();
-	}
-
-
 }

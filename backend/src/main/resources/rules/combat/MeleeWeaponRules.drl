@@ -13,23 +13,6 @@ import dk.dodgame.domain.action.model.MeleeWeaponAction
 import dk.dodgame.domain.action.model.ActionResult
 import dk.dodgame.util.rules.MeleeCombatRules;
 
-//rule "Melee Weapon Hit Action"
-//    ruleflow-group "static-auto-fight"
-//    salience 10
-//    no-loop
-//    whenv
-//        fight : Fight( fightPhase != FightState.DONE )
-//        turn : Turn( phase == TurnPhase.MELEE_WEAPONS) from fight.getCurrentTurn()
-//        attackAction : MeleeWeaponAttackAction( actionResult != ActionResult.FAILURE && resolved == true)
-//        blockAction : MeleeWeaponBlockAction( actionResult == ActionResult.FAILURE && resolved == true)
-//    then
-//        MeleeCombatRules.doHit(fight, attackAction, blockAction);
-//        update(attackAction)
-//        update(blockAction)
-//        update(fight)
-//end;
-
-
 rule "Melee Weapon Attack Action"
 //    ruleflow-group "static-auto-fight"
     auto-focus true
@@ -37,7 +20,7 @@ rule "Melee Weapon Attack Action"
     when
         fight : Fight( fightPhase != FightState.DONE)
         turn : Turn( phase == TurnPhase.MELEE_WEAPONS) from fight.getCurrentTurn()
-        attackAction : MeleeWeaponAttackAction( fightReference == fight.ref, actionResult == null && reaction == null && resolved == false )
+        attackAction : MeleeWeaponAttackAction( fightReference == fight.ref, turnReference == turn.ref, actionResult == null && reaction == null && resolved == false )
     then
         update(MeleeCombatRules.meleeAttack(turn, attackAction))
         update(fight)
@@ -52,7 +35,7 @@ rule "Melee Weapon Attack Reaction"
         turn : Turn( phase == TurnPhase.MELEE_WEAPONS) from fight.getCurrentTurn()
         attackAction : MeleeWeaponAttackAction( fightReference == fight.ref, turnReference == turn.ref, actionResult != null && reaction == null )
     then
-        var reaction = MeleeCombatRules.createFightReaction(turn, attackAction);
+        var reaction = MeleeCombatRules.createFightReaction(fight, turn, attackAction);
         attackAction.setReaction(reaction);
         insert(reaction);
         update(attackAction)
@@ -68,9 +51,9 @@ rule "Melee Weapon Block Action"
         fight : Fight( fightPhase != FightState.DONE )
         turn : Turn( phase == TurnPhase.MELEE_WEAPONS) from fight.getCurrentTurn()
         attackAction : MeleeWeaponAttackAction( fightReference == fight.ref, turnReference == turn.ref, actionResult != null && reaction != null && resolved == true )
-        blockAction : MeleeWeaponBlockAction( fightReference == fight.ref, turnReference == turn.ref, actionResult == null && reaction == null )
+        blockAction : MeleeWeaponBlockAction( ref == attackAction.reaction.ref, fightReference == fight.ref, turnReference == turn.ref, actionResult == null && reaction == null )
     then
-        blockAction = MeleeCombatRules.meleeBlock(turn, attackAction, blockAction);
+        blockAction = MeleeCombatRules.meleeBlock(fight, turn, attackAction, blockAction);
         update(blockAction)
         update(fight)
 end;

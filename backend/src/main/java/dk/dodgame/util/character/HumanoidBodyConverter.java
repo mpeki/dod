@@ -2,6 +2,7 @@ package dk.dodgame.util.character;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 
 import org.modelmapper.Converter;
 
@@ -50,8 +51,13 @@ public class HumanoidBodyConverter {
   }
 
   private static BodyPartDTO convertBodyPartToBodyPartDTO(BodyPartName name, BodyPart sourceBodyPart) {
-    return new BodyPartDTO(name, sourceBodyPart != null ? sourceBodyPart.getMaxHP() : -1,
-        sourceBodyPart != null ? sourceBodyPart.getCurrentHP() : -1, 100);
+    if (sourceBodyPart == null) {
+      return new BodyPartDTO(name, -1, -1, 100);
+    }
+    return new BodyPartDTO(name,
+        Objects.requireNonNullElse(sourceBodyPart.getMaxHP(), -1),
+        Objects.requireNonNullElse(sourceBodyPart.getCurrentHP(), -1),
+        Objects.requireNonNullElse(sourceBodyPart.getPercentLeft(), 100));
   }
 
   private static BodyPart createBodyPartEntityFromSourceDTO(BodyPartName bodyPartName,
@@ -60,6 +66,7 @@ public class HumanoidBodyConverter {
         .builder()
         .maxHP(source.get(bodyPartName).getMaxHP())
         .currentHP(source.get(bodyPartName).getCurrentHP())
+        .percentLeft(source.get(bodyPartName).getPercentLeft())
         .build();
   }
 }

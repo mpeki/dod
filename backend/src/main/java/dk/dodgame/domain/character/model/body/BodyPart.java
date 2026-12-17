@@ -5,10 +5,12 @@ import java.io.Serializable;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Builder.Default;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-//@Setter
+@Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,5 +23,12 @@ public class BodyPart implements Serializable {
 
   private Integer maxHP;
   private Integer currentHP;
+
+  @Default
+  private Integer percentLeft = 100;
+
+  public BodyPart(Integer maxHP, Integer currentHP) {
+    this(maxHP, currentHP, 100);
+  }
 }
 

@@ -1,0 +1,10 @@
+services:
+  # Testcontainers exposes the required ports via its own proxy on random host ports.
+  api:
+    ports: !reset []
+  db:
+    ports: !reset []
+  security:
+    ports: !reset []
+  ui:
+    ports: !reset []

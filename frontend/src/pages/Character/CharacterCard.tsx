@@ -53,7 +53,7 @@ export const CharacterCard = ({ character }: IProps) => {
   // const { deleteCharacter } = useCharacterService();
   const charContext = useContext(CharacterContext);
   const FlashingActivateButton = withFlashing(Fab);
-  const { t } = useTranslation(["races", "char"]);
+  const { t } = useTranslation(["races", "char", "duels"]);
 
   if (!charContext) {
     throw new Error("CharacterCard must be rendered within an ActivateCharContext.Provider");
@@ -87,6 +87,9 @@ export const CharacterCard = ({ character }: IProps) => {
             title={`${character.name.substring(0, 15)}${character.name.length > 15 ? "..." : ""}`}
             subheader={t(`races:${character.race.name}`)}
           />
+          {(character.state === CharacterState.DEAD || character.state === CharacterState.INCAPACITATED) && (
+            <Typography color="error" sx={{ px: 2 }}>{t(`duels:eligibility.${character.state}`)}</Typography>
+          )}
           <CardContent style={{ maxWidth: "220px", maxHeight: "220px", padding: "0px" }}>
             {character.state === CharacterState.INIT_COMPLETE && (
               <Stack spacing={.5}>

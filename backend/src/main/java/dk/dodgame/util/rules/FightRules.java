@@ -10,6 +10,7 @@ import dk.dodgame.data.CharacterItemDTO;
 import dk.dodgame.data.CharacterSkillDTO;
 import dk.dodgame.data.combat.Fight;
 import dk.dodgame.data.combat.Fighter;
+import dk.dodgame.data.combat.Turn;
 import dk.dodgame.domain.action.model.ActionResult;
 import dk.dodgame.domain.action.model.Difficulty;
 import dk.dodgame.domain.character.model.BaseTraitName;
@@ -25,7 +26,7 @@ public class FightRules {
     }
 
     public static int getItemFV(CharacterItemDTO weapon, CharacterDTO character){
-        CharacterSkillDTO skillDTO = character.getSkill(weapon.getItemName());
+        CharacterSkillDTO skillDTO = getWeaponSkill(weapon, character);
         if(skillDTO == null){
             //Todo this calculation should be based on the item base chance
             return character.getBaseTraitGroupValue(BaseTraitName.DEXTERITY);
@@ -33,6 +34,12 @@ public class FightRules {
             return skillDTO.getFv();
         }
 
+    }
+
+    static CharacterSkillDTO getWeaponSkill(CharacterItemDTO weapon, CharacterDTO character) {
+        var key = weapon.getItem().getItemKey();
+        var skill = key == null ? null : character.getSkill(key.getKeyValue());
+        return skill != null ? skill : character.getSkill(weapon.getItemName());
     }
 
     public static CharacterDTO determineInitiative(Fight fight) {
@@ -47,14 +54,20 @@ public class FightRules {
     }
 
 	public static CharacterDTO getInitiativeLoser(Fight fight) {
-		//get the fighter who lost initiative
-		if (fight.getCurrentTurn() == null || fight.getCurrentTurn().getInitiativeWinnerId() == null) {
-			log.warn("No current turn or initiative winner found in fight {}", fight.getRef());
-			return null; // No initiative winner, cannot determine loser
-		}
-		String initiativeWinnerId = fight.getCurrentTurn().getInitiativeWinnerId();
+		String initiativeWinnerId = requireTurnWithInitiative(fight).getInitiativeWinnerId();
 		return fight.getFighters().values().stream()
-				.filter(fighter -> !fighter.getFighterId().equals(initiativeWinnerId)).findFirst().get().getCharacter();
+				.filter(fighter -> !fighter.getFighterId().equals(initiativeWinnerId))
+				.findFirst()
+				.map(Fighter::getCharacter)
+				.orElseThrow(() -> new IllegalStateException("No opponent for initiative winner in fight " + fight.getRef()));
+	}
+
+	static Turn requireTurnWithInitiative(Fight fight) {
+		Turn turn = fight.getCurrentTurn();
+		if (turn == null || turn.getInitiativeWinnerId() == null) {
+			throw new IllegalStateException("No current turn with an initiative winner in fight " + fight.getRef());
+		}
+		return turn;
 	}
 
     private static CharacterDTO getMeetingInitiative(CharacterDTO opponentA, CharacterDTO opponentB) {
@@ -100,7 +113,8 @@ public class FightRules {
     }
 
     public static int getPrimaryWeaponLength(CharacterDTO character){
-        return getPrimaryWeapon(character).getItem().getLength();
+        CharacterItemDTO weapon = getPrimaryWeapon(character);
+        return weapon == null ? 0 : weapon.getItem().getLength();
     }
 
     public static CharacterItemDTO getPrimaryWeapon(CharacterDTO character) {
@@ -115,6 +129,9 @@ public class FightRules {
                 .findFirst()
                 .orElse(null);
 
+        if (character.getFavoriteHand() == null) {
+            return findFirstStrikeWeapon(rightHandItem, leftHandItem);
+        }
         return switch (character.getFavoriteHand()) {
             case LEFT -> leftHandItem;
             case RIGHT -> rightHandItem;
@@ -157,6 +174,9 @@ public class FightRules {
                 .findFirst()
                 .orElse(null);
 
+        if (character.getFavoriteHand() == null) {
+            return findFirstStrikeWeapon(rightHandItem, leftHandItem);
+        }
         return switch (character.getFavoriteHand()) {
             case LEFT -> rightHandItem;
             case RIGHT -> leftHandItem;

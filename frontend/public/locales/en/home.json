@@ -42,5 +42,20 @@
       "title": "About / Settings",
       "description": "View the about page and change settings"
     }
+  },
+  "combatOptions": {
+    "description": "Choose how you want to fight.",
+    "duels": {
+      "title": "Duels",
+      "description": "Challenge another character to a duel"
+    },
+    "arena": {
+      "title": "Arena",
+      "description": "Fight in the arena"
+    },
+    "war": {
+      "title": "War!",
+      "description": "Join a battle on a larger scale"
+    }
   }
 }

@@ -1,0 +1,86 @@
+{
+  "title": "Internal duel",
+  "back": "Back to combat",
+  "loading": "Loading fighters",
+  "retry": "Try again",
+  "characters": "Characters",
+  "fewerThanTwo": "You need two activated characters who can fight and have usable melee weapons.",
+  "choose": "Select a character",
+  "fighterOne": "First fighter",
+  "fighterTwo": "Second fighter",
+  "condition": "Win condition",
+  "warning": "Injuries carry over. Even a single hit can kill a character permanently.",
+  "running": "Duel in progress…",
+  "start": "Start duel",
+  "confirm": "Confirm duel",
+  "cancel": "Cancel",
+  "recover": "Recover duel result",
+  "result": "Duel result",
+  "winner": "{{name}} wins",
+  "draw": "Draw",
+  "hp": "{{hp}} / {{maxHP}} HP",
+  "turns_one": "{{count}} turn",
+  "turns_other": "{{count}} turns",
+  "score_one": "{{count}} strike",
+  "score_other": "{{count}} strikes",
+  "limb": "{{percent}}% remaining",
+  "lost": "Lost {{weapon}}",
+  "log": "Combat log",
+  "logTurn": "Turn {{turn}}.",
+  "change": "Change fighters",
+  "rematch": "Rematch",
+  "errors": {
+    "roster": "Could not load eligible fighters.",
+    "busy": "A fighter or this duel is busy. Recover the result again in a moment.",
+    "rejected": "The duel could not start. Check both fighters and try again.",
+    "uncertain": "The result could not be loaded. Recover it with the original request before starting another duel."
+  },
+  "eligibility": {
+    "READY_TO_PLAY": "Ready to play",
+    "DEAD": "Dead",
+    "INCAPACITATED": "Incapacitated",
+    "IN_PLAY": "Already in play",
+    "NO_WEAPON": "No usable melee weapon",
+    "NOT_READY": "Activate first"
+  },
+  "modes": {
+    "THREE_STRIKES": {
+      "label": "Three strikes",
+      "description": "Land three unblocked hits. A hit can count even if armour absorbs the damage."
+    },
+    "FIRST_BLOOD": {
+      "label": "First blood",
+      "description": "Be the first to deal damage through armour."
+    },
+    "TO_THE_DEATH": {
+      "label": "To the death",
+      "description": "Fight until a character dies or the duel ends in a draw."
+    }
+  },
+  "reasons": {
+    "THREE_STRIKES": "Three strikes",
+    "FIRST_BLOOD": "First blood",
+    "DEATH": "Opponent died",
+    "STOPPAGE": "Opponent could no longer fight",
+    "BOTH_DEAD": "Both fighters died",
+    "BOTH_DOWN": "Neither fighter could continue",
+    "STALEMATE": "Neither fighter could change the outcome",
+    "TURN_LIMIT": "Turn limit reached"
+  },
+  "parts": {
+    "HEAD": "Head",
+    "CHEST": "Chest",
+    "STOMACH": "Stomach",
+    "LEFT_ARM": "Left arm",
+    "RIGHT_ARM": "Right arm",
+    "LEFT_LEG": "Left leg",
+    "RIGHT_LEG": "Right leg"
+  },
+  "events": {
+    "HIT": "{{name}} hits {{target}} ({{part}}) for {{damage}} damage.",
+    "MISS": "{{name}} misses {{target}}.",
+    "BLOCK": "{{target}} blocks an attack from {{name}}.",
+    "BLEEDING": "{{name}} loses {{damage}} HP to bleeding.",
+    "WEAPON_LOST": "{{name}} drops their weapon ({{part}})."
+  }
+}

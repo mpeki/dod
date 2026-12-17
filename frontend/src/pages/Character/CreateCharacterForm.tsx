@@ -43,22 +43,21 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
     hero: false
   });
 
-  const fetchRacesHandler = useCallback(async () => {
-    await getRaces()
-    .then((races) => {
-      localStorage.setItem("races", JSON.stringify(races));
-    })
-    .catch((e) => showWarningSnackbar((e as Error).message));
-  }, [getRaces]);
-
   useEffect(() => {
-    let raceJSON = localStorage.getItem("races");
-    if (raceJSON !== null) {
-      setRaces(prevRaces => raceJSON === null ? null : JSON.parse(raceJSON));
-    } else {
-      fetchRacesHandler().then(() => setRaces(prevRaces => raceJSON === null ? null : JSON.parse(raceJSON)));
+    const cachedRaces = localStorage.getItem("races");
+    if (cachedRaces !== null) {
+      setRaces(JSON.parse(cachedRaces));
+      return;
     }
-  }, [fetchRacesHandler]);
+    let active = true;
+    getRaces().then((loadedRaces: Race[]) => {
+      localStorage.setItem("races", JSON.stringify(loadedRaces));
+      if (active) setRaces(loadedRaces);
+    }).catch((e) => {
+      if (active) showWarningSnackbar((e as Error).message);
+    });
+    return () => { active = false; };
+  }, [getRaces]);
 
   const submitHandler = useCallback(async () => {
     const charPostData: Character = {
@@ -102,10 +101,9 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
       <Grid container spacing={1} sx={{ pt: 2, padding: 2 }}>
         <Grid>
           <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
-            <InputLabel>{t("detail.info.age.title")}</InputLabel>
-            <Select {...register("ageGroup")} defaultValue={"MATURE"}
-                    label="Alder"
-            >
+            <InputLabel id="create-character-age-label">{t("detail.info.age.title")}</InputLabel>
+            <Select {...register("ageGroup")} id="create-character-age" labelId="create-character-age-label"
+                    defaultValue="MATURE">
               {ageGroups.map(ageGroup => (<MenuItem key={ageGroup.key}
                                                     value={ageGroup.value}>{t(`detail.info.age.${ageGroup.value}`)}</MenuItem>))}
             </Select>
@@ -113,8 +111,9 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
         </Grid>
         <Grid sx={{ padding: 2 }}>
           <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
-            <InputLabel>{t("new.race.label")}</InputLabel>
-            <Select {...register("raceName", { required: true })} >
+            <InputLabel id="create-character-race-label">{t("new.race.label")}</InputLabel>
+            <Select {...register("raceName", { required: true })} id="create-character-race"
+                    labelId="create-character-race-label" disabled={races.length === 0}>
               {races.map((race) => <MenuItem key={race.name} value={race.name}>{t(`races:${race.name}`)}</MenuItem>)}
             </Select>
             {errors.raceName?.type === "required" && <div className="error">{t('errors.race.missing')}</div>}

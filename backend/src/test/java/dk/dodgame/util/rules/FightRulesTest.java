@@ -35,6 +35,7 @@ class FightRulesTest {
 		CharacterSkillDTO skill = mock(CharacterSkillDTO.class);
 
 		when(weapon.getItemName()).thenReturn("Sword");
+		when(weapon.getItem()).thenReturn(ItemDTO.builder().build());
 		when(character.getSkill("Sword")).thenReturn(skill);
 		when(skill.getFv()).thenReturn(42);
 
@@ -47,6 +48,7 @@ class FightRulesTest {
 		CharacterItemDTO weapon = mock(CharacterItemDTO.class);
 
 		when(weapon.getItemName()).thenReturn("Sword");
+		when(weapon.getItem()).thenReturn(ItemDTO.builder().build());
 		when(character.getSkill("Sword")).thenReturn(null);
 		when(character.getBaseTraitGroupValue(BaseTraitName.DEXTERITY)).thenReturn(3);
 
