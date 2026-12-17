@@ -25,19 +25,18 @@ public class FightActionDecider {
 		//Here we should run some rules to determine the initial action
 		var action = pickInitialTurnAction(turn, initiate);
 		if (action instanceof MeleeWeaponAttackAction meleeAction) {
-			List<Fighter> targets = determineTarget(fight);
-			if (!targets.isEmpty()) {
-				meleeAction.setTarget(targets.getFirst()); // using the first target in the list
-				meleeAction.setDifficulty(Difficulty.NORMAL);
-				meleeAction.setModifier(0);
-				if (meleeAction.getTarget() instanceof Fighter target) {
-					log.info("{} has decided to attack {} with a melee weapon",
-							initiate.getCharacter().getName(), target.getCharacter().getName());
-				}
-			} else {
-				log.warn("No targets found for fighter {}", initiate.getCharacter().getName());
-				return NoFightAction.builder().build(); // Return null if no targets are available
+			Fighter attacker = (Fighter) meleeAction.getActor();
+			List<Fighter> targets = determineTarget(fight, attacker);
+			if (targets.isEmpty()) {
+				log.warn("No targets found for fighter {}", attacker.getCharacter().getName());
+				return NoFightAction.builder().build();
 			}
+			Fighter target = targets.getFirst();
+			meleeAction.setTarget(target);
+			meleeAction.setDifficulty(FightRules.calculateDifficulty(attacker));
+			meleeAction.setModifier(FightRules.calculateModifier());
+			log.info("{} has decided to attack {} with a melee weapon ({})",
+					attacker.getCharacter().getName(), target.getCharacter().getName(), meleeAction.getRef());
 		}
 
 		return action;
@@ -45,31 +44,27 @@ public class FightActionDecider {
 
 	private static FightAction pickInitialTurnAction(Turn turn, Fighter initiate) {
 		List<Action> availableActions = turn.getOffensiveActionsFor(initiate.getFighterId());
-		FightAction selectedAction = null;
-		for (Action availableAction : availableActions) {
-//			if(availableAction.getType().isMeleeWeaponAction()) {
-//				availableAction.setResolved(true);
-//			}
-			var attackAction = pickAttackAction(availableAction, initiate);
-			if(attackAction != null){
-				selectedAction = attackAction;
+		if(availableActions.isEmpty()) {
+			log.warn("{} has no available actions", initiate.getCharacter().getName());
+			availableActions = turn.getOffensiveActionsFor(turn.getInitiativeLoserId());
+		}
+		MeleeWeaponAttackAction selectedAction = null;
+		for (Action action : availableActions) {
+			if (action instanceof MeleeWeaponAttackAction attack && attack.getActionResult() == null) {
+				selectedAction = attack;
 			}
 		}
 		return selectedAction;
-	}
-
-	private static MeleeWeaponAttackAction pickAttackAction(Action action, Fighter initiate) {
-		if (action instanceof MeleeWeaponAttackAction attackAction && action.getActionResult() == null) {
-			log.info("{} is picking action: {}", initiate.getCharacter().getName(), action.getType());
-			return attackAction;
-		}
-		return null;
 	}
 
 	public static FightAction decideAttackReaction(MeleeWeaponAttackAction attack, List<Action> availableReactions) {
 		Fighter target = (Fighter) attack.getTarget();
 		if (availableReactions.isEmpty()) {
 			log.warn("{} has no available reactions, no reaction!", target.getCharacter().getName());
+			if(attack.getActionResult().isSuccess()) {
+				log.info("Attack was successful and there was no reaction, applying damage");
+				MeleeCombatRules.doHit(attack);
+			}
 			return NoFightAction.builder().build(); // No reactions available
 		}
 		if(attack.getActionResult().isSuccess()){
@@ -82,13 +77,13 @@ public class FightActionDecider {
 	private static FightAction handleAttackSuccess(MeleeWeaponAttackAction attackAction, List<Action> availableReactions) {
 		Fighter attacker = (Fighter) attackAction.getActor();
 		Fighter target = (Fighter) attackAction.getTarget();
-		log.info("{} is reacting to {} {} attack", target.getCharacter().getName(), attacker.getCharacter().getName(), attackAction.getActionResult());
+		log.info("{} is reacting to {} {} attack ({})", target.getCharacter().getName(), attacker.getCharacter().getName(), attackAction.getActionResult(), attackAction.getRef());
 		for (Action availableReaction : availableReactions) {
 			if( availableReaction instanceof MeleeWeaponBlockAction blockAction && blockAction.getType() == Type.MELEE_WEAPON_PARRY) {
-				log.info("{} is using a parry reaction", target.getCharacter().getName());
+				log.info("{} is using a parry reaction ({})", target.getCharacter().getName(), blockAction.getRef());
 				blockAction.setType(Type.MELEE_WEAPON_PARRY);
-				blockAction.setDifficulty(Difficulty.NORMAL);
-				blockAction.setModifier(getModifierForReaction(attackAction.getActionResult()));
+				blockAction.setDifficulty(FightRules.calculateDifficulty(target));
+				blockAction.setModifier(FightRules.getModifierForResult(attackAction.getActionResult()));
 				return blockAction;
 			}
 		}
@@ -98,28 +93,18 @@ public class FightActionDecider {
 	private static FightAction handleAttackFailure(MeleeWeaponAttackAction attackAction, List<Action> availableReactions) {
 		Fighter attacker = (Fighter) attackAction.getActor();
 		Fighter target = (Fighter) attackAction.getTarget();
-		log.info("{} is reacting to {} {} attack", target.getCharacter().getName(), attacker.getCharacter().getName(), attackAction.getActionResult());
+		log.info("{} is reacting to {} {} attack ({})", target.getCharacter().getName(), attacker.getCharacter().getName(), attackAction.getActionResult(), attackAction.getRef());
 		for (Action availableReaction : availableReactions) {
 			if( availableReaction instanceof MeleeWeaponAttackAction attackReaction && attackReaction.getType() == Type.MELEE_WEAPON_ATTACK) {
 				log.info("{} is striking back!", target.getCharacter().getName());
 				attackReaction.setTarget(attackAction.getActor());
 				attackReaction.setType(Type.MELEE_WEAPON_ATTACK);
-				attackReaction.setDifficulty(Difficulty.NORMAL);
+				attackReaction.setDifficulty(FightRules.calculateDifficulty(target));
 				attackReaction.setModifier(0);
 				attackAction.setReaction(attackReaction);
 				return attackReaction;
 			}
 		}
 		return NoFightAction.builder().build();
-	}
-
-	private static int getModifierForReaction(ActionResult attackResult) {
-		return switch (attackResult) {
-			case PERFECT -> -10;
-			case MASTERFUL -> -5;
-			case SUCCESS -> 0;
-			case FAILURE, FUMBLE -> 0; // No modifier for failure or fumble
-			default -> 0; // Default case
-		};
 	}
 }

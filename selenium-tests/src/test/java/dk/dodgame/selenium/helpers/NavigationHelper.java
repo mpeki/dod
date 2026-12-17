@@ -5,7 +5,9 @@ import static java.lang.Thread.sleep;
 import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -61,21 +63,17 @@ public class NavigationHelper {
   }
 
   public void waitAndClick(By locator) {
-    WebElement element;
-    try {
-      element = driver.findElement(locator);
-    } catch (RuntimeException ignored){
-      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30), Duration.ofSeconds(1));
-      wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-      wait.until(ExpectedConditions.elementToBeClickable(locator));
-      element = driver.findElement(locator);
-
-    }
-    try {
-      element.click();
-    } catch (ElementClickInterceptedException e) {
-      JavascriptExecutor js = (JavascriptExecutor) driver;
-      js.executeScript("arguments[0].click();", element);
-    }
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30), Duration.ofMillis(250));
+    wait.until(browser -> {
+      try {
+        WebElement element = browser.findElement(locator);
+        ((JavascriptExecutor) browser).executeScript(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+        element.click();
+        return true;
+      } catch (ElementNotInteractableException | StaleElementReferenceException e) {
+        return false;
+      }
+    });
   }
 }

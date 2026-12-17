@@ -63,12 +63,12 @@ public class CharacterHelper {
 	}
 
 	public void deleteCharacter(String name) {
-		WebElement namedCardSpan = navigationHelper.findElement(By.xpath("//span[text()='" + name + "']"));
-		WebElement containerDiv = namedCardSpan.findElement(
-				By.xpath(".//ancestor::div[contains(@class, 'MuiPaper-root')][1]"));
-		WebElement deleteButton = containerDiv.findElement(By.xpath(".//button[@title='Delete']"));
-		deleteButton.click();
-		navigationHelper.wait(500);
+		By characterName = By.xpath("//span[text()='" + name + "']");
+		By deleteButton = By.xpath("//span[text()='" + name
+				+ "']/ancestor::div[contains(@class, 'MuiPaper-root')][1]//button[@title='Delete']");
+		navigationHelper.waitAndClick(deleteButton);
+		new WebDriverWait(driver, Duration.ofSeconds(30))
+				.until(ExpectedConditions.invisibilityOfElementLocated(characterName));
 	}
 
 	public void renameCharacter(String oldName, String newName) {

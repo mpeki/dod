@@ -1,3 +1,16 @@
+# [1.21.0-rc.1](https://github.com/mpeki/dod/compare/v1.20.62-rc.1...v1.21.0-rc.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **DOD-581:** fixed sonar blockers ([48cb085](https://github.com/mpeki/dod/commit/48cb0853c730e1686cf5ba66c05da964485e75a1))
+
+
+### Features
+
+* **DOD-581:** Implement body-part-based auto-combat ([0da2294](https://github.com/mpeki/dod/commit/0da229447ffb4bd1bd50c7e4a7b0666f69086bf4))
+* **DOD-581:** version updates: ([d1b953b](https://github.com/mpeki/dod/commit/d1b953bdf31156ebf7fb986dff4024b5e715b33a))
+
 ## [1.20.62-rc.1](https://github.com/mpeki/dod/compare/v1.20.61...v1.20.62-rc.1) (2026-12-17)
 
 

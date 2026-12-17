@@ -13,13 +13,12 @@ public class LanguageHelper {
     this.navigationHelper = new NavigationHelper(driver);
   }
 
-  public void setLanguage(WebDriver driver, String language) {
-    navigationHelper.waitFor(By.xpath("//button[@id='rfs-btn']"));
-    driver.findElement(By.xpath("//button[@id='rfs-btn']")).click();
+  public void setLanguage(String language) {
+    navigationHelper.waitAndClick(By.xpath("//button[@id='rfs-btn']"));
     if(language.equalsIgnoreCase("en") || language.equalsIgnoreCase("gb")){
-      driver.findElement(By.xpath("//li[@id='rfs-GB']")).click();
+      navigationHelper.waitAndClick(By.xpath("//li[@id='rfs-GB']"));
     } else if(language.equalsIgnoreCase("da") || language.equalsIgnoreCase("dk")){
-      driver.findElement(By.xpath("//li[@id='rfs-DK']")).click();
+      navigationHelper.waitAndClick(By.xpath("//li[@id='rfs-DK']"));
     } else {
       throw new RuntimeException("Language not supported");
     }
