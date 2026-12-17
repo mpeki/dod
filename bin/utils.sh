@@ -7,7 +7,13 @@ Usage: ./dod.sh <command> [options] [subcommand]
   run local     Run MySQL and Keycloak in Docker, and the API and UI locally.
   run docker    Run the entire application in Docker.
   run help      Show startup options.
+  down          Remove the Docker stack and keep its volumes.
+  down --purge-all
+                Also delete the stack's volumes, including the database.
   build help    Show build options.
+  test api      Run the backend tests.
+  test ui       Build the local images and run the Selenium tests.
+  test all      Run both test suites.
 HELP
 }
 
@@ -21,6 +27,20 @@ utils_selectOp() {
     ;;
   run)
     ./"${SCRIPTS_DIR}"/run-commands.sh "${@:2}"
+    ;;
+  down)
+    if (( $# > 2 )) || [[ $# == 2 && $2 != --purge-all ]]; then
+      printf 'Usage: ./dod.sh down [--purge-all]\n' >&2
+      return 2
+    fi
+    if [[ ${2:-} == --purge-all ]]; then
+      docker_compose --profile test down --remove-orphans --volumes --rmi local
+    else
+      docker_compose --profile test down --remove-orphans
+    fi
+    ;;
+  test)
+    ./"${SCRIPTS_DIR}"/test-commands.sh "${@:2}"
     ;;
   update-scripts)
     ./."${SERVICE_NAME}"/update-scripts.sh "${@:2}"

@@ -20,7 +20,6 @@ import dk.dodgame.domain.race.model.Race;
 @Setter
 @RequiredArgsConstructor
 @NoArgsConstructor(force = true)
-@AllArgsConstructor
 @Entity
 public class DODCharacter implements Serializable {
 
@@ -31,6 +30,9 @@ public class DODCharacter implements Serializable {
   @Tsid
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private String id;
+
+  @Version
+  private long version;
 
   @NonNull
   private String name;

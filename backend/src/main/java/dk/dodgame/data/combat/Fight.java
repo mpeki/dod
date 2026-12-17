@@ -17,6 +17,7 @@ public class Fight implements DODFact {
     @Builder.Default
     private String ref = DoDTsidGenerator.createReferenceNo("fgt");
     Map<String, Fighter> fighters;
+    private DuelState duel;
     @Builder.Default
     private int turnCounter = 0;
     @Builder.Default

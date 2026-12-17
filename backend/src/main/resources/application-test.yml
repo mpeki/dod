@@ -1,4 +1,6 @@
 spring:
+  liquibase:
+    drop-first: true
   security:
     oauth2:
       resourceserver:
@@ -27,7 +29,7 @@ spring:
         event:
           merge:
             entity_copy_observer: allow
-        show_sql: true
+        show_sql: false
         use_sql_comments: true
         format_sql: true
         cache:

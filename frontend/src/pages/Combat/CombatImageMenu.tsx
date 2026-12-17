@@ -21,7 +21,7 @@ export const CombatImageMenu = () => {
       img: duelImg,
       title: t("combatOptions.duels.title"),
       description: t("combatOptions.duels.description"),
-      page: "/home"
+      page: "/combat/duels"
     },
     {
       img: arenaImg,

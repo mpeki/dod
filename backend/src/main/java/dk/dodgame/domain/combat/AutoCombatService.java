@@ -16,6 +16,7 @@ import dk.dodgame.system.rule.DroolsService;
 @Service
 @Slf4j
 public class AutoCombatService {
+  private static final int MAX_DUEL_RULE_FIRINGS = 4096;
 	private final DroolsService ruleService;
 
 	public AutoCombatService(DroolsService ruleService) {
@@ -32,13 +33,20 @@ public class AutoCombatService {
 	@Transactional
 	//    @RabbitListener(queues = RabbitConfig.QUEUE_NAME)
 	public void beginAutoFight(Fight... fights) {
-		List<DODFact> ongoing = new java.util.ArrayList<>(List.of(fights));
-		boolean pending = true;
-		while (pending) {
-			ruleService.executeGroupFlowRulesFor(ongoing, "static-auto-fight");
-			pending = ongoing.stream().map(f -> (Fight) f)
-					.anyMatch(f -> f.getFightPhase() != FightState.DONE);
-		}
+    List<DODFact> ongoing = List.of(fights);
+    boolean bounded = java.util.Arrays.stream(fights).anyMatch(fight -> fight.getDuel() != null);
+    int remainingFirings = MAX_DUEL_RULE_FIRINGS;
+    while (java.util.Arrays.stream(fights).anyMatch(fight -> fight.getFightPhase() != FightState.DONE)) {
+      if (!bounded) {
+        ruleService.executeGroupFlowRulesFor(ongoing, "static-auto-fight");
+        continue;
+      }
+      int fired = ruleService.executeGroupFlowRulesFor(ongoing, remainingFirings, "static-auto-fight");
+      remainingFirings -= fired;
+      if (fired == 0 || remainingFirings <= 0) {
+        throw new IllegalStateException("Duel did not complete within the combat rule limit");
+      }
+    }
 		log.debug("Auto fight completed");
 	}
 }

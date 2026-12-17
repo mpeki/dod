@@ -19,8 +19,11 @@ public class FightActionDecider {
 	}
 
 	public static FightAction decideAction(Fight fight) {
-		Turn turn = fight.getCurrentTurn();
+		Turn turn = FightRules.requireTurnWithInitiative(fight);
 		Fighter initiate = fight.getFighters().get(turn.getInitiativeWinnerId());
+		if (initiate == null) {
+			throw new IllegalStateException("Initiative winner is not a fighter in fight " + fight.getRef());
+		}
 		log.info("{} is deciding an action...", initiate.getCharacter().getName());
 		//Here we should run some rules to determine the initial action
 		var action = pickInitialTurnAction(turn, initiate);
@@ -58,15 +61,6 @@ public class FightActionDecider {
 	}
 
 	public static FightAction decideAttackReaction(MeleeWeaponAttackAction attack, List<Action> availableReactions) {
-		Fighter target = (Fighter) attack.getTarget();
-		if (availableReactions.isEmpty()) {
-			log.warn("{} has no available reactions, no reaction!", target.getCharacter().getName());
-			if(attack.getActionResult().isSuccess()) {
-				log.info("Attack was successful and there was no reaction, applying damage");
-				MeleeCombatRules.doHit(attack);
-			}
-			return NoFightAction.builder().build(); // No reactions available
-		}
 		if(attack.getActionResult().isSuccess()){
 			return handleAttackSuccess(attack, availableReactions);
 		} else {

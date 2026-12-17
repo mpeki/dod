@@ -5,6 +5,7 @@ import static dk.dodgame.util.rules.RulesUtil.determineBodyPartName;
 
 import dk.dodgame.data.CharacterDTO;
 import dk.dodgame.data.CharacterItemDTO;
+import dk.dodgame.data.combat.DuelState.EventType;
 import dk.dodgame.data.combat.Fight;
 import dk.dodgame.data.combat.FightState;
 import dk.dodgame.data.combat.Fighter;
@@ -21,6 +22,9 @@ import dk.dodgame.domain.action.model.NoFightAction;
 import dk.dodgame.domain.action.model.Type;
 import dk.dodgame.domain.character.model.CharacterState;
 import dk.dodgame.domain.character.model.body.BodyPartName;
+import dk.dodgame.domain.character.model.ItemLocation;
+import dk.dodgame.domain.item.model.HandGrip;
+import dk.dodgame.domain.item.model.ItemType;
 import dk.dodgame.util.Dice;
 import dk.dodgame.util.character.CharacterUtil;
 import java.util.ArrayList;
@@ -33,18 +37,62 @@ public class MeleeCombatRules {
   private MeleeCombatRules() {
   }
 
-  public static void doHit(MeleeWeaponAttackAction attackAction) {
+  public static void doHit(Fight fight, MeleeWeaponAttackAction attackAction) {
     Fighter attacker = (Fighter) attackAction.getActor();
     Fighter target = (Fighter) attackAction.getTarget();
     CharacterDTO attackerChar = attacker.getCharacter();
     CharacterItemDTO primaryWeapon = FightRules.getPrimaryWeapon(attackerChar);
     int damage = FightRules.calculateDamage(primaryWeapon, attackerChar, attackAction.getActionResult());
-    target.applyDamage(attackAction.getTargetBodyPartName(), damage);
+    BodyPartName part = attackAction.getTargetBodyPartName();
+    var duel = fight.getDuel();
+    if (duel == null) {
+      target.applyDamage(part, damage);
+    } else {
+      damage = Math.max(0, damage - rollArmourAbsorption(target.getCharacter(), part));
+      if (damage > 0) {
+        CharacterItemDTO lostWeapon = applyDuelDamage(target, part, damage);
+        if (lostWeapon != null) {
+          duel.recordWeaponLoss(fight, target, part, lostWeapon.getItemName());
+        }
+      }
+      duel.recordAttack(fight, EventType.HIT, attacker, target, part, damage);
+    }
 
     log.info(
         "{} dealt {} damage to {}'s {}", attackerChar.getName(), damage, target.getCharacter().getName(),
         attackAction.getTargetBodyPartName().name());
     CharacterUtil.logCharacter(target.getCharacter(), "HEALTH", "STATE");
+  }
+
+  private static int rollArmourAbsorption(CharacterDTO defender, BodyPartName part) {
+    return defender.getItems().values().stream()
+        .filter(item -> item.getQuantity() > 0 && item.getLocation() != ItemLocation.STORED)
+        .map(CharacterItemDTO::getItem)
+        .filter(item -> item != null && item.getItemType() == ItemType.ARMOR
+            && item.getBodyPartsCovered() != null && item.getBodyPartsCovered().contains(part))
+        .filter(item -> item.getCoverage() == null || Dice.roll("1t20") <= item.getCoverage())
+        .mapToInt(item -> item.getAbs() == null ? 0 : item.getAbs())
+        .max().orElse(0);
+  }
+
+  private static CharacterItemDTO applyDuelDamage(Fighter target, BodyPartName part, int damage) {
+    CharacterDTO defender = target.getCharacter();
+    CharacterItemDTO wielded = FightRules.getPrimaryWeapon(defender);
+    boolean armHit = part == BodyPartName.LEFT_ARM || part == BodyPartName.RIGHT_ARM;
+    boolean weaponHandHit = wielded != null && armHit && (defender.getItemsIn(part).contains(wielded)
+        || HandGrip.TWO_HANDED.name().equals(wielded.getItem().getHandGrip()));
+    target.applyDamage(part, damage);
+    if (!weaponHandHit || defender.getBodyParts().get(part).getCurrentHP() > 0) {
+      return null;
+    }
+    defender.dropItemIn(BodyPartName.LEFT_ARM, wielded);
+    defender.dropItemIn(BodyPartName.RIGHT_ARM, wielded);
+    if (wielded.getQuantity() <= 1) {
+      defender.getItems().remove(wielded.getItemName());
+    } else {
+      wielded.setQuantity(wielded.getQuantity() - 1);
+    }
+    return wielded;
   }
 
   public static void determineMeleeActions(Fight fight) {
@@ -54,7 +102,7 @@ public class MeleeCombatRules {
         List<FightAction> actions = new ArrayList<>();
         CharacterDTO character = fighter.getCharacter();
         CharacterItemDTO primaryWeapon = FightRules.getPrimaryWeapon(character);
-        if (primaryWeapon != null) {
+        if (primaryWeapon != null && (fight.getDuel() == null || character.getState() == CharacterState.IN_PLAY)) {
           actions.add(MeleeWeaponAttackAction
               .builder()
               .fightReference(fight.getRef())
@@ -93,7 +141,7 @@ public class MeleeCombatRules {
     return FightActionDecider.decideAction(fight);
   }
 
-  public static FightAction createFightReaction(Turn turn, MeleeWeaponAction action) {
+  public static FightAction createFightReaction(Fight fight, Turn turn, MeleeWeaponAction action) {
     if (action instanceof MeleeWeaponAttackAction attack) {
       var target = (Fighter) attack.getTarget();
       List<Action> availableReactions;
@@ -102,7 +150,13 @@ public class MeleeCombatRules {
       } else {
         availableReactions = turn.getOffensiveActionsFor(target.getFighterId());
       }
-      return FightActionDecider.decideAttackReaction(attack, availableReactions);
+      FightAction reaction = FightActionDecider.decideAttackReaction(attack, availableReactions);
+      if (attack.getActionResult().isSuccess() && reaction instanceof NoFightAction) {
+        doHit(fight, attack);
+      } else if (attack.getActionResult().isFailure() && fight.getDuel() != null) {
+        fight.getDuel().recordAttack(fight, EventType.MISS, (Fighter) attack.getActor(), target, null, null);
+      }
+      return reaction;
     }
     return NoFightAction.builder().build();
   }
@@ -113,7 +167,7 @@ public class MeleeCombatRules {
         .toList();
   }
 
-  public static MeleeWeaponBlockAction meleeBlock(Turn turn, MeleeWeaponAttackAction attackAction,
+  public static MeleeWeaponBlockAction meleeBlock(Fight fight, Turn turn, MeleeWeaponAttackAction attackAction,
       MeleeWeaponBlockAction blockAction) {
     Fighter defendingFighter = (Fighter) blockAction.getActor();
     CharacterDTO defendingCharacter = defendingFighter.getCharacter();
@@ -122,7 +176,7 @@ public class MeleeCombatRules {
     if (blockingWeapon == null) {
       blockAction.setActionResult(ActionResult.FAILURE);
     } else {
-      var blockingSkill = defendingCharacter.getSkill(blockingWeapon.getItemName());
+      var blockingSkill = FightRules.getWeaponSkill(blockingWeapon, defendingCharacter);
       if (blockingSkill == null) {
         blockAction.setActionResult(SkillRules.testSkill(
             blockAction.getFv() + blockAction.getModifier(), roll, blockAction.getDifficulty()));
@@ -132,10 +186,10 @@ public class MeleeCombatRules {
       }
     }
     if (attackAction.getActionResult().isSuccess() && blockAction.getActionResult().isFailure()) {
-      //			log.info("Attack was successful and block failed, applying damage");
-      MeleeCombatRules.doHit(attackAction);
-    } else {
-      //			log.info("{} successfully blocked the attack", defendingCharacter.getName());
+      doHit(fight, attackAction);
+    } else if (fight.getDuel() != null) {
+      fight.getDuel().recordAttack(fight, EventType.BLOCK, (Fighter) attackAction.getActor(), defendingFighter,
+          attackAction.getTargetBodyPartName(), null);
     }
 
     blockAction.setResultDescription(createActionDescription(blockAction));
@@ -174,10 +228,10 @@ public class MeleeCombatRules {
   }
 
   public static void checkForEndOfMelee(Fight fight, Turn turn) {
-    if (fight.getCurrentTurn().getActions().stream().allMatch(Action::isResolved)) {
+    if (turn.getActions().stream().allMatch(Action::isResolved)) {
       log.info("All actions in the current turn are resolved, ending melee phase");
-      fight.getCurrentTurn().nextPhase();
-      if (isFightOver(fight)) {
+      turn.nextPhase();
+      if (fight.getDuel() == null && isFightOver(fight)) {
         fight.setFightPhase(FightState.DONE);
         fight.getListCharacters().forEach(c -> log.info("{} is {}", c.getName(), c.getState()));
       }

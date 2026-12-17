@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: internal-duels
+      author: dod
+      changes:
+        - addColumn:
+            tableName: body
+            columns:
+              - column:
+                  name: total_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: head_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: chest_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: stomach_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: right_arm_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: left_arm_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: right_leg_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+              - column:
+                  name: left_leg_percent_left
+                  type: INT
+                  defaultValueNumeric: 100
+        - addColumn:
+            tableName: dodcharacter
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: internal_duel
+            columns:
+              - column:
+                  name: owner
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: request_key
+                  type: VARCHAR(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: result_json
+                  type: CLOB
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: internal_duel
+            columnNames: owner, request_key
+            constraintName: pk_internal_duel

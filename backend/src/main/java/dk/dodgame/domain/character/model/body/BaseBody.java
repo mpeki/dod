@@ -34,5 +34,6 @@ public abstract class BaseBody implements Serializable {
   @Embedded
   @AttributeOverride(name = "currentHP", column = @Column(name = "total_hp"))
   @AttributeOverride(name = "maxHP", column = @Column(name = "total_max_hp"))
+  @AttributeOverride(name = "percentLeft", column = @Column(name = "total_percent_left"))
   private BodyPart total;
 }

@@ -28,10 +28,11 @@ const styles = {
   }
 };
 
+const FlashingFab = withFlashing(Fab);
+
 export const CharacterOverview = (): React.JSX.Element => {
 
   const [showCreateCharacter, setShowCreateCharacter] = useState<boolean>();
-  const FlashingFab = withFlashing(Fab);
   const charContext = useContext(CharacterContext);
   const { t } = useTranslation("char");
 

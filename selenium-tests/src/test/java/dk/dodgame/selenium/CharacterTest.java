@@ -125,7 +125,7 @@ class CharacterTest {
         languageHelper.setLanguage(LanguageHelper.ENGLISH);
         String charName = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
-        characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN);
         navigationHelper.findElement(By.xpath("//span[text()='" + charName + "']"));
         characterHelper.selectCharacter(charName);
         wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
@@ -158,7 +158,7 @@ class CharacterTest {
     void createAndDeleteCharacter() {
         String charName = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
-        characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN);
         WebElement nameSpan = navigationHelper.findElement(By.xpath("//span[text()='" + charName + "']"));
         assertEquals(charName, nameSpan.getText());
         characterHelper.deleteCharacter(charName);
@@ -173,7 +173,7 @@ class CharacterTest {
         String oldBo = characterHelper.getRandomBo();
         String newBo = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
-        characterHelper.createCharacter(oldBo, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        characterHelper.createCharacter(oldBo, true, AGE_GROUP_OLD, RACE_HUMAN);
         String matchString = oldBo.length() > 10 ? oldBo.substring(0, 10) : oldBo;
         assertEquals(oldBo, navigationHelper.findElement(By.xpath("//span[starts-with(text(), '" + matchString + "')]")).getText());
         characterHelper.renameCharacter(oldBo, newBo);
@@ -196,7 +196,7 @@ class CharacterTest {
     void createBuySkillRemoveSkillAndDeleteCharacter() {
         String bo = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
-        characterHelper.createCharacter(bo, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        characterHelper.createCharacter(bo, true, AGE_GROUP_OLD, RACE_HUMAN);
         String matchString = bo.length() > 10 ? bo.substring(0, 10) : bo;
         assertEquals(bo, navigationHelper.findElement(By.xpath("//span[text()='" + matchString + "']")).getText());
 
@@ -220,7 +220,7 @@ class CharacterTest {
     @RepeatedIfExceptionsTest(name = "Rerun failed test. {currentRepetition}/{totalRepetitions}", repeats = TEST_NUM_RETRY, minSuccess = TEST_MIN_SUCCESS)
     void createCharacterAndBuySkillsAndActivate() {
         String bo = characterHelper.getRandomBo();
-        characterHelper.createCharacter(bo, true, AGE_GROUP_YOUNG, RACE_HUMAN, js);
+        characterHelper.createCharacter(bo, true, AGE_GROUP_YOUNG, RACE_HUMAN);
         String matchString = bo.length() > 10 ? bo.substring(0, 10) : bo;
         assertEquals(bo, driver.findElement(By.xpath("//span[text()='" + matchString + "']")).getText());
         characterHelper.selectCharacter(bo);
@@ -245,7 +245,7 @@ class CharacterTest {
         String bo = characterHelper.getRandomBo();
         navigationHelper.gotoCharacters();
 
-        characterHelper.createCharacter(bo, true, AGE_GROUP_OLD, RACE_HUMAN, js);
+        characterHelper.createCharacter(bo, true, AGE_GROUP_OLD, RACE_HUMAN);
         navigationHelper.gotoCharacters();
 
         String matchString = bo.length() > 10 ? bo.substring(0, 10) : bo;

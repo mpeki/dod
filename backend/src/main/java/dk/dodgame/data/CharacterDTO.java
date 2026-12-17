@@ -45,6 +45,8 @@ public class CharacterDTO implements DODFact, Actor, Serializable {
 	public static final String NO_ITEM = "no.item";
 
 	private String id;
+	@JsonIgnore
+	private long version;
 	@Default
 	private String name = "NONAME";
 	private RaceDTO race;
@@ -274,9 +276,8 @@ public class CharacterDTO implements DODFact, Actor, Serializable {
 	}
 
 	public void dropAllItemsIn(BodyPartName bodyPartName) {
-		if (wield.containsKey(bodyPartName)) {
-			wield.put(bodyPartName, List.of(CharacterItemDTO.builder().itemName(NO_ITEM).build()));
-		}
+		wield.computeIfPresent(bodyPartName, (_, _) ->
+				new ArrayList<>(List.of(CharacterItemDTO.builder().itemName(NO_ITEM).build())));
 	}
 
 	public void dropItemIn(BodyPartName bodyPartName, CharacterItemDTO item) {

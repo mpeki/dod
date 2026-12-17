@@ -22,9 +22,24 @@ Building the project from the commandline:
 
 `gradle clean :backend:test` - To run e.g. backend tests alone.
 
-`gradlew :b:test -DincludeTests="integration` - Include integration tests.
+`./gradlew :backend:test -DrunTestTags=integration` runs the backend integration
+suite. Its Docker flow uses Testcontainers to assign host ports, so an existing
+development stack can keep running.
 
 `gradle test jacocoTestCoverageVerification --info` Running test coverage locally, and view the report [here](./backend/build/reports/jacoco/test/html/index.html). 
+
+Run the local suites from the repository root with the Gradle wrapper.
+
+| Command | What it runs |
+| --- | --- |
+| `./dod.sh test api` | Backend tests |
+| `./dod.sh test ui` | Selenium browser tests against images built from the current checkout |
+| `./dod.sh test all` | Backend and Selenium tests |
+
+Selenium requires Docker Compose v2 and starts and stops its own test stack.
+Stop any running development stack that uses the same host ports before starting it.
+Reports are under `backend/build/reports/tests/test/` and
+`selenium-tests/build/reports/tests/test/`.
 
 ## IntelliJ
 When running tests via IntelliJ remember that the `test` profile should be active, this is achieved by setting the 
@@ -57,13 +72,14 @@ separate tabs in the same GNOME Terminal window. When a command exits, its
 tab stays open at a shell prompt. Local mode uses the Gradle wrapper by default. Use
 `./dod.sh run -l local` for a locally installed Gradle.
 
-Stop local processes in their terminal tabs with Ctrl+C. Run:
-```bash
-docker compose -f infra/docker-compose.yml down
-```
-to stop the containers
-before switching modes. Both modes use the same development database, which
-Liquibase resets on startup by default.
+Run `./dod.sh down` to stop and remove the Docker containers and network before
+switching modes. Images and database volumes are preserved. If you used
+`./dod.sh run local`, stop the API and UI in their terminal tabs with Ctrl+C.
+
+Run `./dod.sh down --purge-all` to also delete the Compose project's volumes,
+including the MySQL data for the game and Keycloak. This also removes any
+images using Compose-generated names. Tagged images, external volumes and
+networks, and files mounted from the host are kept.
 
 The old commands `run dev` and `run test` remain aliases for `run local` and
 `run docker`. Neither command runs tests.

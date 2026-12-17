@@ -21,20 +21,11 @@ class BeingTest {
   RandomObjectFiller rof = new RandomObjectFiller();
 
   @Test
-  void testConstructors() throws Exception {
-    DODCharacter firstObject = new DODCharacter();
-    String id = firstObject.getId();
-    String name = firstObject.getName();
-    Race race = firstObject.getRace();
-
-    assertThrows(NullPointerException.class, () -> {
-      new DODCharacter(id, name, TEST_OWNER, null, race, null, null, -1, -1, null, false, "", FavoriteHand.RIGHT,
-          SocialStatus.DISPOSSESSED, null, null,null,null,null);
-    });
+  void testConstructors() {
     HumanoidBody humanoidBody = new HumanoidBody();
-    assertThrows(NullPointerException.class, () -> {
-      new DODCharacter("test", TEST_OWNER, null, humanoidBody);
-    });
+    Race race = new Race();
+    assertThrows(NullPointerException.class, () -> new DODCharacter(null, TEST_OWNER, race, humanoidBody));
+    assertThrows(NullPointerException.class, () -> new DODCharacter("test", TEST_OWNER, null, humanoidBody));
   }
 
   @Test
@@ -57,10 +48,7 @@ class BeingTest {
     DODCharacter firstObject = rof.createAndFill(DODCharacter.class);
     DODCharacter secondObject = rof.createAndFill(DODCharacter.class);
     assertNotEquals(firstObject, secondObject);
-    DODCharacter copied = new DODCharacter(firstObject.getId(), firstObject.getName(), TEST_OWNER, firstObject.getBaseTraits(),
-        firstObject.getRace(), firstObject.getAgeGroup(), firstObject.getState(), firstObject.getBaseSkillPoints(),
-        firstObject.getHeroPoints(), firstObject.getBody(), false, "", FavoriteHand.RIGHT, SocialStatus.DISPOSSESSED,
-        null, null, null, null, null);
+    DODCharacter copied = characterWithSameIdentity(firstObject);
     assertEquals(firstObject, copied);
     copied.setName("abe");
     assertNotEquals(firstObject, copied);
@@ -83,10 +71,7 @@ class BeingTest {
     DODCharacter firstObject = rof.createAndFill(DODCharacter.class);
     DODCharacter secondObject = rof.createAndFill(DODCharacter.class);
     assertNotEquals(firstObject.hashCode(), secondObject.hashCode());
-    DODCharacter copied = new DODCharacter(firstObject.getId(), firstObject.getName(), TEST_OWNER, firstObject.getBaseTraits(),
-        firstObject.getRace(), firstObject.getAgeGroup(), firstObject.getState(), firstObject.getBaseSkillPoints(),
-        firstObject.getHeroPoints(), firstObject.getBody(), false, "", FavoriteHand.RIGHT, SocialStatus.DISPOSSESSED,
-        null, null, null, null, null);
+    DODCharacter copied = characterWithSameIdentity(firstObject);
     assertEquals(firstObject.hashCode(), copied.hashCode());
     copied.setName("Heman");
     assertNotEquals(firstObject.hashCode(), copied.hashCode());
@@ -97,5 +82,11 @@ class BeingTest {
     DODCharacter firstObject = rof.createAndFill(DODCharacter.class);
     assertTrue(firstObject.toString().contains("id="));
     assertTrue(firstObject.toString().contains("name="));
+  }
+
+  private static DODCharacter characterWithSameIdentity(DODCharacter character) {
+    DODCharacter copy = new DODCharacter(character.getName(), TEST_OWNER, character.getRace(), character.getBody());
+    copy.setId(character.getId());
+    return copy;
   }
 }

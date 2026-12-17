@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import dk.dodgame.data.combat.Fight;
 import dk.dodgame.domain.action.model.Actor;
+import dk.dodgame.domain.character.model.CharacterState;
 import dk.dodgame.domain.character.model.body.BodyPartName;
 import dk.dodgame.util.Dice;
 import dk.dodgame.util.character.CharacterUtil;
@@ -54,7 +55,19 @@ public class RulesUtil {
 
 	public static void handleEndOfTurnEvents(Fight fight) {
 	  log.info("Handling end of turn events for fight: {}", fight.getRef());
-	  CharacterUtil.checkBleeding(fight.getListCharacters());
+    if (fight.getDuel() != null) {
+      var living = fight.getListCharacters().stream()
+          .filter(character -> character.getState() != CharacterState.DEAD).toList();
+      for (var character : living) {
+        if (character.getBleeding() > 0) {
+          fight.getDuel().recordBleeding(fight, character, character.getBleeding());
+        }
+      }
+      CharacterUtil.checkBleeding(living);
+      fight.getDuel().endTurn(fight);
+      return;
+    }
+    CharacterUtil.checkBleeding(fight.getListCharacters());
     if (FightRules.isFightOver(fight)) {
       fight.setFightPhase(FightState.DONE);
     }

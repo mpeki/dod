@@ -16,6 +16,7 @@ import { useLoadAppDataWithRetry } from "./services/axios/useLoadAppDataWithRetr
 import { AboutSettings } from "./pages/Settings/AboutSettings";
 import { CharacterContextProvider } from "./pages/Character/CharacterContextProvider";
 import { TheWilderness } from "./pages/Wilderness/TheWilderness";
+import { DuelsPage } from "./pages/Combat/DuelsPage";
 import { TheCombat } from "./pages/Combat/TheCombat";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { PrintCharacter } from "./pages/Character/print/PrintCharacter";
@@ -71,7 +72,7 @@ function App() {
             </Box>
           </Backdrop>
           <GlobalStyles />
-          <Box sx={{ p: 12 }}>
+          <Box sx={{ p: location.pathname === "/combat/duels" ? { xs: 1, sm: 3, lg: 12 } : 12 }}>
             <AppTabs />
             <Container style={styles.mainContainer} disableGutters>
               <Paper elevation={20}>
@@ -85,8 +86,9 @@ function App() {
                     <Route path="/skill/:skillKey" element={<ViewSkill />} />
                     <Route path="/characters/:charId" element={<ViewCharacter />} />
                     <Route path="/wilderness" element={<TheWilderness />} />
+                    <Route path="/combat" element={<TheCombat />} />
+                    <Route path="/combat/duels" element={<DuelsPage />} />
                   </Route>
-                  <Route path="/combat/*" element={auth.isAuthenticated ? <TheCombat /> : <Navigate to="/home" replace />} />
                   <Route path="/settings" element={<AboutSettings />} />
                 </Routes>
                 <Box sx={{ display: "flex", justifyContent: "flex-end" }}>

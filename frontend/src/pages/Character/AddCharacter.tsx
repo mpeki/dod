@@ -19,9 +19,9 @@ export const AddCharacter = ({ onConfirm, fetchCharactersHandler }: IProps) => {
     <KeyboardShortcutProvider shortcuts={shortcut}>
       <div>
         <div className={classes.backdrop} onClick={onConfirm}></div>
-        <div className={classes.modal}>
+        <div className={classes.modal} role="dialog" aria-modal="true" aria-labelledby="create-character-title">
           <header className={classes.header}>
-            <h2>{t('new.create.title')}</h2>
+            <h2 id="create-character-title">{t('new.create.title')}</h2>
           </header>
           <div className={classes.content}>
             <CreateCharacterForm fetchCharactersHandler={fetchCharactersHandler} onConfirm={onConfirm} />
