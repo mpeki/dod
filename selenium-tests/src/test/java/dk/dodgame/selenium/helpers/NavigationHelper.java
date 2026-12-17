@@ -64,16 +64,14 @@ public class NavigationHelper {
 
   public void waitAndClick(By locator) {
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30), Duration.ofMillis(250));
-    wait.until(browser -> {
-      try {
-        WebElement element = browser.findElement(locator);
-        ((JavascriptExecutor) browser).executeScript(
-            "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
-        element.click();
-        return true;
-      } catch (ElementNotInteractableException | StaleElementReferenceException e) {
-        return false;
-      }
-    });
+    WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+    ((JavascriptExecutor) driver).executeScript(
+        "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", element);
+    try {
+      element.click();
+    } catch (ElementNotInteractableException | StaleElementReferenceException e) {
+      WebElement currentElement = wait.until(ExpectedConditions.elementToBeClickable(locator));
+      ((JavascriptExecutor) driver).executeScript("arguments[0].click();", currentElement);
+    }
   }
 }
