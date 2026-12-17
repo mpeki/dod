@@ -24,7 +24,7 @@ const styles = {
 
 export const EmptyCharacterCard: React.FC<EmptyCharacterCardProps> = ({ children }) => {
   return (
-    <Grid size={{ xs: 2, sm: 3, md: 3 }} sx={{ padding: .2 }}>
+    <Grid size={{ xs: 2, sm: 3, md: 2.4 }} sx={{ padding: .2 }}>
       <Card
         elevation={5}
         variant="elevation"

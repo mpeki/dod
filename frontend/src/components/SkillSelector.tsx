@@ -9,7 +9,7 @@ import { EnumHelpers } from "../utils/EnumHelpers";
 import makeAnimated from "react-select/animated";
 import { SkillList } from "../pages/Skill/SkillList";
 import { showFatalConnectionErrorSnackbar } from "../utils/DODSnackbars";
-import { Grid } from "@mui/material";
+import { Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 
@@ -105,8 +105,8 @@ export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: 
 
   const allExcludedSkills : Record<string,Skill> = { ...excludedSkills, ...racialExcludedSkills };
   return (
-    <Grid container spacing={1} direction={"row"}>
-      <Grid size={{ xs: 6, md: 6 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 1, width: "100%" }}>
+      <Box sx={{ width: "100%" }}>
         <Select
           autoFocus={true}
           isMulti
@@ -123,10 +123,10 @@ export const SkillSelector = ({ selectSkillHandler, excludedSkills, raceName }: 
           placeholder={t("buySkillsForm.filterPlaceholder")}
           noOptionsMessage={() => <NoFiltersMessageComponent/>}
         />
-      </Grid>
-      <Grid size={{ xs: 6, md: 6 }}>
+      </Box>
+      <Box sx={{ width: "100%" }}>
           <SkillList excludedSkills={allExcludedSkills} skills={shownSkills.length === 0 && !hasFiltersApplied? skills : shownSkills} selectSkillHandler={selectSkillHandler}/>
-      </Grid>
-    </Grid>
+      </Box>
+    </Box>
   );
 };

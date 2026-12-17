@@ -45,10 +45,14 @@
   },
   "form" : {
     "payment.quantity.header" : "Quantity to buy",
-    "total.payment.text" : "Total Price: {{price}} silver",
-    "payment.missing" :  "Payment missing: {{paymentMissing}}",
-    "funds.leading.text" : "You own {{amountOwned}} {{currency}}, use",
-    "funds.trailing.text" : ", leaves you with {{remaining}} {{currency}}",
+    "total.payment.text" : "Total price: {{price}} silver",
+    "payment.missing" :  "Still due: {{paymentMissing}} silver",
+    "layout": {
+      "currencyHeading": "Payment by currency",
+      "owned": "Owned: {{amount}}",
+      "use": "Use",
+      "remaining": "Remaining: {{amount}}"
+    },
     "buy.button" :  "Buy",
     "cancel.button" : "Cancel"
   }

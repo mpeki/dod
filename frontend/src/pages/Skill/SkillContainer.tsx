@@ -51,7 +51,9 @@ export const SkillContainer = ({ character, skills }: IProps): React.JSX.Element
 
   const handleActivation = () => {
     const characterId = character.id ? character.id : "";
-    activateCharHandler(characterId).then(() => fetchCharHandler(characterId));
+    activateCharHandler(characterId).then((activated) => {
+      if (activated) fetchCharHandler(characterId);
+    });
   };
 
 

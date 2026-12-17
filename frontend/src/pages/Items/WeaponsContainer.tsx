@@ -79,7 +79,9 @@ export const WeaponsContainer = () => {
       return <></>;
     }
 
-    const canBuy: boolean = (currentCharacter.state === CharacterState.INIT_COMPLETE);
+    const hasCurrency = ["gold", "silver", "copper"].some(currency =>
+        (currentCharacter.items?.[currency]?.quantity ?? 0) > 0);
+    const canBuy: boolean = currentCharacter.state === CharacterState.INIT_COMPLETE && hasCurrency;
     const canSell: boolean = (currentCharacter.state === CharacterState.INIT_COMPLETE);
 
     const handleOpen = () => setOpen(true);
@@ -107,9 +109,11 @@ export const WeaponsContainer = () => {
     return (
       <>
         <Stack direction="row-reverse">
-          <IconButton edge="start" aria-label="Buy Weapon/Shield" disabled={!canBuy} onClick={handleOpen} title={t("char:detail.weapons.addText")}>
-            <AddIcon />
-          </IconButton>
+          {canBuy && (
+            <IconButton edge="start" aria-label="Buy Weapon/Shield" onClick={handleOpen} title={t("char:detail.weapons.addText")}>
+              <AddIcon />
+            </IconButton>
+          )}
         </Stack>
         <StyledTable>
           <Table>

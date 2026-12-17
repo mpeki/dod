@@ -3,6 +3,12 @@
     "INIT_COMPLETE": "Ikke færdig",
     "READY_TO_PLAY": "Klar"
   },
+  "activation": {
+    "confirmTitle": "Aktivér karakter?",
+    "confirmMessage": "Køb de våben, rustninger og andre genstande, du har brug for, før du aktiverer karakteren. Efter aktivering skal genstande købes i butikken og kan ikke længere købes på karakterarket. Vil du aktivere karakteren nu?",
+    "confirm": "Aktivér",
+    "cancel": "Fortsæt redigering"
+  },
   "new" : {
     "create.title" : "Ny Karakter",
     "name.label" : "Angiv Navn *",

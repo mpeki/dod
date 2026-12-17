@@ -65,9 +65,13 @@
   "form" : {
     "payment.quantity.header" : "Antal at købe",
     "total.payment.text" : "Samlet pris: {{price}} sølv",
-    "payment.missing" :  "Du manger at betale: {{paymentMissing}}",
-    "funds.leading.text" : "Du har {{amountOwned}} {{currency}}, brug",
-    "funds.trailing.text" : ", så har du {{remaining}} {{currency}} tilbage",
+    "payment.missing" :  "Mangler at betale: {{paymentMissing}} sølv",
+    "layout": {
+      "currencyHeading": "Betaling med valuta",
+      "owned": "Ejer: {{amount}}",
+      "use": "Brug",
+      "remaining": "Tilbage: {{amount}}"
+    },
     "buy.button" :  "Køb",
     "cancel.button" : "Afbryd"
   }

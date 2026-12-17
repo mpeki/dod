@@ -6,11 +6,8 @@ import {Character} from "../../types/character";
 import {useRaceService} from "../../services/race.service";
 import {Race} from "../../types/race";
 import {showWarningSnackbar} from "../../utils/DODSnackbars";
-import {Button, Checkbox, FormControlLabel, FormGroup, Grid, MenuItem, TextField} from "@mui/material";
+import {Box, Button, Checkbox, FormControl, FormControlLabel, FormGroup, InputLabel, MenuItem, Select, TextField} from "@mui/material";
 import {useTranslation} from "react-i18next";
-import Select from "@mui/material/Select";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
 
 interface IProps {
   fetchCharactersHandler: any;
@@ -85,55 +82,54 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
   const ageGroups = [{ key: 1, value: "YOUNG" }, { key: 2, value: "MATURE" }, { key: 3, value: "OLD" }];
   return (
     <form onSubmit={onSubmit}>
-      <Grid container spacing={1} sx={{ pt: 2, padding: 2 }}>
-        <Grid>
-          <TextField placeholder={t("new.name.label")} {...register("characterName", { required: true })} autoFocus
-                     variant="standard" />
+      <Box sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))" },
+        columnGap: 3,
+        rowGap: 4,
+        p: 2,
+        alignItems: "center"
+      }}>
+        <Box sx={{ gridColumn: "1 / -1" }}>
+          <TextField fullWidth placeholder={t("new.name.label")}
+                     {...register("characterName", { required: true })} autoFocus variant="standard" />
           {errors.characterName?.type === "required" && <div className="error">{t('errors.name.missing')}</div>}
-        </Grid>
-        <Grid>
-          <FormGroup>
-            <FormControlLabel {...register("hero")} control={<Checkbox />} label={t("new.hero.label")}
-                              labelPlacement={"start"} />
-          </FormGroup>
-        </Grid>
-      </Grid>
-      <Grid container spacing={1} sx={{ pt: 2, padding: 2 }}>
-        <Grid>
-          <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
-            <InputLabel id="create-character-age-label">{t("detail.info.age.title")}</InputLabel>
-            <Select {...register("ageGroup")} id="create-character-age" labelId="create-character-age-label"
-                    defaultValue="MATURE">
-              {ageGroups.map(ageGroup => (<MenuItem key={ageGroup.key}
-                                                    value={ageGroup.value}>{t(`detail.info.age.${ageGroup.value}`)}</MenuItem>))}
-            </Select>
-          </FormControl>
-        </Grid>
-        <Grid sx={{ padding: 2 }}>
-          <FormControl variant="standard" sx={{ m: 1, minWidth: 140 }}>
-            <InputLabel id="create-character-race-label">{t("new.race.label")}</InputLabel>
-            <Select {...register("raceName", { required: true })} id="create-character-race"
-                    labelId="create-character-race-label" disabled={races.length === 0}>
-              {races.map((race) => <MenuItem key={race.name} value={race.name}>{t(`races:${race.name}`)}</MenuItem>)}
-            </Select>
-            {errors.raceName?.type === "required" && <div className="error">{t('errors.race.missing')}</div>}
-          </FormControl>
-
-        </Grid>
-      </Grid>
+        </Box>
+        <FormControl fullWidth variant="standard" sx={{ minWidth: 0 }}>
+          <InputLabel id="create-character-age-label">{t("detail.info.age.title")}</InputLabel>
+          <Select {...register("ageGroup")} id="create-character-age" labelId="create-character-age-label"
+                  defaultValue="MATURE">
+            {ageGroups.map(ageGroup => (
+              <MenuItem key={ageGroup.key} value={ageGroup.value}>
+                {t(`detail.info.age.${ageGroup.value}`)}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl fullWidth variant="standard" sx={{ minWidth: 0 }}>
+          <InputLabel id="create-character-race-label">{t("new.race.label")}</InputLabel>
+          <Select {...register("raceName", { required: true })} id="create-character-race"
+                  labelId="create-character-race-label" disabled={races.length === 0}>
+            {races.map((race) => (
+              <MenuItem key={race.name} value={race.name}>{t(`races:${race.name}`)}</MenuItem>
+            ))}
+          </Select>
+          {errors.raceName?.type === "required" && <div className="error">{t('errors.race.missing')}</div>}
+        </FormControl>
+        <FormGroup sx={{ gridColumn: "1 / -1" }}>
+          <FormControlLabel {...register("hero")} control={<Checkbox />} label={t("new.hero.label")}
+                            labelPlacement="end" sx={{ ml: 0, justifySelf: "start" }} />
+        </FormGroup>
+      </Box>
       <footer className={classes.actions}>
-        <Grid container spacing={1} sx={{ padding: 2 }} direction={"row"}>
-          <Grid>
-            <Button type="submit" variant="contained" color="success">
-              {t('new.button.ok')}
-            </Button>
-          </Grid>
-          <Grid>
-            <Button color="secondary" onClick={onConfirm}>
-              {t('new.button.cancel')}
-            </Button>
-          </Grid>
-        </Grid>
+        <Box sx={{ display: "flex", gap: 1, p: 2 }}>
+          <Button type="submit" variant="contained" color="success">
+            {t('new.button.ok')}
+          </Button>
+          <Button color="secondary" onClick={onConfirm}>
+            {t('new.button.cancel')}
+          </Button>
+        </Box>
       </footer>
     </form>
   );
