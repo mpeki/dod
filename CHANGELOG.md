@@ -1,3 +1,11 @@
+# [1.22.0-rc.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.22.0-rc.1) (2026-12-17)
+
+
+### Features
+
+* **DOD-715:** Added combat navigation ([063f9ee](https://github.com/mpeki/dod/commit/063f9ee0115d3cb12ef6a426743406af7b85d553))
+* **DOD-715:** first implementation of duels ([33ac76d](https://github.com/mpeki/dod/commit/33ac76d846cf685ecd2ac571d42883b6c09de561))
+
 # [1.21.0](https://github.com/mpeki/dod/compare/v1.20.61...v1.21.0) (2026-12-17)
 
 
