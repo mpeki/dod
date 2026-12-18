@@ -159,8 +159,10 @@ jobs:
     - name: Force public npm registry
       run: |
         echo "registry=https://registry.npmjs.org/" > ./.npmrc
+    - name: Set up pnpm from package.json
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
     - name: Prepare semantic-release
-      run: npx --yes pnpm@10.34.10 install --frozen-lockfile
+      run: pnpm install --frozen-lockfile --ignore-scripts
     - name: Do semantic-release
       run: ./node_modules/.bin/semantic-release
     - name: Build and push API Docker image

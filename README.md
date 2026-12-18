@@ -89,8 +89,9 @@ See the [CHANGELOG](CHANGELOG.md).
 
 ## Semantic Release
 
-Install release tools at the repository root with `npx --yes pnpm@10.34.10 install --frozen-lockfile`.
-Run `npx --yes pnpm@10.34.10 audit` to check the release dependencies.
+Use the pnpm version pinned in `package.json` at the repository root.
+Install release tools with `pnpm install --frozen-lockfile --ignore-scripts`.
+Run `pnpm audit` to check the release dependencies.
 The root pnpm override excludes the unused npm publishing plugin and its bundled npm CLI.
 Revisit the override before enabling npm publication. The frontend keeps its own npm lockfile and uses `npm ci`.
 Currently using the [semantic-release project](https://semantic-release.gitbook.io/semantic-release/) to manage versions, 
