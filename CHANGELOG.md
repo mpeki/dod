@@ -1,3 +1,11 @@
+# [1.22.0-rc.2](https://github.com/mpeki/dod/compare/v1.22.0-rc.1...v1.22.0-rc.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **DOD-713:** realign UI elements ([6c05f3c](https://github.com/mpeki/dod/commit/6c05f3c9596cc980ff1b270e12fbdad3b05b8c11))
+* **DOD-713:** translate weapon names and stabilize Selenium weapon sales and startup ([54dbf3b](https://github.com/mpeki/dod/commit/54dbf3ba261a3b6fa1ca7585ee340d64366feb6a))
+
 # [1.22.0-rc.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.22.0-rc.1) (2026-12-17)
 
 
