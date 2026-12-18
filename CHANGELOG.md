@@ -1,18 +1,10 @@
-# [1.22.0-rc.2](https://github.com/mpeki/dod/compare/v1.22.0-rc.1...v1.22.0-rc.2) (2026-12-18)
+## [1.21.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.21.1) (2026-12-18)
 
 
 ### Bug Fixes
 
-* **DOD-713:** realign UI elements ([6c05f3c](https://github.com/mpeki/dod/commit/6c05f3c9596cc980ff1b270e12fbdad3b05b8c11))
-* **DOD-713:** translate weapon names and stabilize Selenium weapon sales and startup ([54dbf3b](https://github.com/mpeki/dod/commit/54dbf3ba261a3b6fa1ca7585ee340d64366feb6a))
-
-# [1.22.0-rc.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.22.0-rc.1) (2026-12-17)
-
-
-### Features
-
-* **DOD-715:** Added combat navigation ([063f9ee](https://github.com/mpeki/dod/commit/063f9ee0115d3cb12ef6a426743406af7b85d553))
-* **DOD-715:** first implementation of duels ([33ac76d](https://github.com/mpeki/dod/commit/33ac76d846cf685ecd2ac571d42883b6c09de561))
+* **security:** bump com.gorylenko.gradle-git-properties ([8b0e4e0](https://github.com/mpeki/dod/commit/8b0e4e03897614a2370d600bd6210d980c5cbb92))
+* **security:** bump junit from 6.0.2 to 6.1.3 ([c6b6b8f](https://github.com/mpeki/dod/commit/c6b6b8fb7d182d646d709f9d7941a80cb76d5a49))
 
 # [1.21.0](https://github.com/mpeki/dod/compare/v1.20.61...v1.21.0) (2026-12-17)
 

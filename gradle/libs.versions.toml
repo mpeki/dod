@@ -6,7 +6,7 @@ depMgmt = "1.1.7"               # https://plugins.gradle.org/plugin/io.spring.de
 jib = "3.5.6"                   # https://plugins.gradle.org/plugin/com.google.cloud.tools.jib
 asciidoctor = "4.0.5"           # https://plugins.gradle.org/plugin/org.asciidoctor.jvm.convert
 dockerCompose = "0.17.12"       # https://plugins.gradle.org/plugin/com.avast.gradle.docker-compose
-gitProps = "2.5.6"              # https://plugins.gradle.org/plugin/com.gorylenko.gradle-git-properties
+gitProps = "4.0.2"              # https://plugins.gradle.org/plugin/com.gorylenko.gradle-git-properties
 frontend = "10.0.0"             # https://plugins.gradle.org/plugin/org.siouan.frontend-jdk11
 
 # Library versions
@@ -20,7 +20,7 @@ spring-retry = "2.0.12"         # https://mvnrepository.com/artifact/org.springf
 modelmapper = "3.2.6"           # https://mvnrepository.com/artifact/org.modelmapper/modelmapper
 guava = "33.8.0-jre"            # https://mvnrepository.com/artifact/com.google.guava/guava
 faker = "1.0.2"                 # https://mvnrepository.com/artifact/com.github.javafaker/javafaker
-junit = "6.0.2"                 # https://mvnrepository.com/artifact/org.junit/junit-bom
+junit = "6.1.3"                 # https://mvnrepository.com/artifact/org.junit/junit-bom
 selenium = "4.40.0"             # https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
 commons-io = "2.21.0"           # https://mvnrepository.com/artifact/commons-io/commons-io
 rerunner-jupiter = "2.1.6"      # https://mvnrepository.com/artifact/org.rerunner/rerunner-jupiter
