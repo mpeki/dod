@@ -1,3 +1,11 @@
+## [1.21.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.21.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** bump com.gorylenko.gradle-git-properties ([8b0e4e0](https://github.com/mpeki/dod/commit/8b0e4e03897614a2370d600bd6210d980c5cbb92))
+* **security:** bump junit from 6.0.2 to 6.1.3 ([c6b6b8f](https://github.com/mpeki/dod/commit/c6b6b8fb7d182d646d709f9d7941a80cb76d5a49))
+
 # [1.21.0](https://github.com/mpeki/dod/compare/v1.20.61...v1.21.0) (2026-12-17)
 
 
