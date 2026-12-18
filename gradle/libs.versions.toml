@@ -16,12 +16,12 @@ hypersistence = "3.16.1"         #
 lombok = "1.18.42"              # https://projectlombok.org/
 reflections = "0.10.2"          # https://mvnrepository.com/artifact/org.reflections/reflections
 mysql-connector = "26.10.0"       # https://mvnrepository.com/artifact/com.mysql/mysql-connector-j
-spring-retry = "2.0.12"         # https://mvnrepository.com/artifact/org.springframework.retry/spring-retry
 modelmapper = "3.2.8"           # https://mvnrepository.com/artifact/org.modelmapper/modelmapper
+spring-retry = "2.0.13"         # https://mvnrepository.com/artifact/org.springframework.retry/spring-retry
 guava = "33.8.0-jre"            # https://mvnrepository.com/artifact/com.google.guava/guava
 faker = "1.0.2"                 # https://mvnrepository.com/artifact/com.github.javafaker/javafaker
 junit = "6.1.3"                 # https://mvnrepository.com/artifact/org.junit/junit-bom
-selenium = "4.40.0"             # https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
+selenium = "4.55.0"             # https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
 commons-io = "2.21.0"           # https://mvnrepository.com/artifact/commons-io/commons-io
 rerunner-jupiter = "2.1.6"      # https://mvnrepository.com/artifact/org.rerunner/rerunner-jupiter
 snakeyaml = "2.7"               # https://mvnrepository.com/artifact/org.yaml/snakeyaml
@@ -72,7 +72,6 @@ junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jun
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
 rerunner-jupiter = { module = "io.github.artsok:rerunner-jupiter", version.ref = "rerunner-jupiter" }
 selenium-java = { module = "org.seleniumhq.selenium:selenium-java", version.ref = "selenium" }
-selenium-grid = { module = "org.seleniumhq.selenium:selenium-grid", version.ref = "selenium" }
 commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
 snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
 
@@ -100,6 +99,6 @@ drools = ["drools-engine", "drools-mvel", "drools-assert"]
 boot-starters = ["boot-starter-actuator", "boot-starter-data-jpa", "boot-starter-aop", "boot-starter-security", "boot-starter-web", "boot-starter-cache", "boot-starter-validation", "boot-starter-hateoas", "boot-starter-oauth2-client"]
 logging = ["logback-classic", "logback-core"]
 test = ["spring-security-test", "testcontainers", "testcontainers-junit", "h2database", "reflections", "spring-boot-starter-test", "junit-jupiter", "junit-jupiter-api", "faker"]
-selenium-test = ["selenium-java", "selenium-grid", "junit-jupiter", "junit-platform-launcher", "commons-io", "rerunner-jupiter"]
+selenium-test = ["selenium-java", "junit-jupiter", "junit-platform-launcher", "commons-io", "rerunner-jupiter"]
 test-runtime = [ "junit-platform-launcher", "junit-jupiter-engine" ]
 tools = ["boot-devtools"]

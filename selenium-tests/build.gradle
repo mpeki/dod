@@ -19,6 +19,10 @@ dependencies {
         exclude group: 'org.yaml', module: 'snakeyaml'
     }
     testRuntimeOnly libs.snakeyaml
+    constraints {
+        // JavaFaker still requests Commons Lang 3.5.
+        testImplementation("org.apache.commons:commons-lang3:3.21.0")
+    }
 }
 
 def seleniumRunMode = System.getProperty('seleniumRunMode', 'local')

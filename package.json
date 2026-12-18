@@ -1,4 +1,10 @@
 {
+  "packageManager": "pnpm@10.34.10",
+  "pnpm": {
+    "overrides": {
+      "semantic-release>@semantic-release/npm": "-"
+    }
+  },
   "devDependencies": {
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/exec": "7.1.0",
