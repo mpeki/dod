@@ -26,7 +26,18 @@ services:
       SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE:-default,prod}"
       USE_SYSTEM_CA_CERTS: 1
     healthcheck:
-      test: "wget --quiet --tries=1 --spider http://localhost:8090/dodgame/api/health || exit 1"
+      test:
+        - CMD-SHELL
+        - |
+          if command -v wget >/dev/null; then
+            exec wget --quiet --tries=1 --spider http://localhost:8090/dodgame/api/health
+          fi
+          exec bash -ec '
+            exec 3<>/dev/tcp/127.0.0.1/8090
+            printf "GET /dodgame/api/health HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3
+            read -r protocol status _ <&3
+            [[ "$$protocol" == HTTP/* && "$$status" == 200 ]]
+          '
       start_period: "300s"
 #    volumes:
 #      - ./security/dodgame.jks:/tmp/dodgame.jks
