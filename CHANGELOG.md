@@ -1,3 +1,10 @@
+## [1.21.2](https://github.com/mpeki/dod/compare/v1.21.1...v1.21.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
+
 ## [1.21.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.21.1) (2026-12-18)
 
 
