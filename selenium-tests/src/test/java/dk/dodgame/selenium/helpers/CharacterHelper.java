@@ -185,10 +185,10 @@ public class CharacterHelper {
 				.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("#select[role='combobox']")));
 	}
 
-	public void sellWeapon(String weaponName) {
-		String weaponCell = "//td[normalize-space(.)='" + weaponName + "']";
-		navigationHelper.waitAndClick(By.xpath(weaponCell + "/following-sibling::td[last()]//*[local-name()='svg']"));
+	public void sellWeapon(String weaponKey) {
+		String row = "tr[data-weapon-key='" + weaponKey + "']";
+		navigationHelper.waitAndClick(By.cssSelector(row + " [data-action='sell']"));
 		new WebDriverWait(driver, Duration.ofSeconds(30))
-				.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(weaponCell)));
+				.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(row)));
 	}
 }

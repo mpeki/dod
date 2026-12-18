@@ -260,7 +260,7 @@ class CharacterTest {
         int startingFunds = characterHelper.getFundsInSilver();
         characterHelper.buyWeapon("hammer");
         assertEquals(startingFunds - 25, characterHelper.getFundsInSilver());
-        characterHelper.sellWeapon("Hammer");
+        characterHelper.sellWeapon("hammer");
         assertEquals(startingFunds, characterHelper.getFundsInSilver());
         navigationHelper.gotoCharacters();
         characterHelper.deleteCharacter(bo);

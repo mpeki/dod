@@ -1,3 +1,4 @@
+import { itemTranslationKeys } from "./itemTranslation";
 import { Box, IconButton, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
 import { StyledTable } from "../../components/shared/Table.styled";
 import Stack from "@mui/material/Stack";
@@ -91,8 +92,8 @@ export const WeaponsContainer = () => {
       const result: React.JSX.Element[] = [];
       items.forEach((charItem, key) => {
         if (charItem.item.itemType !== "MELEE_WEAPON" && charItem.item.itemType !== "RANGED_WEAPON" && charItem.item.itemType !== "SHIELD") return;
-        result.push(<TableRow key={charItem.itemName}>
-          <TableCell height={12}>{t(`items:${charItem.item.itemKey}`)}</TableCell>
+        result.push(<TableRow key={charItem.itemName} data-weapon-key={charItem.item.itemKey}>
+          <TableCell height={12}>{t(itemTranslationKeys(charItem.item))}</TableCell>
           <TableCell></TableCell>
           <TableCell>{charItem.item.damage}</TableCell>
           <TableCell>{charItem.item.length}</TableCell>
@@ -100,7 +101,7 @@ export const WeaponsContainer = () => {
           <TableCell></TableCell>
           <TableCell>{charItem.item.bowCast}</TableCell>
           <TableCell>{charItem.item.weight}</TableCell>
-          { canSell && (<TableCell><RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeWeaponHandler(charItem)} /></TableCell>)}
+          { canSell && (<TableCell><RemoveCircleOutlined data-action="sell" fontSize={"small"} color={"error"} onClick={removeWeaponHandler(charItem)} /></TableCell>)}
         </TableRow>);
       });
       return result;
