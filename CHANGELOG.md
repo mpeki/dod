@@ -1,3 +1,10 @@
+## [1.21.3](https://github.com/mpeki/dod/compare/v1.21.2...v1.21.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
+
 ## [1.21.2](https://github.com/mpeki/dod/compare/v1.21.1...v1.21.2) (2026-12-18)
 
 
