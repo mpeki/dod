@@ -6,6 +6,14 @@
 * **security:** bump commons-io:commons-io from 2.21.0 to 2.22.0 ([2c8fc76](https://github.com/mpeki/dod/commit/2c8fc76663c8204e3d658f94b2f3a3114c861244))
 
 ## [1.21.5](https://github.com/mpeki/dod/compare/v1.21.4...v1.21.5) (2026-12-21)
+## [1.21.2](https://github.com/mpeki/dod/compare/v1.21.1...v1.21.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
+
+# [1.22.0-rc.2](https://github.com/mpeki/dod/compare/v1.22.0-rc.1...v1.22.0-rc.2) (2026-12-18)
 
 
 ### Bug Fixes
