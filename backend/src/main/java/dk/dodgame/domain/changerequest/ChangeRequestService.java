@@ -12,10 +12,12 @@ import dk.dodgame.domain.character.CharacterService;
 import dk.dodgame.system.rule.DroolsService;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Slf4j
 public class ChangeRequestService {
 
   private final CharacterService characterService;
@@ -36,6 +38,8 @@ public class ChangeRequestService {
     int noRulesFired = ruleService.executeGroupFlowRulesFor(
         List.of(character, change), change.getChangeType().changeRuleSet);
     if (noRulesFired == 0) {
+      log.warn("No rules fired for change type {} in rule set {} for character {} in state {} (request status {})",
+          change.getChangeType(), change.getChangeType().changeRuleSet, characterId, character.getState(), change.getStatus());
       change = change.withStatus(ChangeStatus.REJECTED).withStatusLabel(ChangeStatusLabel.NO_RULES_FIRED);
     }
     if (change.getStatus() == ChangeStatus.APPROVED) {

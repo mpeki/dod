@@ -3,6 +3,12 @@
     "INIT_COMPLETE": "Not ready",
     "READY_TO_PLAY": "Ready for play"
   },
+  "activation": {
+    "confirmTitle": "Activate character?",
+    "confirmMessage": "Buy the weapons, armor, and other items you need before activating. After activation, buy items at the store; you can no longer buy them from this character sheet. Do you want to activate this character now?",
+    "confirm": "Activate",
+    "cancel": "Keep editing"
+  },
   "new" : {
     "create.title" : "Create New Character",
     "name.label" : "Name",

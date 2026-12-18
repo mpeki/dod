@@ -62,7 +62,9 @@ export const CharacterCard = ({ character }: IProps) => {
   const { activateCharHandler } = charContext;
   const handleActivation = () => {
     const characterId = character.id ? character.id : "";
-    activateCharHandler(characterId).then(() => localStorage.removeItem(`${character.id}_startCap`));
+    activateCharHandler(characterId).then((activated) => {
+      if (activated) localStorage.removeItem(`${character.id}_startCap`);
+    });
   };
 
   if (character.state == null || character.baseSkillPoints == null) {
@@ -76,7 +78,7 @@ export const CharacterCard = ({ character }: IProps) => {
   const opacity: number = (normalise(bpLeft, maxBPs) / 100);
 
   return (
-    <Grid size={{ xs: 2, sm: 3, md: 3 }} sx={{ padding: .2 }}>
+    <Grid size={{ xs: 2, sm: 3, md: 2.4 }} sx={{ padding: .2 }}>
       <Card elevation={5} variant="elevation" square={false} style={styles.card}
             sx={{ backgroundColor: `rgba(255, 255, 255, ${opacity < .4 ? .4 : opacity})` }}>
         <CardActionArea component={Link} to={"/characters/" + character.id}>

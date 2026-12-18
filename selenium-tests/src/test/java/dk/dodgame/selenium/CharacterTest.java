@@ -40,6 +40,8 @@ class CharacterTest {
     private NavigationHelper navigationHelper;
     private LanguageHelper languageHelper;
 
+    private static final String APP_HOME_URL = "http://ui:80/home";
+    private static final By SIGNED_IN = By.cssSelector("#auth-tab:is([aria-label='Logout'], [aria-label='Log ud'])");
     private static final String AGE_GROUP_OLD = "Old";
     private static final String AGE_GROUP_YOUNG = "Young";
     private static final String RACE_HUMAN = "Human";
@@ -77,7 +79,7 @@ class CharacterTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofMillis(1000));
         js = (JavascriptExecutor) driver;
 
-        driver.get("http://ui:80/");
+        driver.get(APP_HOME_URL);
 
         // Maximize window when not in headless mode
         if (!"true".equalsIgnoreCase(headlessMode)) {
@@ -85,6 +87,7 @@ class CharacterTest {
         }
         ScreenshotOnFailureExtension.setDriver(driver);
         authenticationHelper.createRandomUserAndLogin();
+        new NavigationHelper(driver).waitFor(SIGNED_IN);
 
     }
 
@@ -92,6 +95,7 @@ class CharacterTest {
     static void tearDown() {
         if (driver != null) {
             try {
+                driver.get(APP_HOME_URL);
                 logout(driver);
             } finally {
                 driver.quit();
@@ -101,11 +105,12 @@ class CharacterTest {
 
     @BeforeEach
     void beforeEach() {
+        driver.get(APP_HOME_URL);
         characterHelper = new CharacterHelper(driver);
         navigationHelper = new NavigationHelper(driver);
         languageHelper = new LanguageHelper(driver);
+        navigationHelper.waitFor(SIGNED_IN);
         languageHelper.setLanguage(LanguageHelper.ENGLISH);
-        navigationHelper.goHome();
     }
 
     @Test
@@ -252,13 +257,11 @@ class CharacterTest {
         assertEquals(bo, driver.findElement(By.xpath("//span[text()='" + matchString + "']")).getText());
 
         characterHelper.selectCharacter(bo);
-        int startingSilver = characterHelper.getCurrentSilver();
+        int startingFunds = characterHelper.getFundsInSilver();
         characterHelper.buyWeapon("hammer");
-        int currentSilver = characterHelper.getCurrentSilver();
-        assertEquals(25, startingSilver - currentSilver);
+        assertEquals(startingFunds - 25, characterHelper.getFundsInSilver());
         characterHelper.sellWeapon("hammer");
-        currentSilver = characterHelper.getCurrentSilver();
-        assertEquals(startingSilver, currentSilver);
+        assertEquals(startingFunds, characterHelper.getFundsInSilver());
         navigationHelper.gotoCharacters();
         characterHelper.deleteCharacter(bo);
 

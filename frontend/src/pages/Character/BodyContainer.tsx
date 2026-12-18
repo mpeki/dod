@@ -68,7 +68,9 @@ export const BodyContainer = ({ parts, items }: IProps): React.JSX.Element => {
       return bodyParts;
     };
 
-    const canBuy: boolean = (currentCharacter.state === CharacterState.INIT_COMPLETE);
+    const hasCurrency = ["gold", "silver", "copper"].some(currency =>
+      (currentCharacter.items?.[currency]?.quantity ?? 0) > 0);
+    const canBuy: boolean = currentCharacter.state === CharacterState.INIT_COMPLETE && hasCurrency;
 
     return (
       <>
@@ -77,10 +79,12 @@ export const BodyContainer = ({ parts, items }: IProps): React.JSX.Element => {
             <ListItem dense={true}>
               <ListItemText primary={t("detail.body.totalHP")} secondary={parts["TOTAL"].maxHP} />
             </ListItem>
-            <IconButton sx={{ mr: 2 }} aria-label="add skill" disabled={!canBuy} onClick={handleOpen}
-                        title={t("char:detail.body.armor.addText")}>
-              <AddIcon />
-            </IconButton>
+            {canBuy && (
+              <IconButton sx={{ mr: 2 }} aria-label="add armor" onClick={handleOpen}
+                          title={t("char:detail.body.armor.addText")}>
+                <AddIcon />
+              </IconButton>
+            )}
           </StyledList>
         </List>
 

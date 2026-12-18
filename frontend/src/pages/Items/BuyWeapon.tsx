@@ -89,7 +89,7 @@ export const BuyWeapon = ({ onConfirm }: IProps) => {
       <Stack>
         <ItemSelector label={t("detail.weapons.addForm.selectPlaceholder")} items={items} onChange={handleItemChange}/>
         <Payment handleClose={onConfirm} paymentHandler={doPaymentRequest} itemName={itemSelected ? itemSelected.itemKey : "none"}
-                 goldOwned={orgGold} silverOwned={orgSilver} copperOwned={orgCopper}
+                 goldOwned={orgGold} silverOwned={orgSilver} copperOwned={orgCopper} quantity={1}
                  silverPrice={itemSelected ? itemSelected.price : owed} />
       </Stack>
     </Paper>

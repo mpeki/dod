@@ -1,7 +1,5 @@
 package dk.dodgame.selenium.helpers;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.time.Duration;
 
 import org.openqa.selenium.*;
@@ -15,14 +13,12 @@ public class CharacterHelper {
 	private final WebDriver driver;
 	private final NavigationHelper navigationHelper;
 
-	private WebDriverWait wait;
 	private Faker faker;
 
 
 	public CharacterHelper(WebDriver webDriver) {
 		this.driver = webDriver;
 		this.navigationHelper = new NavigationHelper(driver);
-		this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		this.faker = new Faker();
 	}
 
@@ -74,11 +70,15 @@ public class CharacterHelper {
 	}
 
 	public void activateCharacter(String name) {
-		WebElement namedCardSpan = navigationHelper.findElement(By.xpath("//span[text()='" + name + "']"));
-		assertTrue(namedCardSpan.findElement(By.xpath("ancestor::a/div[2]")).getText().contains("Starting Silver"));
-		namedCardSpan.findElement(By.xpath("//button[@title='Activate']")).click();
-		navigationHelper.wait(500);
-		assertTrue(namedCardSpan.findElement(By.xpath("ancestor::a/div[2]")).getText().contains("Total Hit Points"));
+		String card = "//span[text()='" + name + "']/ancestor::div[contains(@class, 'MuiCard-root')][1]";
+		By cardContent = By.xpath(card + "//a");
+		String dialog = "//*[@role='dialog'][.//h2[normalize-space(.)='Activate character?']]";
+		WebDriverWait activationWait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		activationWait.until(ExpectedConditions.textToBePresentInElementLocated(cardContent, "Starting Silver"));
+		navigationHelper.waitAndClick(By.xpath(card + "//button[@aria-label='activate']"));
+		navigationHelper.waitAndClick(By.xpath(dialog + "//button[normalize-space(.)='Activate']"));
+		activationWait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(dialog)));
+		activationWait.until(ExpectedConditions.textToBePresentInElementLocated(cardContent, "Total Hit Points"));
 	}
 
 	public void buySkill(String skillCategory, String skillName, String fvValue) {
@@ -163,10 +163,13 @@ public class CharacterHelper {
 		return Integer.parseInt(remainingSP);
 	}
 
-	public int getCurrentSilver() {
-		navigationHelper.wait(500);
-		String silver = driver.findElement(By.xpath("//th[contains(text(), 'Silver')]/following-sibling::th")).getText();
-		return Integer.parseInt(silver);
+	public int getFundsInSilver() {
+		return getCoinAmount("Gold") * 10 + getCoinAmount("Silver") + getCoinAmount("Copper") / 10;
+	}
+
+	private int getCoinAmount(String currency) {
+		By amount = By.xpath("//th[normalize-space(.)='" + currency + "']/following-sibling::th[1]");
+		return Integer.parseInt(navigationHelper.findElement(amount).getText());
 	}
 
 	public void deleteSkill(String skillName) {
@@ -177,13 +180,15 @@ public class CharacterHelper {
 		navigationHelper.waitAndClick(By.cssSelector("button[title='Buy Weapon/Shield']"));
 		navigationHelper.waitAndClick(By.cssSelector("#select[role='combobox']"));
 		navigationHelper.waitAndClick(By.cssSelector("[role='option'][data-value='" + weaponKey + "']"));
-		WebElement silver = wait.until(ExpectedConditions.elementToBeClickable(By.name("silver")));
-		silver.click();
-		silver.sendKeys("25");
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[text()='Buy']"))).click();
+		navigationHelper.waitAndClick(By.xpath("//button[normalize-space(.)='Buy']"));
+		new WebDriverWait(driver, Duration.ofSeconds(30))
+				.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("#select[role='combobox']")));
 	}
 
 	public void sellWeapon(String weaponKey) {
-		navigationHelper.waitAndClick(By.xpath("//td[contains(text(), '" + weaponKey + "')]/following-sibling::td[8]"));
+		String row = "tr[data-weapon-key='" + weaponKey + "']";
+		navigationHelper.waitAndClick(By.cssSelector(row + " [data-action='sell']"));
+		new WebDriverWait(driver, Duration.ofSeconds(30))
+				.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(row)));
 	}
 }

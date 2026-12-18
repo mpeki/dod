@@ -1,3 +1,4 @@
+import { itemTranslationKeys } from "./itemTranslation";
 import {Grid, IconButton, List, ListItem, ListItemText, Table, TableBody, TableCell, TableHead, TableRow} from "@mui/material";
 import {StyledTable} from "../../components/shared/Table.styled";
 import AddIcon from "@mui/icons-material/Add";
@@ -52,13 +53,8 @@ export const ItemsContainer = () => {
     const itemRows = function (): any[] {
         const result: React.JSX.Element[] = [];
         items.forEach((charItem, key) => {
-            let itemName = ""
             if (charItem.item.itemType === "COIN") return;
-            if (charItem.item.itemType === "ARMOR") {
-                itemName = t(`armor.${charItem?.item.itemKey}`);
-            } else {
-                itemName = t(charItem?.item.itemKey);
-            }
+            const itemName = t(itemTranslationKeys(charItem.item));
 
             result.push(<TableRow key={charItem.item.id}>
                     <TableCell height={12} colSpan={5}>{itemName}</TableCell>

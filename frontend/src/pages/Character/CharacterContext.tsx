@@ -2,7 +2,7 @@ import React from 'react';
 import { Character } from "../../types/character";
 
 interface CharacterContextType {
-  activateCharHandler: (characterId: string) => Promise<void>;
+  activateCharHandler: (characterId: string) => Promise<boolean>;
   fetchCharHandler: (characterId: string) => Promise<void>;
   fetchAllCharsHandler: () => Promise<void>;
   deleteCharHandler: (characterId: string) => Promise<void>;
@@ -11,7 +11,7 @@ interface CharacterContextType {
   errorCode: number;
 }
 
-const defaultActivationHandler = async (characterId: string) => {
+const defaultActivationHandler = async (characterId: string): Promise<boolean> => {
   throw new Error('activateCharHandler function not initialized');
 };
 

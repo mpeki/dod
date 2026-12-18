@@ -35,6 +35,15 @@ dockerCompose {
 }
 
 
+// With parallel Gradle execution, Compose can otherwise pull an older API image.
+tasks.named('composeUp') {
+    dependsOn ':backend:jibDockerBuild'
+}
+
+tasks.named('composeBuild') {
+    dependsOn ':security:keycloak:theme:makeJar'
+}
+
 def areContainersRunning() {
     def serviceName = "api"
 
