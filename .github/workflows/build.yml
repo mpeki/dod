@@ -160,11 +160,9 @@ jobs:
       run: |
         echo "registry=https://registry.npmjs.org/" > ./.npmrc
     - name: Prepare semantic-release
-      run: |
-        npm clean-install
-        git branch
+      run: npx --yes pnpm@10.34.10 install --frozen-lockfile
     - name: Do semantic-release
-      run: npx semantic-release
+      run: ./node_modules/.bin/semantic-release
     - name: Build and push API Docker image
       run: ./gradlew :b:test --tests '*ResourceApiDocTest' :b:build :b:jDB
     - name: Build and push UI Docker image

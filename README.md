@@ -88,6 +88,11 @@ The old commands `run dev` and `run test` remain aliases for `run local` and
 See the [CHANGELOG](CHANGELOG.md).
 
 ## Semantic Release
+
+Install release tools at the repository root with `npx --yes pnpm@10.34.10 install --frozen-lockfile`.
+Run `npx --yes pnpm@10.34.10 audit` to check the release dependencies.
+The root pnpm override excludes the unused npm publishing plugin and its bundled npm CLI.
+Revisit the override before enabling npm publication. The frontend keeps its own npm lockfile and uses `npm ci`.
 Currently using the [semantic-release project](https://semantic-release.gitbook.io/semantic-release/) to manage versions, 
 since the project is being build with Gradle, the https://www.npmjs.com/package/gradle-semantic-release-plugin has been 
 applied.
