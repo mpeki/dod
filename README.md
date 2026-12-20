@@ -84,6 +84,15 @@ networks, and files mounted from the host are kept.
 The old commands `run dev` and `run test` remain aliases for `run local` and
 `run docker`. Neither command runs tests.
 
+## Starting professions
+
+Choose an optional profession when creating a character. Hunter starts with Hunting,
+Tracking, General Survival, and Sneak. Warrior starts with Karate, Tactics, and First Aid.
+The game divides the starting Base Skill Points by the number of profession skills
+and buys the highest affordable starting value for each. Rounding, skill caps,
+and any skills the character already knows can leave points for manual spending.
+Edit the profession catalog through Liquibase.
+
 # Releases
 See the [CHANGELOG](CHANGELOG.md).
 

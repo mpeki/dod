@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-professions
+      author: dod
+      changes:
+        - createTable:
+            tableName: profession
+            columns:
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+        - createTable:
+            tableName: profession_skill
+            columns:
+              - column:
+                  name: profession_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_profession_skill_profession
+                    references: profession(name)
+              - column:
+                  name: skill_id
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_profession_skill_skill
+                    references: skill(id)
+        - addPrimaryKey:
+            tableName: profession_skill
+            columnNames: profession_name, skill_id
+        - addColumn:
+            tableName: dodcharacter
+            columns:
+              - column:
+                  name: profession
+                  type: VARCHAR(255)
+                  constraints:
+                    foreignKeyName: fk_character_profession
+                    references: profession(name)
+  - changeSet:
+      id: seed-professions
+      author: dod
+      changes:
+        - loadData:
+            tableName: profession
+            file: db/data/config/profession.csv
+            columns:
+              - column: {name: name, type: STRING}
+        - loadData:
+            tableName: profession_skill
+            file: db/data/config/profession_skill.csv
+            columns:
+              - column: {name: profession_name, type: STRING}
+              - column: {name: skill_id, type: STRING}

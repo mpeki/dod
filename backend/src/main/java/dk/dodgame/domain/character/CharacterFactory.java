@@ -10,6 +10,7 @@ import dk.dodgame.data.CharacterDTO;
 import dk.dodgame.data.RaceDTO;
 import dk.dodgame.domain.character.model.DODCharacter;
 import dk.dodgame.domain.race.RaceService;
+import dk.dodgame.domain.profession.ProfessionService;
 import dk.dodgame.system.rule.DroolsService;
 import dk.dodgame.util.character.CharacterMapper;
 
@@ -19,22 +20,23 @@ public class CharacterFactory {
 	private static final CharacterMapper modelMapper = new CharacterMapper();
 	private final RaceService raceService;
 	private final DroolsService ruleService;
+	private final ProfessionService professions;
 
-  public CharacterFactory(RaceService raceService, DroolsService ruleService) {
+  public CharacterFactory(RaceService raceService, DroolsService ruleService, ProfessionService professions) {
     this.raceService = raceService;
     this.ruleService = ruleService;
+    this.professions = professions;
   }
 
 	public CharacterDTO createCharacterDTO(CharacterDTO newCharacter) {
 		RaceDTO race = raceService.getRaceByName(newCharacter.getRace().getName());
-		newCharacter.setRace(race);
-		ruleService.executeRulesFor(newCharacter);
-		return newCharacter;
+		return createCharacterDTO(newCharacter, race);
 	}
 
 	public CharacterDTO createCharacterDTO(CharacterDTO newCharacter, RaceDTO race) {
 		newCharacter.setRace(race);
 		ruleService.executeRulesFor(newCharacter);
+		professions.allocateStartingSkills(newCharacter);
 		return newCharacter;
 	}
 

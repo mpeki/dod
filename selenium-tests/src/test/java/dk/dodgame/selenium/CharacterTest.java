@@ -157,6 +157,24 @@ class CharacterTest {
         assertTrue(uncaughtErrors.isEmpty(), uncaughtErrors::toString);
     }
 
+    @Test
+    @DisplayName("Create a Hunter with profession skills")
+    void createHunter() {
+        String name = characterHelper.getRandomBo();
+        characterHelper.createCharacter(name, true, AGE_GROUP_OLD, RACE_HUMAN, "Hunter");
+        characterHelper.selectCharacter(name);
+        navigationHelper.findElement(By.xpath("//p[normalize-space(.)='Hunter']"));
+        navigationHelper.findElement(By.xpath("//td[normalize-space(.)='Hunting']"));
+        navigationHelper.waitAndClick(By.cssSelector("button[title='print']"));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        wait.until(browser -> browser.findElements(By.cssSelector("[role='dialog'] input")).stream()
+                .anyMatch(input -> "Hunter".equals(input.getDomProperty("value"))));
+        new Actions(driver).sendKeys(Keys.ESCAPE).perform();
+        wait.until(browser -> browser.findElements(By.cssSelector("[role='dialog']")).isEmpty());
+        navigationHelper.gotoCharacters();
+        characterHelper.deleteCharacter(name);
+    }
+
     //  @RepeatedTest(value = TEST_NUM_RETRY, failureThreshold = TEST_FAIL_THRESHOLD)
     @DisplayName("Create and delete character.")
     @RepeatedIfExceptionsTest(name = "Rerun failed test. {currentRepetition}/{totalRepetitions}", repeats = TEST_NUM_RETRY, minSuccess = TEST_MIN_SUCCESS)

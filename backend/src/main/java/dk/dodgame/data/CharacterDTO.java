@@ -50,6 +50,7 @@ public class CharacterDTO implements DODFact, Actor, Serializable {
 	@Default
 	private String name = "NONAME";
 	private RaceDTO race;
+	private String profession;
 	@Default
 	@EqualsAndHashCode.Exclude
 	@JsonInclude(Include.NON_EMPTY)
