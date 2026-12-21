@@ -55,6 +55,10 @@
     "TO_THE_DEATH": {
       "label": "Til døden",
       "description": "Kæmp, indtil en karakter dør, eller duellen ender uafgjort."
+    },
+    "FIRST_STRIKE": {
+      "label": "Første træffer",
+      "description": "Ram én gang uden parering. Træfferen tæller, selv hvis rustningen absorberer al skade."
     }
   },
   "reasons": {
@@ -65,7 +69,8 @@
     "BOTH_DEAD": "Begge kæmpere døde",
     "BOTH_DOWN": "Ingen af kæmperne kunne fortsætte",
     "STALEMATE": "Ingen af kæmperne kunne ændre udfaldet",
-    "TURN_LIMIT": "Rundegrænsen blev nået"
+    "TURN_LIMIT": "Rundegrænsen blev nået",
+    "FIRST_STRIKE": "Første træffer"
   },
   "parts": {
     "HEAD": "Hoved",
@@ -82,5 +87,7 @@
     "BLOCK": "{{target}} parerer et angreb fra {{name}}.",
     "BLEEDING": "{{name}} mister {{damage}} KP på grund af blødning.",
     "WEAPON_LOST": "{{name}} taber sit våben ({{part}})."
-  }
+  },
+  "woodenWeapons": "Brug trævåben",
+  "woodenDescription": "Begge deltagere låner trækopier af deres foretrukne våben med skade 1T3 + skadebonus. Våbnene afleveres efter duellen."
 }

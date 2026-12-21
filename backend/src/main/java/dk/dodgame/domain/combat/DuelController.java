@@ -26,7 +26,11 @@ public class DuelController {
 
   public record Request(@NotBlank @Size(max = 255) String fighterOneId,
                         @NotBlank @Size(max = 255) String fighterTwoId,
-                        @NotNull Condition winCondition) {}
+                        @NotNull Condition winCondition, boolean woodenWeapons) {
+    public Request(String fighterOneId, String fighterTwoId, Condition winCondition) {
+      this(fighterOneId, fighterTwoId, winCondition, false);
+    }
+  }
 
   @GetMapping("/fighters")
   public List<DuelService.FighterOption> fighters(Principal principal) {
