@@ -1,4 +1,5 @@
 {
+  "sheet": {"label": "Karakterark", "character": "Karakter", "healthItems": "Helbred / Genstande"},
   "state": {
     "INIT_COMPLETE": "Ikke færdig",
     "READY_TO_PLAY": "Klar"

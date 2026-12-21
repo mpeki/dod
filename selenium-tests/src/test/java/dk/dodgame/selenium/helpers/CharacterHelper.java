@@ -56,6 +56,14 @@ public class CharacterHelper {
 		navigationHelper.waitAndClick(By.xpath("//*[@role='listbox']//*[@role='option'][normalize-space(.)='" + label + "']"));
 	}
 
+	public void selectSheetTab(String tab) {
+		By button = By.id(tab + "-tab");
+		navigationHelper.waitAndClick(button);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.attributeToBe(button, "aria-selected", "true"));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tab + "-panel")));
+	}
+
 	public void deleteCharacter(String name) {
 		By characterName = By.xpath("//span[text()='" + name + "']");
 		By deleteButton = By.xpath("//span[text()='" + name

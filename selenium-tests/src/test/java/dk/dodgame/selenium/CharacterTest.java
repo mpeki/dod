@@ -275,11 +275,13 @@ class CharacterTest {
         assertEquals(bo, driver.findElement(By.xpath("//span[text()='" + matchString + "']")).getText());
 
         characterHelper.selectCharacter(bo);
+        characterHelper.selectSheetTab("health");
         int startingFunds = characterHelper.getFundsInSilver();
         characterHelper.buyWeapon("hammer");
         assertEquals(startingFunds - 25, characterHelper.getFundsInSilver());
         characterHelper.sellWeapon("hammer");
         assertEquals(startingFunds, characterHelper.getFundsInSilver());
+        characterHelper.selectSheetTab("character");
         navigationHelper.gotoCharacters();
         characterHelper.deleteCharacter(bo);
 
