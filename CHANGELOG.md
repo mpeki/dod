@@ -1,3 +1,10 @@
+## [1.21.6](https://github.com/mpeki/dod/compare/v1.21.5...v1.21.6) (2026-12-21)
+
+
+### Bug Fixes
+
+* **security:** bump commons-io:commons-io from 2.21.0 to 2.22.0 ([2c8fc76](https://github.com/mpeki/dod/commit/2c8fc76663c8204e3d658f94b2f3a3114c861244))
+
 ## [1.21.5](https://github.com/mpeki/dod/compare/v1.21.4...v1.21.5) (2026-12-21)
 
 
