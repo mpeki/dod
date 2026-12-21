@@ -1,3 +1,21 @@
+# [1.22.0-rc.3](https://github.com/mpeki/dod/compare/v1.22.0-rc.2...v1.22.0-rc.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ci:** pin pnpm setup and disable release install scripts ([8d1584e](https://github.com/mpeki/dod/commit/8d1584ef9d68b19055c6b47477a068dcd3391c9a))
+* **DOD-722:** fix CVE-20264738 ([8da1a53](https://github.com/mpeki/dod/commit/8da1a53a351285b1e32ad23f33ecb1044f6f486b))
+* **security:** bump com.gorylenko.gradle-git-properties ([8b0e4e0](https://github.com/mpeki/dod/commit/8b0e4e03897614a2370d600bd6210d980c5cbb92))
+* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
+* **security:** bump junit from 6.0.2 to 6.1.3 ([c6b6b8f](https://github.com/mpeki/dod/commit/c6b6b8fb7d182d646d709f9d7941a80cb76d5a49))
+* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
+* **security:** exclude unused npm publishing dependencies from release tooling ([374558f](https://github.com/mpeki/dod/commit/374558fa9852ff65f7199d28306ce529fcf08374))
+* **security:** update Spring Retry and Selenium and drop the unused Grid server dependency ([d97ac51](https://github.com/mpeki/dod/commit/d97ac510eb8d0193e23207accdac1c40971a7974))
+
+### Bug Fixes
+
+* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
+
 ## [1.21.6](https://github.com/mpeki/dod/compare/v1.21.5...v1.21.6) (2026-12-21)
 
 
@@ -6,6 +24,13 @@
 * **security:** bump commons-io:commons-io from 2.21.0 to 2.22.0 ([2c8fc76](https://github.com/mpeki/dod/commit/2c8fc76663c8204e3d658f94b2f3a3114c861244))
 
 ## [1.21.5](https://github.com/mpeki/dod/compare/v1.21.4...v1.21.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
+
+# [1.22.0-rc.2](https://github.com/mpeki/dod/compare/v1.22.0-rc.1...v1.22.0-rc.2) (2026-12-18)
 
 
 ### Bug Fixes
@@ -33,6 +58,22 @@
 ### Bug Fixes
 
 * **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
+
+# [1.22.0-rc.2](https://github.com/mpeki/dod/compare/v1.22.0-rc.1...v1.22.0-rc.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **DOD-713:** realign UI elements ([6c05f3c](https://github.com/mpeki/dod/commit/6c05f3c9596cc980ff1b270e12fbdad3b05b8c11))
+* **DOD-713:** translate weapon names and stabilize Selenium weapon sales and startup ([54dbf3b](https://github.com/mpeki/dod/commit/54dbf3ba261a3b6fa1ca7585ee340d64366feb6a))
+
+# [1.22.0-rc.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.22.0-rc.1) (2026-12-17)
+
+
+### Features
+
+* **DOD-715:** Added combat navigation ([063f9ee](https://github.com/mpeki/dod/commit/063f9ee0115d3cb12ef6a426743406af7b85d553))
+* **DOD-715:** first implementation of duels ([33ac76d](https://github.com/mpeki/dod/commit/33ac76d846cf685ecd2ac571d42883b6c09de561))
 
 ## [1.21.1](https://github.com/mpeki/dod/compare/v1.21.0...v1.21.1) (2026-12-18)
 

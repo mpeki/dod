@@ -7,3 +7,5 @@ databaseChangeLog:
       file: "db/changelog/03-test-data.yaml"
   - include:
       file: "db/changelog/04-internal-duels.yaml"
+  - include:
+      file: "db/changelog/05-professions.yaml"

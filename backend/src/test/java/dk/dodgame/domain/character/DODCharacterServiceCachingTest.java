@@ -50,6 +50,7 @@ class DODCharacterServiceCachingTest {
     testCharacter = new RandomObjectFiller().createAndFill(DODCharacter.class);
 
     testCharacter.setName("kyron");
+    testCharacter.setProfession(null);
     testCharacter.setAgeGroup(AgeGroup.MATURE);
     testCharacter.setRace(new Race(null, "human", SkillKey.toSkillKey("common"), null));
     testCharacter.setId("1234");

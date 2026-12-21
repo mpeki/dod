@@ -52,6 +52,8 @@ public class DODCharacter implements Serializable {
   @ManyToOne(cascade = CascadeType.DETACH)
   @JoinColumn(name="race_id")  // This is the foreign key.
   private Race race;
+
+  private String profession;
   @Column(length = 32, columnDefinition = "varchar(32) default 'MATURE'")
   @Enumerated(EnumType.STRING)
   private AgeGroup ageGroup = AgeGroup.MATURE;

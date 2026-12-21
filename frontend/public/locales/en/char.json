@@ -9,7 +9,16 @@
     "confirm": "Activate",
     "cancel": "Keep editing"
   },
+  "professions": {
+    "hunter": "Hunter",
+    "warrior": "Warrior"
+  },
   "new" : {
+    "profession": {
+      "label": "Profession",
+      "none": "No profession",
+      "loadError": "Could not load professions"
+    },
     "create.title" : "Create New Character",
     "name.label" : "Name",
     "hero.label" : "Hero?",
