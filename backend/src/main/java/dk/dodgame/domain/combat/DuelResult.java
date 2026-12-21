@@ -9,7 +9,7 @@ import java.util.Map;
 
 public record DuelResult(String reference, Condition winCondition, String winnerId, Reason reason,
                          int turnCount, Map<String, Integer> scores, List<FighterSummary> fighters,
-                         List<Event> events) {
+                         List<Event> events, boolean woodenWeapons) {
   public record FighterSummary(String id, String name, String state, int hp, int maxHP,
                                List<Wound> wounds, List<String> lostWeapons) {}
 

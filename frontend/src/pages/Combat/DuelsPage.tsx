@@ -4,20 +4,21 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isAxiosError } from "axios";
 import {
-  Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel,
+  Alert, Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel,
   FormLabel, LinearProgress, MenuItem, Radio, RadioGroup, Stack, TextField, Typography
 } from "@mui/material";
 import CharacterContext from "../Character/CharacterContext";
 import { AxiosContext } from "../../services/axios/AxiosContext";
 
 const endpoint = "/combat/duels/internal";
-const conditions = ["THREE_STRIKES", "FIRST_BLOOD", "TO_THE_DEATH"] as const;
+const conditions = ["FIRST_STRIKE", "THREE_STRIKES", "FIRST_BLOOD", "TO_THE_DEATH"] as const;
 type Condition = typeof conditions[number];
-type DuelRequest = { fighterOneId: string; fighterTwoId: string; winCondition: Condition };
+type DuelRequest = { fighterOneId: string; fighterTwoId: string; winCondition: Condition; woodenWeapons?: boolean };
 type PendingDuel = { key: string; request: DuelRequest };
 type FighterOption = { id: string; weapon: string | null; ineligibleReason: string | null };
 type DuelResult = {
   reference: string;
+  woodenWeapons: boolean;
   winCondition: Condition;
   winnerId: string | null;
   reason: string;
@@ -64,6 +65,7 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
   const [one, setOne] = useState(pending?.request.fighterOneId ?? "");
   const [two, setTwo] = useState(pending?.request.fighterTwoId ?? "");
   const [condition, setCondition] = useState<Condition>(pending?.request.winCondition ?? "THREE_STRIKES");
+  const [woodenWeapons, setWoodenWeapons] = useState(pending?.request.woodenWeapons ?? false);
   const [options, setOptions] = useState<FighterOption[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [error, setError] = useState<string>();
@@ -190,11 +192,19 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
         <Typography sx={{ pt: { sm: 2 }, alignSelf: { xs: "center", sm: "auto" } }}>VS</Typography>
         {picker(t("fighterTwo"), two, one, setTwo)}
       </Stack>
+      <FormControlLabel disabled={running || !!pending || !!result}
+        control={<Checkbox checked={woodenWeapons} onChange={event => {
+          setWoodenWeapons(event.target.checked);
+          if (event.target.checked && condition !== "FIRST_STRIKE" && condition !== "THREE_STRIKES") {
+            setCondition("THREE_STRIKES");
+          }
+        }} />} label={t("woodenWeapons")} />
+      {woodenWeapons && <Typography>{t("woodenDescription")}</Typography>}
       <FormControl disabled={running || !!pending || !!result}>
         <FormLabel id="duel-condition">{t("condition")}</FormLabel>
         <RadioGroup aria-labelledby="duel-condition" value={condition}
           onChange={event => setCondition(event.target.value as Condition)}>
-          {conditions.map(mode => <FormControlLabel key={mode} value={mode} control={<Radio />} label={
+          {conditions.filter(mode => !woodenWeapons || mode === "FIRST_STRIKE" || mode === "THREE_STRIKES").map(mode => <FormControlLabel key={mode} value={mode} control={<Radio />} label={
             <Box>
               <Typography>{t(`modes.${mode}.label`)}</Typography>
               <Typography variant="body2" color="text.secondary">{t(`modes.${mode}.description`)}</Typography>
@@ -216,6 +226,7 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
           {result.winnerId ? t("winner", { name: nameOf(result.winnerId) }) : t("draw")}
           {" · "}{t(`reasons.${result.reason}`)}{" · "}{t("turns", { count: result.turnCount })}
         </Alert>
+        {result.woodenWeapons && <Typography>{t("woodenWeapons")}</Typography>}
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
           {result.fighters.map(fighter => <Stack key={fighter.id} spacing={0.75}
             sx={{ flex: 1, border: 1, borderColor: "divider", borderRadius: 1, p: 2 }}>
@@ -255,12 +266,13 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
         <DialogTitle id="duel-confirm">{t("confirm")}</DialogTitle>
         <DialogContent>
           <Typography sx={{ mb: 2 }}>{nameOf(one)} · VS · {nameOf(two)} — {t(`modes.${condition}.label`)}</Typography>
+          {woodenWeapons && <Typography>{t("woodenWeapons")}</Typography>}
           <Alert severity="warning">{t("warning")}</Alert>
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={() => setConfirm(false)}>{t("cancel")}</Button>
           <Button color="error" variant="contained" disabled={!canStart} onClick={() => void submit({
-            key: newRequestKey(), request: { fighterOneId: one, fighterTwoId: two, winCondition: condition }
+            key: newRequestKey(), request: { fighterOneId: one, fighterTwoId: two, winCondition: condition, ...(woodenWeapons ? { woodenWeapons: true } : {}) }
           })}>{t("start")}</Button>
         </DialogActions>
       </Dialog>
