@@ -1,3 +1,15 @@
+# [1.22.0-rc.6](https://github.com/mpeki/dod/compare/v1.22.0-rc.5...v1.22.0-rc.6) (2026-12-21)
+
+
+### Bug Fixes
+
+* **combat:** preserve legacy normal weapon request shape ([122b06d](https://github.com/mpeki/dod/commit/122b06d7b266da64f1c939ddd7cbc12a24bee40a))
+
+
+### Features
+
+* **combat:** add wooden duel weapons and first strike ([12f6d8d](https://github.com/mpeki/dod/commit/12f6d8d6c2488df633e37c733aa7fb075bb24ad1))
+
 # [1.22.0-rc.5](https://github.com/mpeki/dod/compare/v1.22.0-rc.4...v1.22.0-rc.5) (2026-12-21)
 
 
