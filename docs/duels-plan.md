@@ -48,3 +48,16 @@ For **To the death**, an incapacitated fighter cannot attack or defend. Continue
 ## Verification
 
 The H2 integration suite exercises all three modes through the existing engine, checks that lethal wounds and weapon losses survive a reload, rejects stale character writes, and verifies authorization, request replay and transaction rollback. Rule tests cover simultaneous bleeding deaths, stalemate and the turn limit. The UI test exercises confirmation, lost-response recovery and rematch eligibility. The production database and full browser flow still need an end-to-end pass.
+
+
+## Wooden weapons and first strike
+
+The wooden weapons checkbox appears above win conditions and defaults to off.
+Normal weapons support First strike, Three strikes (default), First blood and To the death.
+Wooden weapons support First strike and Three strikes. Enabling wooden weapons while
+a blood or death condition is selected switches to Three strikes. The API rejects invalid combinations.
+
+First strike uses the same successful-hit scoring as Three strikes with a threshold of one,
+even when armour absorbs all damage. Borrowed copies retain the selected weapon's characteristics
+and deal 1T3 plus DamageBonus, including existing special-success rules. Copies are never persisted.
+Dropping a borrowed weapon affects combat without removing the owned weapon. Wounds persist normally.

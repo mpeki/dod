@@ -14,9 +14,9 @@ import lombok.Getter;
 public final class DuelState {
   private static final int TURN_LIMIT = 100;
 
-  public enum Condition { THREE_STRIKES, FIRST_BLOOD, TO_THE_DEATH }
+  public enum Condition { FIRST_STRIKE, THREE_STRIKES, FIRST_BLOOD, TO_THE_DEATH }
 
-  public enum Reason { THREE_STRIKES, FIRST_BLOOD, DEATH, STOPPAGE, BOTH_DEAD, BOTH_DOWN, STALEMATE, TURN_LIMIT }
+  public enum Reason { FIRST_STRIKE, THREE_STRIKES, FIRST_BLOOD, DEATH, STOPPAGE, BOTH_DEAD, BOTH_DOWN, STALEMATE, TURN_LIMIT }
 
   public enum EventType { HIT, MISS, BLOCK, BLEEDING, WEAPON_LOST }
 
@@ -24,12 +24,18 @@ public final class DuelState {
                       BodyPartName bodyPart, Integer damage, String itemName) {}
 
   private final Condition condition;
+  private final boolean woodenWeapons;
   private final Map<String, Integer> scores = new LinkedHashMap<>();
   private final List<Event> events = new ArrayList<>();
   private String winnerId;
   private Reason reason;
 
   public DuelState(Condition condition, List<String> fighterIds) {
+    this(condition, fighterIds, false);
+  }
+
+  public DuelState(Condition condition, List<String> fighterIds, boolean woodenWeapons) {
+    this.woodenWeapons = woodenWeapons;
     this.condition = condition;
     fighterIds.forEach(id -> scores.put(id, 0));
   }
@@ -41,7 +47,9 @@ public final class DuelState {
         bodyPart, damage, null));
     if (type == EventType.HIT) {
       int score = scores.merge(attackerId, 1, Integer::sum);
-      if (condition == Condition.THREE_STRIKES && score >= 3) {
+      if (condition == Condition.FIRST_STRIKE) {
+        finish(fight, attackerId, Reason.FIRST_STRIKE);
+      } else if (condition == Condition.THREE_STRIKES && score >= 3) {
         finish(fight, attackerId, Reason.THREE_STRIKES);
       } else if (condition == Condition.FIRST_BLOOD && damage > 0) {
         finish(fight, attackerId, Reason.FIRST_BLOOD);

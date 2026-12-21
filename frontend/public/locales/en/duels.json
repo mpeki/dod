@@ -55,6 +55,10 @@
     "TO_THE_DEATH": {
       "label": "To the death",
       "description": "Fight until a character dies or the duel ends in a draw."
+    },
+    "FIRST_STRIKE": {
+      "label": "First strike",
+      "description": "Land one unblocked hit. It counts even if armour absorbs all damage."
     }
   },
   "reasons": {
@@ -65,7 +69,8 @@
     "BOTH_DEAD": "Both fighters died",
     "BOTH_DOWN": "Neither fighter could continue",
     "STALEMATE": "Neither fighter could change the outcome",
-    "TURN_LIMIT": "Turn limit reached"
+    "TURN_LIMIT": "Turn limit reached",
+    "FIRST_STRIKE": "First strike"
   },
   "parts": {
     "HEAD": "Head",
@@ -82,5 +87,7 @@
     "BLOCK": "{{target}} blocks an attack from {{name}}.",
     "BLEEDING": "{{name}} loses {{damage}} HP to bleeding.",
     "WEAPON_LOST": "{{name}} drops their weapon ({{part}})."
-  }
+  },
+  "woodenWeapons": "Use wooden weapons",
+  "woodenDescription": "Both contestants borrow wooden copies of their favourite weapons, dealing 1T3 + DamageBonus. Borrowed weapons are returned after the duel."
 }

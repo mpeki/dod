@@ -81,6 +81,10 @@ public class DuelService {
 
   @Transactional(isolation = Isolation.READ_COMMITTED)
   public DuelResult start(String owner, String key, DuelController.Request request) {
+    if (request.woodenWeapons() && request.winCondition() != DuelState.Condition.FIRST_STRIKE
+        && request.winCondition() != DuelState.Condition.THREE_STRIKES) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wooden weapons require a strike win condition");
+    }
     if (request.fighterOneId().equalsIgnoreCase(request.fighterTwoId())) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose two different fighters");
     }
@@ -109,6 +113,20 @@ public class DuelService {
       if (ineligibleReason(character, FightRules.getPrimaryWeapon(character)) != null) {
         throw new ResponseStatusException(HttpStatus.CONFLICT, "A fighter cannot take part");
       }
+      if (request.woodenWeapons()) {
+        // Copy both objects so cached definitions and owned inventory remain independent.
+        CharacterItemDTO original = FightRules.getPrimaryWeapon(character);
+        CharacterItemDTO borrowed = new CharacterItemDTO();
+        org.springframework.beans.BeanUtils.copyProperties(original, borrowed);
+        var definition = new dk.dodgame.data.ItemDTO();
+        org.springframework.beans.BeanUtils.copyProperties(original.getItem(), definition);
+        definition.setDamage("1T3");
+        borrowed.setItem(definition);
+        for (BodyPartName arm : List.of(BodyPartName.LEFT_ARM, BodyPartName.RIGHT_ARM)) {
+          var equipment = character.getItemsIn(arm);
+          if (equipment.remove(original)) equipment.add(borrowed);
+        }
+      }
       character.setState(CharacterState.IN_PLAY);
       fighters.put(character.getId(), Fighter.builder()
           .character(character).state(Fighter.State.IN_CLOSE_COMBAT)
@@ -117,7 +135,7 @@ public class DuelService {
           .build());
     }
 
-    DuelState duel = new DuelState(request.winCondition(), List.copyOf(fighters.keySet()));
+    DuelState duel = new DuelState(request.winCondition(), List.copyOf(fighters.keySet()), request.woodenWeapons());
     Fight fight = Fight.builder().fighters(fighters).duel(duel).build();
     combat.beginAutoFight(fight);
 
@@ -125,7 +143,7 @@ public class DuelService {
         .map(fighterRecord -> saveOutcome(fighterRecord, fighters.get(fighterRecord.getId()).getCharacter(), duel))
         .toList();
     DuelResult result = new DuelResult(fight.getRef(), duel.getCondition(), duel.getWinnerId(), duel.getReason(),
-        fight.getTurns().size(), duel.getScores(), summaries, duel.getEvents());
+        fight.getTurns().size(), duel.getScores(), summaries, duel.getEvents(), request.woodenWeapons());
     saveResult(owner, key, request, result);
     TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
       @Override
@@ -221,6 +239,7 @@ public class DuelService {
     });
 
     List<String> lost = duel.getEvents().stream()
+        .filter(event -> !duel.isWoodenWeapons())
         .filter(event -> event.type() == EventType.WEAPON_LOST && event.actorId().equals(fighterRecord.getId()))
         .map(DuelState.Event::itemName)
         .map(name -> {
