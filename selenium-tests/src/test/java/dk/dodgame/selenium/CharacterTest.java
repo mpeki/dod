@@ -133,10 +133,10 @@ class CharacterTest {
         characterHelper.createCharacter(charName, true, AGE_GROUP_OLD, RACE_HUMAN);
         navigationHelper.findElement(By.xpath("//span[text()='" + charName + "']"));
         characterHelper.selectCharacter(charName);
-        wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
+        wait.until(browser -> !browser.findElements(By.cssSelector("#character-panel:not([hidden]) .MuiPaper-root")).isEmpty());
         String characterUrl = driver.getCurrentUrl();
         driver.navigate().refresh();
-        wait.until(browser -> !browser.findElements(By.cssSelector(".MuiMasonry-root .MuiPaper-root")).isEmpty());
+        wait.until(browser -> !browser.findElements(By.cssSelector("#character-panel:not([hidden]) .MuiPaper-root")).isEmpty());
         assertEquals(characterUrl, driver.getCurrentUrl());
 
         // Check the rendered print preview instead of invoking Chrome's native print dialog.
