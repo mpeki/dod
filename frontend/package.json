@@ -11,6 +11,7 @@
     "@mui/system": "^9.6.0",
     "@mui/x-data-grid": "^9.19.0",
     "axios": "1.22",
+    "fantasy-name-generator": "^2.0.0",
     "i18next": "^27.2.13",
     "i18next-browser-languagedetector": "^8.3.1",
     "i18next-http-backend": "^4.1.3",
