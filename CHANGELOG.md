@@ -1,16 +1,9 @@
-# [1.22.0-rc.3](https://github.com/mpeki/dod/compare/v1.22.0-rc.2...v1.22.0-rc.3) (2026-12-18)
+## [1.21.4](https://github.com/mpeki/dod/compare/v1.21.3...v1.21.4) (2026-12-21)
 
 
 ### Bug Fixes
 
-* **ci:** pin pnpm setup and disable release install scripts ([8d1584e](https://github.com/mpeki/dod/commit/8d1584ef9d68b19055c6b47477a068dcd3391c9a))
-* **DOD-722:** fix CVE-20264738 ([8da1a53](https://github.com/mpeki/dod/commit/8da1a53a351285b1e32ad23f33ecb1044f6f486b))
-* **security:** bump com.gorylenko.gradle-git-properties ([8b0e4e0](https://github.com/mpeki/dod/commit/8b0e4e03897614a2370d600bd6210d980c5cbb92))
-* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
-* **security:** bump junit from 6.0.2 to 6.1.3 ([c6b6b8f](https://github.com/mpeki/dod/commit/c6b6b8fb7d182d646d709f9d7941a80cb76d5a49))
-* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
-* **security:** exclude unused npm publishing dependencies from release tooling ([374558f](https://github.com/mpeki/dod/commit/374558fa9852ff65f7199d28306ce529fcf08374))
-* **security:** update Spring Retry and Selenium and drop the unused Grid server dependency ([d97ac51](https://github.com/mpeki/dod/commit/d97ac510eb8d0193e23207accdac1c40971a7974))
+* **security:** bump org.droolsassert:droolsassert from 3.4.2 to 3.4.4 ([2e5391d](https://github.com/mpeki/dod/commit/2e5391d49ac70e85e9a5d2b837223082a30434d7))
 
 ## [1.21.3](https://github.com/mpeki/dod/compare/v1.21.2...v1.21.3) (2026-12-18)
 
