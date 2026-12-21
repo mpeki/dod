@@ -1,3 +1,10 @@
+## [1.21.4](https://github.com/mpeki/dod/compare/v1.21.3...v1.21.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **security:** bump org.droolsassert:droolsassert from 3.4.2 to 3.4.4 ([2e5391d](https://github.com/mpeki/dod/commit/2e5391d49ac70e85e9a5d2b837223082a30434d7))
+
 ## [1.21.3](https://github.com/mpeki/dod/compare/v1.21.2...v1.21.3) (2026-12-18)
 
 
