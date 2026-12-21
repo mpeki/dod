@@ -1,3 +1,10 @@
+# [1.22.0-rc.5](https://github.com/mpeki/dod/compare/v1.22.0-rc.4...v1.22.0-rc.5) (2026-12-21)
+
+
+### Features
+
+* Generate a random name for you character ([75e56c9](https://github.com/mpeki/dod/commit/75e56c9bea429b698da3f73cdd3a5ee443354dff))
+
 # [1.22.0-rc.4](https://github.com/mpeki/dod/compare/v1.22.0-rc.3...v1.22.0-rc.4) (2026-12-21)
 
 
