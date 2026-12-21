@@ -13,5 +13,6 @@ import dk.dodgame.domain.character.model.body.BodyPartName;
 @ToString(exclude = { "target" })
 public class MeleeWeaponAttackAction extends MeleeWeaponAction {
     Actor target;
+    int skillPoints;
 	BodyPartName targetBodyPartName;
 }

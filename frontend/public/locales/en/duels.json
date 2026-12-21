@@ -89,5 +89,13 @@
     "WEAPON_LOST": "{{name}} drops their weapon ({{part}})."
   },
   "woodenWeapons": "Use wooden weapons",
-  "woodenDescription": "Both contestants borrow wooden copies of their favourite weapons, dealing 1T3 + DamageBonus. Borrowed weapons are returned after the duel."
+  "woodenDescription": "Both contestants borrow wooden copies of their favourite weapons, dealing 1T3 + DamageBonus. Borrowed weapons are returned after the duel.",
+  "grades": {
+    "SUCCESS": "Success",
+    "MASTERFUL": "Masterful",
+    "PERFECT": "Perfect"
+  },
+  "checkGrade": "{{name}} ({{grade}})",
+  "checkPoints_one": " (+{{count}} skill point)",
+  "checkPoints_other": " (+{{count}} skill points)"
 }

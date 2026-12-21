@@ -16,6 +16,7 @@ type Condition = typeof conditions[number];
 type DuelRequest = { fighterOneId: string; fighterTwoId: string; winCondition: Condition; woodenWeapons?: boolean };
 type PendingDuel = { key: string; request: DuelRequest };
 type FighterOption = { id: string; weapon: string | null; ineligibleReason: string | null };
+type SkillCheck = { grade: string; points: number };
 type DuelResult = {
   reference: string;
   woodenWeapons: boolean;
@@ -31,6 +32,7 @@ type DuelResult = {
   events: {
     turn: number; type: string; actorId: string; targetId: string | null;
     bodyPart: string | null; damage: number | null; itemName: string | null;
+    attackCheck?: SkillCheck | null; blockCheck?: SkillCheck | null;
   }[];
 };
 
@@ -106,6 +108,13 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
   result?.fighters.forEach(fighter => names.set(fighter.id, fighter.name));
   const nameOf = (id: string | null) => id ? (names.get(id) ?? id) : "";
   const weaponName = (key: string) => t(`items:melee_weapon.${key}`, { defaultValue: key });
+
+  const describeCheck = (id: string | null, check?: SkillCheck | null) => {
+    if (!check || !["SUCCESS", "MASTERFUL", "PERFECT"].includes(check.grade)) return "";
+    const grade = t("checkGrade", { name: nameOf(id), grade: t(`grades.${check.grade}`) });
+    const reward = check.points > 0 ? t("checkPoints", { count: check.points }) : "";
+    return ` · ${grade}${reward}`;
+  };
 
   async function submit(attempt: PendingDuel) {
     if (inFlight.current) return;
@@ -251,6 +260,8 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
               {t("logTurn", { turn: event.turn })}{" "}
               {t(`events.${event.type}`, { name: nameOf(event.actorId), target: nameOf(event.targetId),
                 damage: event.damage, part: event.bodyPart ? t(`parts.${event.bodyPart}`) : "" })}
+              {describeCheck(event.actorId, event.attackCheck)}
+              {describeCheck(event.targetId, event.blockCheck)}
             </Typography>)}
           </Box>
         </Box>

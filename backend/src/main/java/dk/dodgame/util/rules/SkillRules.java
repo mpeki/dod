@@ -17,6 +17,22 @@ public class SkillRules {
 
     private SkillRules(){}
 
+    /** Award experience for one resolved use of a character skill. */
+    public static int awardExperience(CharacterSkillDTO skill, ActionResult result) {
+        if (skill == null || !result.isSuccess()) {
+            return 0;
+        }
+        int points = switch (result) {
+            case MASTERFUL -> Dice.roll("1t3");
+            case PERFECT -> Dice.roll("1t4");
+            default -> skill.getLastUsed() == null ? 1 : 0;
+        };
+        int experience = skill.getExperience() == null ? 0 : skill.getExperience();
+        skill.setExperience(experience + points);
+        skill.setLastUsed(java.time.LocalDateTime.now());
+        return points;
+    }
+
     @DoDRule(name = "test skill - fv", type = RuleType.SKILL_RULE)
     public static ActionResult testSkill(int fv, int roll, Difficulty difficulty) {
         int modifiedFv = (int) ceil(fv * difficulty.getValue());

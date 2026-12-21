@@ -22,6 +22,8 @@ public class SkillConverter {
       CharacterSkill skillEntity = CharacterSkill.builder()
           .skillKey(skillDTO.getSkill().getKey())
           .fv(skillDTO.getFv())
+          .experience(skillDTO.getExperience() == null ? 0 : skillDTO.getExperience())
+          .lastUsed(skillDTO.getLastUsed())
           .skillPointsSpent(skillDTO.getSkillPointsSpent())
           .itemKey(skillDTO.getItemKey()).build();
 

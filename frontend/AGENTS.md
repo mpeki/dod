@@ -53,7 +53,7 @@ Use `docker build -t frontend-ui .`.
 ## 5 Branch & PR conventions
 
 * **main** = deploy branch (auto‑built image tag `latest`).
-* Feature branches: `feat/<topic>`  → PR → squash‑merge.
+* Feature branches follow the root AGENTS.md  → PR → squash‑merge.
 * Dependabot & Renovate PRs must pass GitHub Actions before merge.
 
 ## 6 CI pipeline (GitHub Actions)

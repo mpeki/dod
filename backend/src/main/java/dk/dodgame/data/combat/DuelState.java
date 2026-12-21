@@ -21,7 +21,15 @@ public final class DuelState {
   public enum EventType { HIT, MISS, BLOCK, BLEEDING, WEAPON_LOST }
 
   public record Event(int turn, EventType type, String actorId, String targetId,
-                      BodyPartName bodyPart, Integer damage, String itemName) {}
+                      BodyPartName bodyPart, Integer damage, String itemName,
+                      SkillCheck attackCheck, SkillCheck blockCheck) {
+    public Event(int turn, EventType type, String actorId, String targetId,
+                 BodyPartName bodyPart, Integer damage, String itemName) {
+      this(turn, type, actorId, targetId, bodyPart, damage, itemName, null, null);
+    }
+  }
+
+  public record SkillCheck(dk.dodgame.domain.action.model.ActionResult grade, int points) {}
 
   private final Condition condition;
   private final boolean woodenWeapons;
@@ -42,9 +50,14 @@ public final class DuelState {
 
   public void recordAttack(Fight fight, EventType type, Fighter attacker, Fighter target,
                            BodyPartName bodyPart, Integer damage) {
+    recordAttack(fight, type, attacker, target, bodyPart, damage, null, null);
+  }
+
+  public void recordAttack(Fight fight, EventType type, Fighter attacker, Fighter target,
+                           BodyPartName bodyPart, Integer damage, SkillCheck attackCheck, SkillCheck blockCheck) {
     String attackerId = attacker.getFighterId();
     events.add(new Event(fight.getTurnCounter() + 1, type, attackerId, target.getFighterId(),
-        bodyPart, damage, null));
+        bodyPart, damage, null, attackCheck, blockCheck));
     if (type == EventType.HIT) {
       int score = scores.merge(attackerId, 1, Integer::sum);
       if (condition == Condition.FIRST_STRIKE) {

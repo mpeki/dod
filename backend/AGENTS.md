@@ -73,7 +73,7 @@ fix or revert those changes. The approval requirement for existing tests still a
 ---
 
 ## 5 Commit & PR policy
-* **Conventional Commits** with scopes (`feat(api): ...`, `fix(domain): ...`).
+* **Issue commits follow the format in the root AGENTS.md.
 * Squash-merge only; PR title becomes commit message.
 * Each PR must pass **all** GitHub Actions checks (`build`, `coverage`, `e2e`).
 
