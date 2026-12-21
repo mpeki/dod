@@ -1,3 +1,11 @@
+## [1.21.5](https://github.com/mpeki/dod/compare/v1.21.4...v1.21.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **security:** bump org.projectlombok:lombok from 1.18.42 to 1.18.48 ([b0f6f89](https://github.com/mpeki/dod/commit/b0f6f89ab81fb8d0e09a5118beca456d21e160ad))
+* **security:** bump selenium from 4.40.0 to 4.55.0 ([0faecf7](https://github.com/mpeki/dod/commit/0faecf7e68cefea27a8dddeb6339dff6a4ca25cf))
+
 ## [1.21.4](https://github.com/mpeki/dod/compare/v1.21.3...v1.21.4) (2026-12-21)
 
 
