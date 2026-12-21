@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useCallback, useContext, useEffect, useState } from "react";
-import { Container, Tabs, Tab, Paper, Skeleton } from "@mui/material";
+import { Container, Tabs, Tab, Skeleton } from "@mui/material";
 import { useChangeService } from "../../services/change.service";
 import { Change, createChange } from "../../types/change";
 import { useAuth } from "react-oidc-context";
@@ -49,18 +49,16 @@ export const ViewCharacter = () => {
   } else {
     return (
       <Container maxWidth="lg" sx={{ pt: 3 }}>
-        <Paper sx={{ p: 1 }}>
-          <Tabs value={tab} onChange={(_, value) => setTab(value)} aria-label={t("sheet.label")}>
-            <Tab id="character-tab" aria-controls="character-panel" label={t("sheet.character")} />
-            <Tab id="health-tab" aria-controls="health-panel" label={t("sheet.healthItems")} />
-          </Tabs>
-          <div role="tabpanel" id="character-panel" aria-labelledby="character-tab" hidden={tab !== 0}>
-            {tab === 0 && <CharacterTab character={currentCharacter} username={auth.user?.profile.name ?? ""} changeHandler={changeHandler} />}
-          </div>
-          <div role="tabpanel" id="health-panel" aria-labelledby="health-tab" hidden={tab !== 1}>
-            {tab === 1 && <HealthItemsTab character={currentCharacter} />}
-          </div>
-        </Paper>
+        <Tabs value={tab} onChange={(_, value) => setTab(value)} aria-label={t("sheet.label")}>
+          <Tab id="character-tab" aria-controls="character-panel" label={t("sheet.character")} />
+          <Tab id="health-tab" aria-controls="health-panel" label={t("sheet.healthItems")} />
+        </Tabs>
+        <div role="tabpanel" id="character-panel" aria-labelledby="character-tab" hidden={tab !== 0}>
+          {tab === 0 && <CharacterTab character={currentCharacter} username={auth.user?.profile.name ?? ""} changeHandler={changeHandler} />}
+        </div>
+        <div role="tabpanel" id="health-panel" aria-labelledby="health-tab" hidden={tab !== 1}>
+          {tab === 1 && <HealthItemsTab character={currentCharacter} />}
+        </div>
       </Container>
     );
   }

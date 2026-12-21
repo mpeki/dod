@@ -9,6 +9,7 @@ jest.mock("react-i18next", () => ({ useTranslation: () => ({t: (key: string) => 
 jest.mock("../../services/change.service", () => ({ useChangeService: () => ({}) }));
 jest.mock("../Error/ErrorMain", () => ({ ErrorMain: () => null }));
 jest.mock("@mui/lab", () => ({ Masonry: "section" }));
+jest.mock("../../components/shared/List.styled", () => ({ StyledList: "div" }));
 jest.mock("../../components/BaseTraits/BaseTraitList", () => ({ BaseTraitList: () => "Traits" }));
 jest.mock("../../components/Character/CharacterInfo", () => ({ CharacterInfo: () => "Info" }));
 jest.mock("../Skill/SkillContainer", () => ({ SkillContainer: () => "Skills" }));
