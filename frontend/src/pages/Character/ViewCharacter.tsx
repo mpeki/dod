@@ -1,28 +1,20 @@
 import { useParams } from "react-router-dom";
-import { useCallback, useContext, useEffect } from "react";
-import { BaseTraitList } from "../../components/BaseTraits/BaseTraitList";
-import { CharacterInfo } from "../../components/Character/CharacterInfo";
-import { Container, Divider, Paper, Skeleton } from "@mui/material";
-import { Masonry } from "@mui/lab";
-import { SkillContainer } from "../Skill/SkillContainer";
-import { HeroStats } from "../../components/Character/HeroStats";
-import { SanityStats } from "../../components/Character/SanityStats";
-import { BodyContainer } from "./BodyContainer";
-import { WeaponsContainer } from "../Items/WeaponsContainer";
-import { ItemsContainer } from "../Items/ItemsContainer";
-import { FundsContainer } from "../Items/FundsContainer";
+import { useCallback, useContext, useEffect, useState } from "react";
+import { Container, Tabs, Tab, Skeleton } from "@mui/material";
 import { useChangeService } from "../../services/change.service";
 import { Change, createChange } from "../../types/change";
-import { MovementStats } from "../../components/Character/MovementStats";
-import Stack from "@mui/material/Stack";
-import { ReputationStats } from "../../components/Character/ReputationStats";
 import { useAuth } from "react-oidc-context";
 import CharacterContext from "./CharacterContext";
 import { ErrorMain } from "../Error/ErrorMain";
-import useCharacterItems from "../Items/useCharacterItems";
+
+import { CharacterTab } from "./CharacterTab";
+import { HealthItemsTab } from "./HealthItemsTab";
+import { useTranslation } from "react-i18next";
 
 export const ViewCharacter = () => {
 
+  const [tab, setTab] = useState(0);
+  const { t } = useTranslation("char");
   const auth = useAuth();
 
   const { doChange } = useChangeService();
@@ -35,7 +27,6 @@ export const ViewCharacter = () => {
   }
 
   const { fetchCharHandler, currentCharacter, errorCode } = charContext;
-  const items = useCharacterItems(currentCharacter);
 
   useEffect(() => {
     fetchCharHandler(charId || "").then();
@@ -57,54 +48,18 @@ export const ViewCharacter = () => {
     return <ErrorMain errorCode={errorCode} />;
   } else {
     return (
-      <>
-        <Container maxWidth="lg" style={{ paddingTop: 25 }}>
-          <div>
-            <Masonry columns={2} spacing={1}>
-              <Paper elevation={3}>
-                <BaseTraitList baseTraits={currentCharacter?.baseTraits} />
-              </Paper>
-              <Paper elevation={3}>
-                <CharacterInfo character={currentCharacter} username={auth.user?.profile.name ? auth.user.profile.name : ""}
-                               changeHandler={changeHandler} />
-              </Paper>
-              <Paper>
-                <SkillContainer character={currentCharacter} skills={currentCharacter?.skills} />
-              </Paper>
-              <Paper elevation={3}>
-                <Stack direction={"row"}>
-                  <SanityStats character={currentCharacter} />
-                  {currentCharacter.hero && (
-                    <>
-                      <Divider orientation="vertical" flexItem />
-                      <ReputationStats character={currentCharacter} />
-                      <Divider orientation="vertical" flexItem />
-                      <HeroStats character={currentCharacter} />
-                    </>
-                  )}
-                  <Divider orientation="vertical" flexItem />
-                  <MovementStats character={currentCharacter} />
-                </Stack>
-              </Paper>
-              <Paper elevation={3}>
-                <BodyContainer parts={currentCharacter.bodyParts} items={items}/>
-              </Paper>
-              <Paper elevation={3} >
-                <WeaponsContainer />
-              </Paper>
-              <Paper elevation={3}>
-                {currentCharacter.items && (
-                  <FundsContainer character={currentCharacter} />
-                )}
-              </Paper>
-              <Paper elevation={3}>
-                <ItemsContainer />
-              </Paper>
-            </Masonry>
-          </div>
-        </Container>
-      </>
+      <Container maxWidth="lg" sx={{ pt: 3 }}>
+        <Tabs value={tab} onChange={(_, value) => setTab(value)} aria-label={t("sheet.label")}>
+          <Tab id="character-tab" aria-controls="character-panel" label={t("sheet.character")} />
+          <Tab id="health-tab" aria-controls="health-panel" label={t("sheet.healthItems")} />
+        </Tabs>
+        <div role="tabpanel" id="character-panel" aria-labelledby="character-tab" hidden={tab !== 0}>
+          {tab === 0 && <CharacterTab character={currentCharacter} username={auth.user?.profile.name ?? ""} changeHandler={changeHandler} />}
+        </div>
+        <div role="tabpanel" id="health-panel" aria-labelledby="health-tab" hidden={tab !== 1}>
+          {tab === 1 && <HealthItemsTab character={currentCharacter} />}
+        </div>
+      </Container>
     );
   }
-
 };

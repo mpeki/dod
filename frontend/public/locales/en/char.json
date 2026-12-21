@@ -1,4 +1,5 @@
 {
+  "sheet": {"label": "Character sheet", "character": "Character", "healthItems": "Health / Items"},
   "state": {
     "INIT_COMPLETE": "Not ready",
     "READY_TO_PLAY": "Ready for play"

@@ -72,7 +72,7 @@ function App() {
             </Box>
           </Backdrop>
           <GlobalStyles />
-          <Box sx={{ p: location.pathname === "/combat/duels" ? { xs: 1, sm: 3, lg: 12 } : 12 }}>
+          <Box sx={{ p: (location.pathname === "/combat/duels" || location.pathname.startsWith("/characters/")) ? { xs: 1, sm: 3, lg: 12 } : 12 }}>
             <AppTabs />
             <Container style={styles.mainContainer} disableGutters>
               <Paper elevation={20}>
