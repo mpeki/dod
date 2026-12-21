@@ -1,3 +1,18 @@
+# [1.22.0-rc.4](https://github.com/mpeki/dod/compare/v1.22.0-rc.3...v1.22.0-rc.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **security:** bump commons-io:commons-io from 2.21.0 to 2.22.0 ([2c8fc76](https://github.com/mpeki/dod/commit/2c8fc76663c8204e3d658f94b2f3a3114c861244))
+* **security:** bump org.droolsassert:droolsassert from 3.4.2 to 3.4.4 ([2e5391d](https://github.com/mpeki/dod/commit/2e5391d49ac70e85e9a5d2b837223082a30434d7))
+* **security:** bump org.projectlombok:lombok from 1.18.42 to 1.18.48 ([b0f6f89](https://github.com/mpeki/dod/commit/b0f6f89ab81fb8d0e09a5118beca456d21e160ad))
+* **security:** bump selenium from 4.40.0 to 4.55.0 ([0faecf7](https://github.com/mpeki/dod/commit/0faecf7e68cefea27a8dddeb6339dff6a4ca25cf))
+
+
+### Features
+
+* **character:** add starting professions and skill allocation ([6f481a9](https://github.com/mpeki/dod/commit/6f481a93e92444930605a91bb252d788df17d9ae))
+
 # [1.22.0-rc.3](https://github.com/mpeki/dod/compare/v1.22.0-rc.2...v1.22.0-rc.3) (2026-12-18)
 
 
