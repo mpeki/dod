@@ -84,10 +84,25 @@ networks, and files mounted from the host are kept.
 The old commands `run dev` and `run test` remain aliases for `run local` and
 `run docker`. Neither command runs tests.
 
+## Starting professions
+
+Choose an optional profession when creating a character. Hunter starts with Hunting,
+Tracking, General Survival, and Sneak. Warrior starts with Karate, Tactics, and First Aid.
+The game divides the starting Base Skill Points by the number of profession skills
+and buys the highest affordable starting value for each. Rounding, skill caps,
+and any skills the character already knows can leave points for manual spending.
+Edit the profession catalog through Liquibase.
+
 # Releases
 See the [CHANGELOG](CHANGELOG.md).
 
 ## Semantic Release
+
+Use the pnpm version pinned in `package.json` at the repository root.
+Install release tools with `pnpm install --frozen-lockfile --ignore-scripts`.
+Run `pnpm audit` to check the release dependencies.
+The root pnpm override excludes the unused npm publishing plugin and its bundled npm CLI.
+Revisit the override before enabling npm publication. The frontend keeps its own npm lockfile and uses `npm ci`.
 Currently using the [semantic-release project](https://semantic-release.gitbook.io/semantic-release/) to manage versions, 
 since the project is being build with Gradle, the https://www.npmjs.com/package/gradle-semantic-release-plugin has been 
 applied.

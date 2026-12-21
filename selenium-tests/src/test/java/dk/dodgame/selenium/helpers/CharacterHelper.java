@@ -23,6 +23,10 @@ public class CharacterHelper {
 	}
 
 	public void createCharacter(String name, boolean hero, String ageGroup, String raceName) {
+		createCharacter(name, hero, ageGroup, raceName, null);
+	}
+
+	public void createCharacter(String name, boolean hero, String ageGroup, String raceName, String profession) {
 		WebDriverWait creationWait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		navigationHelper.gotoCharacters();
 		navigationHelper.waitAndClick(By.cssSelector("button[aria-label='add']"));
@@ -35,6 +39,9 @@ public class CharacterHelper {
 		}
 		selectCreateOption("create-character-age", ageGroup);
 		selectCreateOption("create-character-race", raceName);
+		if (profession != null) {
+			selectCreateOption("create-character-profession", profession);
+		}
 		navigationHelper.waitAndClick(By.cssSelector("[role='dialog'] button[type='submit']"));
 		creationWait.until(ExpectedConditions.invisibilityOfElementLocated(dialogTitle));
 

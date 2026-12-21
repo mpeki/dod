@@ -15,6 +15,7 @@ export interface BodyPartValue {
 }
 
 export interface Character {
+  profession?: string | null;
   id?: string;
   name: string;
   ageGroup: string;

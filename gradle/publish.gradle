@@ -23,8 +23,8 @@ jib {
     //Why this? https://github.com/GoogleContainerTools/jib/blob/master/docs/faq.md#why-is-my-image-created-48-years-ago
     jib.container.creationTime = 'USE_CURRENT_TIMESTAMP'
     from {
-        image = 'eclipse-temurin:25-jre-alpine-3.22'
-        // https://hub.docker.com/layers/library/eclipse-temurin/21.0.3_9-jre-alpine/images/sha256-3c40389d278c7129d9032c5f3ce68fb150c2869b5e107ea801b150a2ae653253?context=explore
+        // Docker Scout flags Alpine's zlib for CVE-2026-4738 in the Temurin 25 Alpine images.
+        image = 'eclipse-temurin:25.0.5.1_2-jre-noble@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e'
     }
     to {
         image = "macp/dod:${project.version}"

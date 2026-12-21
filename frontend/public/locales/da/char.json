@@ -9,7 +9,16 @@
     "confirm": "Aktivér",
     "cancel": "Fortsæt redigering"
   },
+  "professions": {
+    "hunter": "Jæger",
+    "warrior": "Kriger"
+  },
   "new" : {
+    "profession": {
+      "label": "Profession",
+      "none": "Ingen profession",
+      "loadError": "Kunne ikke indlæse professioner"
+    },
     "create.title" : "Ny Karakter",
     "name.label" : "Angiv Navn *",
     "hero.label" : "Helt?",

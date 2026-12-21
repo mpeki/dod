@@ -41,7 +41,7 @@ export const CharacterInfo = ({ character, username, changeHandler }: ICharacter
             <ListItemText primary={t("char:detail.info.socialStatus.title")} secondary={t(`char:detail.info.socialStatus.${character.socialStatus}`)} />
           </ListItem>
           <ListItem>
-            <ListItemText primary={t("char:detail.info.profession")} secondary="-" />
+            <ListItemText primary={t("char:detail.info.profession")} secondary={character.profession ? t(`char:professions.${character.profession}`, { defaultValue: character.profession }) : "-"} />
           </ListItem>
           <ListItem>
             <ListItemText primary={t("char:detail.info.age.title")} secondary={t(`char:detail.info.age.${character.ageGroup}`)} />

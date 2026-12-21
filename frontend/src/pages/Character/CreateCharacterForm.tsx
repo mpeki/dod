@@ -1,7 +1,7 @@
 import classes from "./CreateCharacterForm.module.css";
 import useCharacterService from "../../services/character.service";
 import {useForm} from "react-hook-form";
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useContext, useEffect, useState} from "react";
 import {Character} from "../../types/character";
 import {useRaceService} from "../../services/race.service";
 import {Race} from "../../types/race";
@@ -22,6 +22,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import CasinoIcon from "@mui/icons-material/Casino";
+import {AxiosContext} from "../../services/axios/AxiosContext";
 import {useTranslation} from "react-i18next";
 import { nameByRace } from 'fantasy-name-generator';
 
@@ -41,6 +42,7 @@ interface FormData {
 export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProps) => {
 
   const { createCharacter } = useCharacterService();
+  const api = useContext(AxiosContext);
   const { getRaces } = useRaceService();
   const { t } = useTranslation(["char", "races"]);
 
@@ -48,13 +50,17 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
   const { getValues, register, formState: { errors }, handleSubmit, reset, watch, setValue } = useForm<FormData>();
   const [races, setRaces] = useState<Race[]>([]);
 
-  const [charData, setCharData] = useState<Character>({
-    id: undefined,
-    name: "",
-    ageGroup: "MATURE",
-    race: { name: "human" },
-    hero: false
-  });
+  const [professions, setProfessions] = useState<{ name: string; skills: string[] }[]>([]);
+  const [profession, setProfession] = useState("");
+  useEffect(() => {
+    let active = true;
+    api.get<{ name: string; skills: string[] }[]>("/profession").then(({ data }) => {
+      if (active) setProfessions(data);
+    }).catch(() => {
+      if (active) showWarningSnackbar(t("new.profession.loadError"));
+    });
+    return () => { active = false; };
+  }, [api, t]);
 
   const selectedRace = watch("raceName");
 
@@ -80,21 +86,21 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
       name: getValues("characterName"),
       ageGroup: getValues("ageGroup"),
       race: { name: getValues("raceName") },
+      profession: profession || undefined,
       hero: getValues("hero")
     };
     try {
-      await createCharacter(charPostData).then(
-        (character) => localStorage.setItem(`${character.id}_startCap`, JSON.stringify(character.items.silver.quantity || 0))
-      );
+      const character = await createCharacter(charPostData);
+      localStorage.setItem(`${character.id}_startCap`, JSON.stringify(character.items.silver.quantity || 0));
     } catch (e) {
       showWarningSnackbar((e as Error).message);
-    } finally {
-      setCharData({ id: undefined, name: "", ageGroup: "MATURE", race: { name: "human" }, hero: false });
-      fetchCharactersHandler();
-      reset();
-      onConfirm();
+      return;
     }
-  }, [createCharacter, fetchCharactersHandler, getValues, onConfirm, reset]); //does this work? it was empty before
+    fetchCharactersHandler();
+    reset();
+    setProfession("");
+    onConfirm();
+  }, [createCharacter, fetchCharactersHandler, getValues, onConfirm, profession, reset]);
 
   const handleGenerateName = useCallback(() => {
     if (!selectedRace) return;
@@ -194,12 +200,8 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
           <InputLabel id="create-character-race-label">
             {t("new.race.label")}
           </InputLabel>
-          <Select
-            {...register("raceName", { required: true })}
-            id="create-character-race"
-            labelId="create-character-race-label"
-            disabled={races.length === 0}
-          >
+          <Select {...register("raceName", { required: true })} id="create-character-race"
+                  labelId="create-character-race-label" defaultValue="" disabled={races.length === 0}>
             {races.map((race) => (
               <MenuItem key={race.name} value={race.name}>
                 {t(`races:${race.name}`)}
@@ -209,6 +211,16 @@ export const CreateCharacterForm = ({ fetchCharactersHandler, onConfirm }: IProp
           {errors.raceName?.type === "required" && (
             <div className="error">{t("errors.race.missing")}</div>
           )}
+        </FormControl>
+        <FormControl fullWidth variant="standard" sx={{ gridColumn: "1 / -1" }}>
+          <InputLabel id="create-character-profession-label" shrink>{t("new.profession.label")}</InputLabel>
+          <Select id="create-character-profession" labelId="create-character-profession-label"
+                  displayEmpty value={profession} onChange={(event) => setProfession(event.target.value)}>
+            <MenuItem value="">{t("new.profession.none")}</MenuItem>
+            {professions.map(({ name }) => (
+              <MenuItem key={name} value={name}>{t(`professions.${name}`, { defaultValue: name })}</MenuItem>
+            ))}
+          </Select>
         </FormControl>
         <FormGroup sx={{ gridColumn: "1 / -1" }}>
           <FormControlLabel

@@ -40,7 +40,7 @@ export const PrintCharacterInfo = ({ character, username }: ICharacterProps) => 
                      slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
           <TextField label={t("char:detail.info.profession")}
-                     defaultValue={"-"}
+                     defaultValue={character.profession ? t(`char:professions.${character.profession}`, { defaultValue: character.profession }) : "-"}
                      variant="standard"
                      slotProps={{ htmlInput: {style: {fontSize: inputTextSize}}, inputLabel: {style: {fontSize: inputTextLabelSize}} }}
                      size="small"/>
