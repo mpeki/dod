@@ -10,7 +10,7 @@ import useCharacterItems from "../Items/useCharacterItems";
 export const HealthItemsTab = ({ character }: { character: Character }) => {
   const items = useCharacterItems(character);
   return (
-    <Masonry columns={{ xs: 1, md: 2 }} spacing={1}>
+    <Masonry columns={{ xs: 1, md: 2 }} spacing={1} sx={{ "& > .MuiPaper-root": { overflowX: "auto" } }}>
       <Paper elevation={3}>
         <BodyContainer parts={character.bodyParts} items={items}/>
       </Paper>
