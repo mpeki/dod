@@ -272,7 +272,7 @@ function InternalDuel({ storageKey }: { storageKey: string }) {
         <DialogActions>
           <Button autoFocus onClick={() => setConfirm(false)}>{t("cancel")}</Button>
           <Button color="error" variant="contained" disabled={!canStart} onClick={() => void submit({
-            key: newRequestKey(), request: { fighterOneId: one, fighterTwoId: two, winCondition: condition, woodenWeapons }
+            key: newRequestKey(), request: { fighterOneId: one, fighterTwoId: two, winCondition: condition, ...(woodenWeapons ? { woodenWeapons: true } : {}) }
           })}>{t("start")}</Button>
         </DialogActions>
       </Dialog>
