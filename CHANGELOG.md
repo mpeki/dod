@@ -1,3 +1,11 @@
+## [1.21.7](https://github.com/mpeki/dod/compare/v1.21.6...v1.21.7) (2026-12-22)
+
+
+### Bug Fixes
+
+* **security:** bump org.sonarqube from 7.2.2.6593 to 7.6.0.18749 ([3cc2e02](https://github.com/mpeki/dod/commit/3cc2e021d3f8ae56c940fc9c3dc36c0efd8e2c28))
+* **security:** bump org.springframework.retry:spring-retry ([91b15f2](https://github.com/mpeki/dod/commit/91b15f2cb6c552f9f9826b2cf1b798c6822acac2))
+
 ## [1.21.6](https://github.com/mpeki/dod/compare/v1.21.5...v1.21.6) (2026-12-21)
 
 
