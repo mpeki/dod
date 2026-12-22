@@ -77,7 +77,7 @@ export const BodyContainer = ({ parts, items }: IProps): React.JSX.Element => {
         <List dense={true}>
           <StyledList>
             <ListItem dense={true}>
-              <ListItemText primary={t("detail.body.totalHP")} secondary={parts["TOTAL"].maxHP} />
+              <ListItemText primary={t("detail.body.totalHP")} secondary={`${parts.TOTAL.currentHP} / ${parts.TOTAL.maxHP}`} />
             </ListItem>
             {canBuy && (
               <IconButton sx={{ mr: 2 }} aria-label="add armor" onClick={handleOpen}

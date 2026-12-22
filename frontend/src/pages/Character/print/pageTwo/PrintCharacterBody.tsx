@@ -39,7 +39,7 @@ export const PrintCharacterBody = ({ parts } : IProps) => {
       <>
         <StyledList style={{ marginTop: '25px' }}>
           <ListItem dense={true}>
-            <ListItemText primary={t("detail.body.totalHP")} secondary={parts["TOTAL"].maxHP} />
+            <ListItemText primary={t("detail.body.totalHP")} secondary={`${parts.TOTAL.currentHP} / ${parts.TOTAL.maxHP}`} />
           </ListItem>
         </StyledList>
         <StyledTable>
