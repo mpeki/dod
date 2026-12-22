@@ -1,3 +1,10 @@
+# [1.22.0-rc.7](https://github.com/mpeki/dod/compare/v1.22.0-rc.6...v1.22.0-rc.7) (2026-12-22)
+
+
+### Features
+
+* **DOD-737:** award skill experience and show duel check grades ([debfe8f](https://github.com/mpeki/dod/commit/debfe8fe01493ecf979f7e08a4ef082a39c47095))
+
 # [1.22.0-rc.6](https://github.com/mpeki/dod/compare/v1.22.0-rc.5...v1.22.0-rc.6) (2026-12-21)
 
 
