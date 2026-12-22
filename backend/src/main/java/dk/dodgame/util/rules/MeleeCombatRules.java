@@ -6,6 +6,7 @@ import static dk.dodgame.util.rules.RulesUtil.determineBodyPartName;
 import dk.dodgame.data.CharacterDTO;
 import dk.dodgame.data.CharacterItemDTO;
 import dk.dodgame.data.combat.DuelState.EventType;
+import dk.dodgame.data.combat.DuelState.SkillCheck;
 import dk.dodgame.data.combat.Fight;
 import dk.dodgame.data.combat.FightState;
 import dk.dodgame.data.combat.Fighter;
@@ -55,7 +56,8 @@ public class MeleeCombatRules {
           duel.recordWeaponLoss(fight, target, part, lostWeapon.getItemName());
         }
       }
-      duel.recordAttack(fight, EventType.HIT, attacker, target, part, damage);
+      duel.recordAttack(fight, EventType.HIT, attacker, target, part, damage,
+          new SkillCheck(attackAction.getActionResult(), attackAction.getSkillPoints()), null);
     }
 
     log.info(
@@ -172,6 +174,7 @@ public class MeleeCombatRules {
     Fighter defendingFighter = (Fighter) blockAction.getActor();
     CharacterDTO defendingCharacter = defendingFighter.getCharacter();
     CharacterItemDTO blockingWeapon = blockAction.getMeleeWeapon();
+    int blockPoints = 0;
     int roll = Dice.roll("1t20");
     if (blockingWeapon == null) {
       blockAction.setActionResult(ActionResult.FAILURE);
@@ -183,13 +186,16 @@ public class MeleeCombatRules {
       } else {
         blockAction.setActionResult(SkillRules.testSkill(
             blockingSkill, roll, blockAction.getModifier(), blockAction.getDifficulty()));
+        blockPoints = SkillRules.awardExperience(blockingSkill, blockAction.getActionResult());
       }
     }
     if (attackAction.getActionResult().isSuccess() && blockAction.getActionResult().isFailure()) {
       doHit(fight, attackAction);
     } else if (fight.getDuel() != null) {
       fight.getDuel().recordAttack(fight, EventType.BLOCK, (Fighter) attackAction.getActor(), defendingFighter,
-          attackAction.getTargetBodyPartName(), null);
+          attackAction.getTargetBodyPartName(), null,
+          new SkillCheck(attackAction.getActionResult(), attackAction.getSkillPoints()),
+          new SkillCheck(blockAction.getActionResult(), blockPoints));
     }
 
     blockAction.setResultDescription(createActionDescription(blockAction));
@@ -201,6 +207,11 @@ public class MeleeCombatRules {
   public static MeleeWeaponAttackAction meleeAttack(Turn turn, MeleeWeaponAttackAction action) {
     action.setActionResult(SkillRules.testSkill(action.getFv(), Dice.roll("1t20"), action.getDifficulty()));
     if (action.getActionResult().isSuccess()) {
+      Fighter attacker = (Fighter) action.getActor();
+      if (action.getMeleeWeapon() != null) {
+        action.setSkillPoints(SkillRules.awardExperience(
+            FightRules.getWeaponSkill(action.getMeleeWeapon(), attacker.getCharacter()), action.getActionResult()));
+      }
       BodyPartName targetBodypart = determineBodyPartName(action.getTarget());
       action.setTargetBodyPartName(targetBodypart);
     }

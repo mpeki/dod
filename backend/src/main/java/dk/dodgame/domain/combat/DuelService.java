@@ -252,6 +252,13 @@ public class DuelService {
           }
           return itemKey;
         }).toList();
+    fighterRecord.getSkills().forEach((key, persisted) -> {
+      var resolved = character.getSkills().get(key);
+      if (resolved != null && resolved.getLastUsed() != null) {
+        persisted.setExperience(resolved.getExperience() == null ? 0 : resolved.getExperience());
+        persisted.setLastUsed(resolved.getLastUsed());
+      }
+    });
     var total = character.getBodyParts().get(BodyPartName.TOTAL);
     List<DuelResult.Wound> wounds = character.getBodyParts().entrySet().stream()
         .filter(entry -> entry.getKey() != BodyPartName.TOTAL)

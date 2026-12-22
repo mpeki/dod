@@ -89,5 +89,13 @@
     "WEAPON_LOST": "{{name}} taber sit våben ({{part}})."
   },
   "woodenWeapons": "Brug trævåben",
-  "woodenDescription": "Begge deltagere låner trækopier af deres foretrukne våben med skade 1T3 + skadebonus. Våbnene afleveres efter duellen."
+  "woodenDescription": "Begge deltagere låner trækopier af deres foretrukne våben med skade 1T3 + skadebonus. Våbnene afleveres efter duellen.",
+  "grades": {
+    "SUCCESS": "Succes",
+    "MASTERFUL": "Mesterligt",
+    "PERFECT": "Perfekt"
+  },
+  "checkGrade": "{{name}} ({{grade}})",
+  "checkPoints_one": " (+{{count}} færdighedspoint)",
+  "checkPoints_other": " (+{{count}} færdighedspoint)"
 }
