@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import { Character } from "../../types/character";
 import { BodyContainer } from "./BodyContainer";
 import CharacterContext from "./CharacterContext";
 import { PrintCharacterBody } from "./print/pageTwo/PrintCharacterBody";
@@ -14,7 +13,7 @@ test.each([14, 0, -2])("shows current total HP %i alongside maximum HP on both s
   const parts = { TOTAL: { currentHP, maxHP: 20 } };
   render(
     <CharacterContext.Provider value={{
-      currentCharacter: { bodyParts: parts } as Character, characters: [], errorCode: 0,
+      currentCharacter: { name: "Runa", race: { name: "human" }, hero: false, ageGroup: "MATURE", bodyParts: parts }, characters: [], errorCode: 0,
       activateCharHandler: jest.fn(), fetchCharHandler: jest.fn(),
       fetchAllCharsHandler: jest.fn(), deleteCharHandler: jest.fn()
     }}>
