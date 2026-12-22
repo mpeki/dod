@@ -6,39 +6,39 @@
     "part3": "Byg dine karaktere, udforsk verden, kæmp mod andre spillere og ha' det sjovt!"
   },
   "homeImgMenu": {
-    "rules" : {
+    "rules": {
       "title": "Regler",
       "description": "Lær spillets regler"
     },
-    "charCreation" : {
+    "charCreation": {
       "title": "Dine karakterer",
       "description": "Administrer dine karakterer"
     },
-    "city" : {
+    "city": {
       "title": "Byen",
       "description": "Udforsk byens travle gader"
     },
-    "wilderness" : {
+    "wilderness": {
       "title": "Vildmarken",
       "description": "Men pas på!"
     },
-    "dm" : {
+    "dm": {
       "title": "Spilleleder",
       "description": "Shhh!"
     },
-    "combat" : {
+    "combat": {
       "title": "Kamp",
       "description": "Kæmp mod andre spillere"
     },
-    "signup" : {
+    "signup": {
       "title": "Log på",
       "description": "Log på eller opret en konto"
     },
-    "about" : {
+    "about": {
       "title": "Om spillet",
       "description": "Læs om spillet"
     },
-    "aboutSettings" : {
+    "aboutSettings": {
       "title": "Om / Indstillinger",
       "description": "Læs om spillet eller ændre indstillinger"
     }
@@ -57,5 +57,15 @@
       "title": "Krig!",
       "description": "Deltag i et slag i større skala"
     }
+  },
+  "barracks": {
+    "title": "Kasernen",
+    "description": "Besøg byvagten, infirmeriet eller træningspladsen.",
+    "back": "Tilbage til kasernen",
+    "combat": "Tilbage til kamp",
+    "pending": "Dette sted kommer snart.",
+    "city-guard": "Byvagten",
+    "infirmary": "Infirmeriet",
+    "training": "Træning"
   }
 }
