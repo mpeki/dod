@@ -204,6 +204,37 @@ class DuelServiceTest {
     }
   }
 
+  @Test
+  void survivingDefenderKeepsTotalDamageAfterReloadAndReplay() {
+    String owner = UUID.randomUUID().toString();
+    var attacker = readyFighter(owner, "Attacker", 28, "0");
+    var defender = readyFighter(owner, "Defender", 4, "0");
+    var entity = records.findByIdAndOwner(defender.getId(), owner).orElseThrow();
+    var body = (HumanoidBody) entity.getBody();
+    body.getTotal().setMaxHP(20);
+    body.getTotal().setCurrentHP(16);
+    body.getChest().setMaxHP(8);
+    body.getChest().setCurrentHP(8);
+    records.save(entity);
+
+    String key = UUID.randomUUID().toString();
+    var request = new DuelController.Request(attacker.getId(), defender.getId(), Condition.FIRST_BLOOD);
+    try (var dice = mockStatic(Dice.class, CALLS_REAL_METHODS)) {
+      dice.when(() -> Dice.roll("1t20")).thenReturn(7);
+      dice.when(() -> Dice.roll("1t4+1")).thenReturn(2);
+      var result = duels.start(owner, key, request);
+      assertThat(result.fighters()).filteredOn(f -> f.id().equals(defender.getId()))
+          .singleElement().satisfies(f -> assertThat(f.hp()).isEqualTo(14));
+      assertThat(duels.start(owner, key, request)).isEqualTo(result);
+    }
+
+    var saved = records.findByIdAndOwner(defender.getId(), owner).orElseThrow();
+    assertThat(((HumanoidBody) saved.getBody()).getTotal().getCurrentHP()).isEqualTo(14);
+    var total = characters.findCharacterByIdAndOwner(defender.getId(), owner).getBodyParts().get(BodyPartName.TOTAL);
+    assertThat(total.getCurrentHP()).isEqualTo(14);
+    assertThat(total.getMaxHP()).isEqualTo(20);
+  }
+
   private CharacterDTO readyFighter(String owner, String name, int dexterity, String damageBonus) {
     CharacterDTO dto = characters.createCharacter(CharacterDTO.builder().name(name).race(new RaceDTO("human")).build(), owner);
     var entity = records.findByIdAndOwner(dto.getId(), owner).orElseThrow();
