@@ -1,3 +1,10 @@
+## [1.21.8](https://github.com/mpeki/dod/compare/v1.21.7...v1.21.8) (2026-12-22)
+
+
+### Bug Fixes
+
+* **security:** bump org.springframework.boot from 4.2.0 to 4.2.1 ([eb53cb4](https://github.com/mpeki/dod/commit/eb53cb4950e57a5d773422fe1584d3d6c14a7736))
+
 ## [1.21.7](https://github.com/mpeki/dod/compare/v1.21.6...v1.21.7) (2026-12-22)
 
 
