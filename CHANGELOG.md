@@ -1,68 +1,10 @@
-# [1.22.0-rc.8](https://github.com/mpeki/dod/compare/v1.22.0-rc.7...v1.22.0-rc.8) (2026-12-22)
-
-
-### Features
-
-* **DOD-737:** resolve trained weapon skills for duel XP and parries ([62384dc](https://github.com/mpeki/dod/commit/62384dca77fd6617fdd94cb2aef766f339718583))
-
-# [1.22.0-rc.7](https://github.com/mpeki/dod/compare/v1.22.0-rc.6...v1.22.0-rc.7) (2026-12-22)
-
-
-### Features
-
-* **DOD-737:** award skill experience and show duel check grades ([debfe8f](https://github.com/mpeki/dod/commit/debfe8fe01493ecf979f7e08a4ef082a39c47095))
-
-# [1.22.0-rc.6](https://github.com/mpeki/dod/compare/v1.22.0-rc.5...v1.22.0-rc.6) (2026-12-21)
+## [1.21.7](https://github.com/mpeki/dod/compare/v1.21.6...v1.21.7) (2026-12-22)
 
 
 ### Bug Fixes
 
-* **combat:** preserve legacy normal weapon request shape ([122b06d](https://github.com/mpeki/dod/commit/122b06d7b266da64f1c939ddd7cbc12a24bee40a))
-
-
-### Features
-
-* **combat:** add wooden duel weapons and first strike ([12f6d8d](https://github.com/mpeki/dod/commit/12f6d8d6c2488df633e37c733aa7fb075bb24ad1))
-
-# [1.22.0-rc.5](https://github.com/mpeki/dod/compare/v1.22.0-rc.4...v1.22.0-rc.5) (2026-12-21)
-
-
-### Features
-
-* Generate a random name for you character ([75e56c9](https://github.com/mpeki/dod/commit/75e56c9bea429b698da3f73cdd3a5ee443354dff))
-
-# [1.22.0-rc.4](https://github.com/mpeki/dod/compare/v1.22.0-rc.3...v1.22.0-rc.4) (2026-12-21)
-
-
-### Bug Fixes
-
-* **security:** bump commons-io:commons-io from 2.21.0 to 2.22.0 ([2c8fc76](https://github.com/mpeki/dod/commit/2c8fc76663c8204e3d658f94b2f3a3114c861244))
-* **security:** bump org.droolsassert:droolsassert from 3.4.2 to 3.4.4 ([2e5391d](https://github.com/mpeki/dod/commit/2e5391d49ac70e85e9a5d2b837223082a30434d7))
-* **security:** bump org.projectlombok:lombok from 1.18.42 to 1.18.48 ([b0f6f89](https://github.com/mpeki/dod/commit/b0f6f89ab81fb8d0e09a5118beca456d21e160ad))
-* **security:** bump selenium from 4.40.0 to 4.55.0 ([0faecf7](https://github.com/mpeki/dod/commit/0faecf7e68cefea27a8dddeb6339dff6a4ca25cf))
-
-
-### Features
-
-* **character:** add starting professions and skill allocation ([6f481a9](https://github.com/mpeki/dod/commit/6f481a93e92444930605a91bb252d788df17d9ae))
-
-# [1.22.0-rc.3](https://github.com/mpeki/dod/compare/v1.22.0-rc.2...v1.22.0-rc.3) (2026-12-18)
-
-
-### Bug Fixes
-
-* **ci:** pin pnpm setup and disable release install scripts ([8d1584e](https://github.com/mpeki/dod/commit/8d1584ef9d68b19055c6b47477a068dcd3391c9a))
-* **DOD-722:** fix CVE-20264738 ([8da1a53](https://github.com/mpeki/dod/commit/8da1a53a351285b1e32ad23f33ecb1044f6f486b))
-* **security:** bump com.gorylenko.gradle-git-properties ([8b0e4e0](https://github.com/mpeki/dod/commit/8b0e4e03897614a2370d600bd6210d980c5cbb92))
-* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
-* **security:** bump junit from 6.0.2 to 6.1.3 ([c6b6b8f](https://github.com/mpeki/dod/commit/c6b6b8fb7d182d646d709f9d7941a80cb76d5a49))
-* **security:** bump org.modelmapper:modelmapper from 3.2.6 to 3.2.8 ([0023fd3](https://github.com/mpeki/dod/commit/0023fd3ac154e92864be0fca6dff4981bd965b08))
-* **security:** exclude unused npm publishing dependencies from release tooling ([374558f](https://github.com/mpeki/dod/commit/374558fa9852ff65f7199d28306ce529fcf08374))
-* **security:** update Spring Retry and Selenium and drop the unused Grid server dependency ([d97ac51](https://github.com/mpeki/dod/commit/d97ac510eb8d0193e23207accdac1c40971a7974))
-
-### Bug Fixes
-
-* **security:** bump com.mysql:mysql-connector-j from 9.6.0 to 26.10.0 ([b02ef1d](https://github.com/mpeki/dod/commit/b02ef1d09b78a12a8c017d05aa66fa4c8660c4ac))
+* **security:** bump org.sonarqube from 7.2.2.6593 to 7.6.0.18749 ([3cc2e02](https://github.com/mpeki/dod/commit/3cc2e021d3f8ae56c940fc9c3dc36c0efd8e2c28))
+* **security:** bump org.springframework.retry:spring-retry ([91b15f2](https://github.com/mpeki/dod/commit/91b15f2cb6c552f9f9826b2cf1b798c6822acac2))
 
 ## [1.21.6](https://github.com/mpeki/dod/compare/v1.21.5...v1.21.6) (2026-12-21)
 
