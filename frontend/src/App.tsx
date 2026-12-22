@@ -17,6 +17,7 @@ import { AboutSettings } from "./pages/Settings/AboutSettings";
 import { CharacterContextProvider } from "./pages/Character/CharacterContextProvider";
 import { TheWilderness } from "./pages/Wilderness/TheWilderness";
 import { DuelsPage } from "./pages/Combat/DuelsPage";
+import { BarracksPage } from "./pages/Combat/BarracksPage";
 import { TheCombat } from "./pages/Combat/TheCombat";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { PrintCharacter } from "./pages/Character/print/PrintCharacter";
@@ -86,6 +87,8 @@ function App() {
                     <Route path="/skill/:skillKey" element={<ViewSkill />} />
                     <Route path="/characters/:charId" element={<ViewCharacter />} />
                     <Route path="/wilderness" element={<TheWilderness />} />
+                    <Route path="/combat/barracks" element={<BarracksPage />} />
+                    <Route path="/combat/barracks/:location" element={<BarracksPage />} />
                     <Route path="/combat" element={<TheCombat />} />
                     <Route path="/combat/duels" element={<DuelsPage />} />
                   </Route>

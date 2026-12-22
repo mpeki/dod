@@ -6,39 +6,39 @@
     "part3": "Create Characters, explore the world, fight other players, and have fun!"
   },
   "homeImgMenu": {
-    "rules" : {
+    "rules": {
       "title": "Game Rules",
       "description": "Read them and weep"
     },
-    "charCreation" : {
+    "charCreation": {
       "title": "Character Creation",
       "description": "View and create characters"
     },
-    "city" : {
+    "city": {
       "title": "The City",
       "description": "Wander the streets of the city"
     },
-    "wilderness" : {
+    "wilderness": {
       "title": "The Wilderness",
       "description": "Explore the wilderness"
     },
-    "dm" : {
+    "dm": {
       "title": "Dungeon Master",
       "description": "Hush hush"
     },
-    "combat" : {
+    "combat": {
       "title": "Combat",
       "description": "Engage in combat with other players"
     },
-    "signup" : {
+    "signup": {
       "title": "Sign in or sigup",
       "description": "The goblins want you!"
     },
-    "about" : {
+    "about": {
       "title": "About",
       "description": "View the about page"
     },
-    "aboutSettings" : {
+    "aboutSettings": {
       "title": "About / Settings",
       "description": "View the about page and change settings"
     }
@@ -57,5 +57,15 @@
       "title": "War!",
       "description": "Join a battle on a larger scale"
     }
+  },
+  "barracks": {
+    "title": "The Barracks",
+    "description": "Visit the City Guard, Infirmary or Training grounds.",
+    "back": "Back to The Barracks",
+    "combat": "Back to Combat",
+    "pending": "This location is coming soon.",
+    "city-guard": "City Guard",
+    "infirmary": "Infirmary",
+    "training": "Training"
   }
 }
