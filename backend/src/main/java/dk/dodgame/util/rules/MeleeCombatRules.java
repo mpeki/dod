@@ -180,14 +180,14 @@ public class MeleeCombatRules {
       blockAction.setActionResult(ActionResult.FAILURE);
     } else {
       var blockingSkill = FightRules.getWeaponSkill(blockingWeapon, defendingCharacter);
-      if (blockingSkill == null) {
+      if (blockingSkill == null || blockingSkill.getSkill() == null || blockingSkill.getSkill().getCategory() == null) {
         blockAction.setActionResult(SkillRules.testSkill(
             blockAction.getFv() + blockAction.getModifier(), roll, blockAction.getDifficulty()));
       } else {
         blockAction.setActionResult(SkillRules.testSkill(
             blockingSkill, roll, blockAction.getModifier(), blockAction.getDifficulty()));
-        blockPoints = SkillRules.awardExperience(blockingSkill, blockAction.getActionResult());
       }
+      blockPoints = SkillRules.awardExperience(blockingSkill, blockAction.getActionResult());
     }
     if (attackAction.getActionResult().isSuccess() && blockAction.getActionResult().isFailure()) {
       doHit(fight, attackAction);
