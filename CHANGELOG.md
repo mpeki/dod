@@ -1,3 +1,10 @@
+# [1.22.0-rc.8](https://github.com/mpeki/dod/compare/v1.22.0-rc.7...v1.22.0-rc.8) (2026-12-22)
+
+
+### Features
+
+* **DOD-737:** resolve trained weapon skills for duel XP and parries ([62384dc](https://github.com/mpeki/dod/commit/62384dca77fd6617fdd94cb2aef766f339718583))
+
 # [1.22.0-rc.7](https://github.com/mpeki/dod/compare/v1.22.0-rc.6...v1.22.0-rc.7) (2026-12-22)
 
 
