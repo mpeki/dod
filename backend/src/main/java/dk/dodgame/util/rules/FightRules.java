@@ -38,6 +38,15 @@ public class FightRules {
 
     static CharacterSkillDTO getWeaponSkill(CharacterItemDTO weapon, CharacterDTO character) {
         var key = weapon.getItem().getItemKey();
+        // Purchased weapon skills store the weapon type on the skill, separate from its map key.
+        if (key != null && key.getKeyValue() != null) {
+            for (String slot : List.of("primary.weapon", "secondary.weapon")) {
+                var trained = character.getSkill(slot);
+                if (trained != null && key.equals(trained.getItemKey())) {
+                    return trained;
+                }
+            }
+        }
         var skill = key == null ? null : character.getSkill(key.getKeyValue());
         return skill != null ? skill : character.getSkill(weapon.getItemName());
     }
