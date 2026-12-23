@@ -42,6 +42,8 @@
     "leather.leg_brace" : "leather leg brace"
   },
   "headers" : {
+    "quantity": "Quantity",
+    "totalWeight": "Total weight",
     "item" : "Item",
     "weight" : "Weight"
   },
