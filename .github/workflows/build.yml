@@ -16,6 +16,8 @@ concurrency:
   group: ${{ github.ref }}
   cancel-in-progress: true
 env:
+  # Jib otherwise prints a new progress bar for every image layer update in Actions.
+  GRADLE_OPTS: -Djib.console=plain
   USERNAME: ${{ secrets.USERNAME }}
   GITHUB_TOKEN: ${{ secrets.SEMREL_TOKEN }}
   DOCKER_USER: ${{ secrets.DOCKERHUB_USER }}
