@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: alchemist-catalogue
+      author: dod
+      changes:
+        - insert:
+            tableName: profession
+            columns:
+              - column: {name: name, value: alchemist}
+        - sql:
+            sql: "INSERT INTO profession_skill (profession_name, skill_id) VALUES ('alchemist', '26'), ('alchemist', '27'), ('alchemist', '38'), ('alchemist', '51')"
+        - sql:
+            sql: "INSERT INTO item (id, item_type, item_key, price, weight, breakable, pieces_for_price) VALUES ('town-potion-gul', 7, 'gul.mennon', 12, 0.1, true, 1), ('town-potion-solv', 7, 'solvern.skaermhat', 25, 0.1, true, 1)"

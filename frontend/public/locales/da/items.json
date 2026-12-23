@@ -1,4 +1,6 @@
 {
+  "gul.mennon": "Gul Mennon",
+  "solvern.skaermhat": "Sølvern Skærmhat",
   "gold": "Guld",
   "silver": "Sølv",
   "copper": "Kobber",
@@ -59,6 +61,8 @@
     "leather.cuirass_chest" : "kyras, bryst (læder)"
   },
   "headers" : {
+    "quantity": "Antal",
+    "totalWeight": "Samlet vægt",
     "item" : "Genstand",
     "weight" : "Vægt"
   },

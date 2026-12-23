@@ -17,6 +17,7 @@ import { AboutSettings } from "./pages/Settings/AboutSettings";
 import { CharacterContextProvider } from "./pages/Character/CharacterContextProvider";
 import { TheWilderness } from "./pages/Wilderness/TheWilderness";
 import { DuelsPage } from "./pages/Combat/DuelsPage";
+import { AlchemistPage } from "./pages/City/AlchemistPage";
 import { BarracksPage } from "./pages/Combat/BarracksPage";
 import { TheCombat } from "./pages/Combat/TheCombat";
 import LanguageSwitcher from "./components/LanguageSwitcher";
@@ -83,6 +84,7 @@ function App() {
                   <Route element={<AuthenticatedRoutes />}>
                     <Route path="/characters" element={<CharacterOverview />} />
                     <Route path="/city" element={<TheCity />} />
+                    <Route path="/city/alchemist" element={<AlchemistPage />} />
                     <Route path="/items" element={<ViewItems />} />
                     <Route path="/skill/:skillKey" element={<ViewSkill />} />
                     <Route path="/characters/:charId" element={<ViewCharacter />} />

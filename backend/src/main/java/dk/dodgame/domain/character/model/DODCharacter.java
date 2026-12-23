@@ -40,6 +40,13 @@ public class DODCharacter implements Serializable {
   @NonNull
   private String owner;
 
+  // Server-only identity. Player-facing CharacterDTO deliberately has neither field.
+  @Column(nullable = false)
+  private boolean npc;
+
+  @Column(name = "npc_key", length = 64, unique = true)
+  private String npcKey;
+
   @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
   @JoinTable(name = "character_trait_mapping",
       joinColumns = {@JoinColumn(name = "character_id", referencedColumnName = "id")},

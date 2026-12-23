@@ -7,6 +7,7 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import storeImg from "../../img/general_store.png";
 import smithyImg from "../../img/the_smithy.png";
 import alchemistImg from "../../img/the_alchemist.png";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useAuth } from "react-oidc-context";
 import Tooltip from '@mui/material/Tooltip';
@@ -14,6 +15,7 @@ import Tooltip from '@mui/material/Tooltip';
 export const CityImageMenu = () => {
 
   const auth = useAuth();
+  const { t } = useTranslation("home");
 
   const itemData = [
     {
@@ -32,10 +34,10 @@ export const CityImageMenu = () => {
     },
     {
       img: alchemistImg,
-      title: "The Alchemist",
-      description: "Potent potions and powerful poisons",
+      title: t("alchemist.title"),
+      description: t("alchemist.description"),
       loginRequired: true,
-      page: "/home"
+      page: "/city/alchemist"
     }
   ];
 

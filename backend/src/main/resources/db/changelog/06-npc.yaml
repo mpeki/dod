@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: character-npc-identity
+      author: dod
+      changes:
+        - addColumn:
+            tableName: dodcharacter
+            columns:
+              - column:
+                  name: npc
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: npc_key
+                  type: VARCHAR(64)
+                  constraints:
+                    unique: true
+                    uniqueConstraintName: uk_dodcharacter_npc_key

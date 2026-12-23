@@ -1,4 +1,18 @@
 {
+  "alchemist": {
+    "title": "The Alchemist",
+    "closed": "The shop is closed for now.",
+    "back": "Back to town",
+    "buyer": "Buyer",
+    "buy": "Buy one",
+    "soldOut": "Sold out",
+    "stock": "{{count}} in stock",
+    "success": "Purchase completed.",
+    "conflict": "Stock changed. Please check availability and try again.",
+    "funds": "Not enough money.",
+    "error": "The shop could not complete your request.",
+    "description": "Potions from the town Alchemist"
+  },
   "title": "Welcome to Evolved Dragons and Demons",
   "bodyText": {
     "part1": "If you want to try this game, you should create an account - press the lock icon in the top right corner and choose 'Register'.",

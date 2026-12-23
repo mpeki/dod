@@ -1,3 +1,4 @@
+import { inventoryWeight } from "./inventoryWeight";
 import { itemTranslationKeys } from "./itemTranslation";
 import {Grid, IconButton, List, ListItem, ListItemText, Table, TableBody, TableCell, TableHead, TableRow} from "@mui/material";
 import {StyledTable} from "../../components/shared/Table.styled";
@@ -56,9 +57,10 @@ export const ItemsContainer = () => {
             if (charItem.item.itemType === "COIN") return;
             const itemName = t(itemTranslationKeys(charItem.item));
 
-            result.push(<TableRow key={charItem.item.id}>
-                    <TableCell height={12} colSpan={5}>{itemName}</TableCell>
-                    <TableCell>{charItem.item.weight}</TableCell>
+            result.push(<TableRow key={key}>
+                    <TableCell height={12}>{itemName}</TableCell>
+                    <TableCell align="right">{charItem.quantity ?? 1}</TableCell>
+                    <TableCell align="right">{inventoryWeight(charItem)}</TableCell>
                     <TableCell><RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeItemHandler(charItem)}/></TableCell>
                 </TableRow>
             );
@@ -91,8 +93,10 @@ export const ItemsContainer = () => {
                 <Table>
                     <TableHead>
                         <TableRow>
-                            <TableCell key={"item"} sx={{fontWeight: "bold"}} colSpan={5}>{t("headers.item")}</TableCell>
-                            <TableCell key={"weight"} sx={{fontWeight: "bold"}} colSpan={2}>{t("headers.weight")}</TableCell>
+                            <TableCell key={"item"} sx={{fontWeight: "bold"}}>{t("headers.item")}</TableCell>
+                            <TableCell align="right" sx={{fontWeight: "bold"}}>{t("headers.quantity")}</TableCell>
+                            <TableCell align="right" sx={{fontWeight: "bold"}}>{t("headers.totalWeight")}</TableCell>
+                            <TableCell />
                         </TableRow>
                     </TableHead>
                     <TableBody>
