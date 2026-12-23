@@ -87,7 +87,7 @@ export const ItemsContainer = () => {
                     <TableCell height={12}>{itemName}</TableCell>
                     <TableCell align="right">{charItem.quantity ?? 1}</TableCell>
                     <TableCell align="right">{inventoryWeight(charItem)}</TableCell>
-                    <TableCell>
+                    <TableCell align="right">
                         {currentCharacter.state === "INIT_COMPLETE" && (
                             <RemoveCircleOutlined fontSize="small" color="error" onClick={removeItemHandler(charItem)} />
                         )}
@@ -123,7 +123,11 @@ export const ItemsContainer = () => {
                 </Grid>
             </Grid>
             <StyledTable>
-                <Table>
+                <Table sx={{
+                    "&& .MuiTableCell-root:last-child": {
+                        width: "1%", whiteSpace: "nowrap", pl: 0.5, pr: 0.5
+                    }
+                }}>
                     <TableHead>
                         <TableRow>
                             <TableCell key={"item"} sx={{fontWeight: "bold"}}>{t("headers.item")}</TableCell>

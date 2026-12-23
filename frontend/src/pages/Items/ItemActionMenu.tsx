@@ -25,6 +25,11 @@ export function ItemActionMenu({ itemName, itemKey, label, busy, onSelect }: Pro
     <>
       <IconButton size="small" aria-label={t("actions.menu", { item: label })}
         aria-haspopup="menu" aria-expanded={!!anchor} aria-controls={anchor ? id : undefined}
+        sx={{
+          border: 0, boxShadow: "none", borderRadius: 1, p: 0.5,
+          "&:hover": { border: 0, boxShadow: "none" },
+          "&.Mui-focusVisible": { outline: "2px solid currentColor", outlineOffset: 1 }
+        }}
         disabled={busy} onClick={event => setAnchor(event.currentTarget)}>
         <MenuIcon fontSize="small" />
       </IconButton>
