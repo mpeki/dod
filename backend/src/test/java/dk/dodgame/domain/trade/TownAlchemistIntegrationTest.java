@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:alchemist-trade-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=value")
 @Tag("regression")
 class TownAlchemistIntegrationTest {
   @Autowired CharacterRepository characters;
@@ -22,6 +22,7 @@ class TownAlchemistIntegrationTest {
 
   @Test
   void fullNpcAndPurchasePersistWithoutRestocking() {
+    initializer.ensurePresent(profile);
     var tx = new TransactionTemplate(transactions);
     tx.executeWithoutResult(status -> {
       var npc = characters.findByNpcKeyAndNpcTrue("town.alchemist").orElseThrow();

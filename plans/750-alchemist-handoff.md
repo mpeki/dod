@@ -41,3 +41,10 @@ Potion use, healing, crafting, automatic restocking and selling back remain out 
 Use a human character with profession-generated skills, 100 SP in his purse,
 5 Gul Mennon at 12 SP each and 2 Sølvern Skærmhat at 25 SP each.
 The implementation plan is in [750-alchemist-plan.md](750-alchemist-plan.md).
+
+## Test isolation
+
+Normal application startup still seeds the Alchemist once. Set
+`dodgame.alchemist.seed-on-startup=false` when running a context that replaces
+character-creation dependencies with mocks. The general `test` profile uses
+this setting so controller tests can start independently of the town NPC.

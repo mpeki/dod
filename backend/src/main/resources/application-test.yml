@@ -47,5 +47,7 @@ logging:
     dk.dodgame: DEBUG
     org.springframework.web.client.RestTemplate: INFO
 dodgame:
+  alchemist:
+    seed-on-startup: false
   player:
     max-characters: 100

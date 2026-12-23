@@ -8,12 +8,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Value;
 
 @Component
 @RequiredArgsConstructor
 public class TownAlchemistProfile implements AlchemistInitializer.Profile, ApplicationRunner {
   private final AlchemistInitializer initializer;
   private final ItemService items;
+
+  @Value("${dodgame.alchemist.seed-on-startup:true}")
+  private boolean seedOnStartup;
 
   @Override
   public CharacterDTO startingCharacter() {
@@ -38,6 +42,8 @@ public class TownAlchemistProfile implements AlchemistInitializer.Profile, Appli
 
   @Override
   public void run(ApplicationArguments arguments) {
-    initializer.ensurePresent(this);
+    if (seedOnStartup) {
+      initializer.ensurePresent(this);
+    }
   }
 }
