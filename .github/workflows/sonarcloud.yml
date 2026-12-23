@@ -23,6 +23,8 @@ jobs:
       - uses: ./.github/actions/pre-build
         with:
           use-docker: true
+      - name: Resolve Gradle plugins
+        run: bash .github/scripts/resolve-gradle-plugins.sh
       - name: Test
         run: ./gradlew :b:test
       - name: Analyze 'backend' with SonarCloud

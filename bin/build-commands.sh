@@ -49,11 +49,14 @@ command_exists() {
 
 compare_gradle_versions() {
 
+  command_exists gradle || return 0
+  local local_gradle_version wrapper_gradle_version
+
   # Retrieve the local Gradle version
-  local_gradle_version=$(gradle --version | grep 'Gradle' | awk '{print $2}')
+  local_gradle_version=$(gradle --version | awk '/^Gradle [0-9][^[:space:]]*$/ {print $2}')
 
   # Retrieve Gradle wrapper version
-  wrapper_gradle_version=$(./gradlew --version | grep 'Gradle' | awk '{print $2}')
+  wrapper_gradle_version=$(./gradlew --version | awk '/^Gradle [0-9][^[:space:]]*$/ {print $2}')
 
   # Compare versions
   if [[ "$local_gradle_version" != "$wrapper_gradle_version" ]]; then

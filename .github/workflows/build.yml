@@ -16,6 +16,8 @@ concurrency:
   group: ${{ github.ref }}
   cancel-in-progress: true
 env:
+  # Jib otherwise prints a new progress bar for every image layer update in Actions.
+  GRADLE_OPTS: -Djib.console=plain
   USERNAME: ${{ secrets.USERNAME }}
   GITHUB_TOKEN: ${{ secrets.SEMREL_TOKEN }}
   DOCKER_USER: ${{ secrets.DOCKERHUB_USER }}
@@ -94,6 +96,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/pre-build
+      - name: Resolve Gradle plugins
+        run: bash .github/scripts/resolve-gradle-plugins.sh
       - name: Build
         run: ./dod.sh build all
       - name: Integration Test
