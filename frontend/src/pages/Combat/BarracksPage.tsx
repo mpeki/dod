@@ -1,4 +1,5 @@
-import { Box, Button, Stack, Typography } from "@mui/material";
+import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
+import { Box, Button, ImageList, ImageListItem, ImageListItemBar, Stack, Typography } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import placeholderImg from "../../img/combat.png";
@@ -18,14 +19,19 @@ export const BarracksPage = () => {
       </Button>
       <Typography>{t(isLocation ? "barracks.pending" : "barracks.description")}</Typography>
       {isLocation ? <Box component="img" src={placeholderImg} alt="" sx={{ width: "100%", maxWidth: 480 }} /> : (
-        <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" } }}>
+        <ImageList sx={{ width: "100%", gridTemplateColumns: { xs: "1fr !important", sm: "repeat(3, 1fr) !important" } }} cols={3} gap={5}>
           {locations.map((destination) => (
-            <Stack key={destination} component={Link} to={`/combat/barracks/${destination}`} sx={{ color: "inherit" }}>
-              <Box component="img" src={placeholderImg} alt="" sx={{ width: "100%", aspectRatio: "1", objectFit: "cover" }} />
-              <Typography sx={{ p: 1 }}>{t(`barracks.${destination}`)}</Typography>
-            </Stack>
+            <ImageListItem key={destination}>
+              <img src={placeholderImg} alt={t(`barracks.${destination}`)} loading="lazy" />
+              <Link to={`/combat/barracks/${destination}`}>
+                <ImageListItemBar
+                  title={t(`barracks.${destination}`)}
+                  actionIcon={<KeyboardDoubleArrowRightIcon sx={{ color: "rgba(255, 255, 255, 0.54)", m: 1 }} />}
+                />
+              </Link>
+            </ImageListItem>
           ))}
-        </Box>
+        </ImageList>
       )}
     </Stack>
   );
