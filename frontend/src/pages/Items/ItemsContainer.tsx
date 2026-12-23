@@ -91,7 +91,7 @@ export const ItemsContainer = () => {
                         {currentCharacter.state === "INIT_COMPLETE" && (
                             <RemoveCircleOutlined fontSize="small" color="error" onClick={removeItemHandler(charItem)} />
                         )}
-                        {currentCharacter.state === "READY_TO_PLAY" && (
+                        { (currentCharacter.state === "READY_TO_PLAY" || currentCharacter.state === "INCAPACITATED") && (
                             <ItemActionMenu itemName={key} itemKey={charItem.item.itemKey} label={itemName} busy={busy || charItem.quantity === 0} onSelect={request => void handleAction(request)} />
                         )}
                     </TableCell>
