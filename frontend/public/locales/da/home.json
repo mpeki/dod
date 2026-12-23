@@ -1,4 +1,9 @@
 {
+  "alchemist": {
+    "title": "Alkymisten",
+    "closed": "Butikken er lukket for tiden.",
+    "back": "Tilbage til byen"
+  },
   "title": "Velkommen til Drager & Dæmoner",
   "bodyText": {
     "part1": "Hvis du har lyst til at prøve spillet skal du først oprette en konto - tryk på låse ikonet og vælg 'Register'.",

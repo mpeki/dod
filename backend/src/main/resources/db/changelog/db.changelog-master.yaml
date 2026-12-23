@@ -9,3 +9,5 @@ databaseChangeLog:
       file: "db/changelog/04-internal-duels.yaml"
   - include:
       file: "db/changelog/05-professions.yaml"
+  - include:
+      file: "db/changelog/06-npc.yaml"

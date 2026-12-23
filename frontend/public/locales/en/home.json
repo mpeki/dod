@@ -1,4 +1,9 @@
 {
+  "alchemist": {
+    "title": "The Alchemist",
+    "closed": "The shop is closed for now.",
+    "back": "Back to town"
+  },
   "title": "Welcome to Evolved Dragons and Demons",
   "bodyText": {
     "part1": "If you want to try this game, you should create an account - press the lock icon in the top right corner and choose 'Register'.",
