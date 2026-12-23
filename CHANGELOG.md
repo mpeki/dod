@@ -1,3 +1,20 @@
+# [1.22.0-rc.9](https://github.com/mpeki/dod/compare/v1.22.0-rc.8...v1.22.0-rc.9) (2026-12-23)
+
+
+### Bug Fixes
+
+* prevent character overview crash with more than ten characters ([1f68cd4](https://github.com/mpeki/dod/commit/1f68cd4ad7c01150a4d50e9d131b2ea791722a86))
+* **security:** bump org.sonarqube from 7.2.2.6593 to 7.6.0.18749 ([3cc2e02](https://github.com/mpeki/dod/commit/3cc2e021d3f8ae56c940fc9c3dc36c0efd8e2c28))
+* **security:** bump org.springframework.boot from 4.2.0 to 4.2.1 ([eb53cb4](https://github.com/mpeki/dod/commit/eb53cb4950e57a5d773422fe1584d3d6c14a7736))
+* **security:** bump org.springframework.retry:spring-retry ([91b15f2](https://github.com/mpeki/dod/commit/91b15f2cb6c552f9f9826b2cf1b798c6822acac2))
+
+
+### Features
+
+* add Barracks navigation and locations ([#734](https://github.com/mpeki/dod/issues/734)) ([c4e6a15](https://github.com/mpeki/dod/commit/c4e6a15c5c36a8dcdb201fc95a12a03c400a3e68))
+* **DOD-737:** complete the test character and remove duplicate spring-retry catalog entry blocking CI ([d1d68fc](https://github.com/mpeki/dod/commit/d1d68fcb9469d6d74a4924481ec38b6d587d9670))
+* **DOD-737:** show current and maximum total HP after duels ([16f5e55](https://github.com/mpeki/dod/commit/16f5e55a962c98a76a53fa634bc76137d681cd8b))
+
 ## [1.21.8](https://github.com/mpeki/dod/compare/v1.21.7...v1.21.8) (2026-12-22)
 
 
