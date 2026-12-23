@@ -1,4 +1,10 @@
 {
+  "actions": {
+    "menu": "Handlinger for {{item}}",
+    "consume": "Drik/spis",
+    "drop": "Smid",
+    "give": "Giv"
+  },
   "gul.mennon": "Gul Mennon",
   "solvern.skaermhat": "Sølvern Skærmhat",
   "gold": "Guld",

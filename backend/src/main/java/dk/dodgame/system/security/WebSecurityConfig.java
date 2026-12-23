@@ -48,6 +48,7 @@ public class WebSecurityConfig {
 						.requestMatchers(requestMatcher("GET", "/api/char", "/api/char/**")).hasAnyRole(DUNGEON_MASTER, PLAYER)
 						.requestMatchers(requestMatcher("DELETE", "/api/char/**")).hasAnyRole(DUNGEON_MASTER, PLAYER)
 						.requestMatchers(requestMatcher("POST", "/api/char")).hasAnyRole(DUNGEON_MASTER, PLAYER)
+            .requestMatchers(requestMatcher("POST", "/api/char/*/items/actions")).hasAnyRole(DUNGEON_MASTER, PLAYER)
 						.requestMatchers(requestMatcher("POST", "/api/char/bulk/**")).hasAnyRole(DUNGEON_MASTER, SYSTEM)
             .requestMatchers(requestMatcher("GET", "/api/alchemist/offers")).hasAnyRole(DUNGEON_MASTER, PLAYER)
             .requestMatchers(requestMatcher("POST", "/api/alchemist/trades")).hasAnyRole(DUNGEON_MASTER, PLAYER)

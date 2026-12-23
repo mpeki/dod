@@ -1,4 +1,10 @@
 {
+  "actions": {
+    "menu": "Actions for {{item}}",
+    "consume": "Drink/eat",
+    "drop": "Drop",
+    "give": "Give"
+  },
   "gul.mennon": "Sunmend",
   "solvern.skaermhat": "Moonveil",
   "gold": "Gold",

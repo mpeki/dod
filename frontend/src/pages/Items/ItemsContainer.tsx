@@ -1,3 +1,4 @@
+import { ItemActionMenu } from "./ItemActionMenu";
 import { inventoryWeight } from "./inventoryWeight";
 import { itemTranslationKeys } from "./itemTranslation";
 import {Grid, IconButton, List, ListItem, ListItemText, Table, TableBody, TableCell, TableHead, TableRow} from "@mui/material";
@@ -61,7 +62,14 @@ export const ItemsContainer = () => {
                     <TableCell height={12}>{itemName}</TableCell>
                     <TableCell align="right">{charItem.quantity ?? 1}</TableCell>
                     <TableCell align="right">{inventoryWeight(charItem)}</TableCell>
-                    <TableCell><RemoveCircleOutlined fontSize={"small"} color={"error"} onClick={removeItemHandler(charItem)}/></TableCell>
+                    <TableCell>
+                        {currentCharacter.state === "INIT_COMPLETE" && (
+                            <RemoveCircleOutlined fontSize="small" color="error" onClick={removeItemHandler(charItem)} />
+                        )}
+                        {currentCharacter.state === "READY_TO_PLAY" && (
+                            <ItemActionMenu itemName={key} itemKey={charItem.item.itemKey} label={itemName} />
+                        )}
+                    </TableCell>
                 </TableRow>
             );
         });
