@@ -94,6 +94,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/pre-build
+      - name: Resolve Gradle plugins
+        run: bash .github/scripts/resolve-gradle-plugins.sh
       - name: Build
         run: ./dod.sh build all
       - name: Integration Test
