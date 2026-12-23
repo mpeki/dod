@@ -1,3 +1,13 @@
+# [1.22.0-rc.11](https://github.com/mpeki/dod/compare/v1.22.0-rc.10...v1.22.0-rc.11) (2026-12-23)
+
+
+### Features
+
+* **DOD-750:** implement shared Alchemist inventory and potion purchases ([350e6cf](https://github.com/mpeki/dod/commit/350e6cf4ba0e7abcb18bf43081cf3834f4e54077))
+* **DOD-750:** isolate Alchemist startup and repair backend regression tests ([3eae1fc](https://github.com/mpeki/dod/commit/3eae1fc7450e802ba1a6dd16aade949ed896cbe4))
+* **DOD-750:** scaffold the town Alchemist and shared potion trades ([9612023](https://github.com/mpeki/dod/commit/96120230fce437eacd85569de835e5f075d58389))
+* **DOD-750:** show inventory quantities and total stack weights ([6813d12](https://github.com/mpeki/dod/commit/6813d126e2229d918689a7c0c6b217f02ee105ec))
+
 # [1.22.0-rc.10](https://github.com/mpeki/dod/compare/v1.22.0-rc.9...v1.22.0-rc.10) (2026-12-23)
 
 
