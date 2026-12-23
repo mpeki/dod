@@ -84,7 +84,7 @@ export const CharacterOverview = (): React.JSX.Element => {
             </Typography>
             <Grid container sx={{ justifyContent: "center" }} style={styles.characterContainer}>
               {characters && characters.map((char: Character) => <CharacterCard key={char.id} character={char} />)}
-              {[...Array(10 - characters.length)].map((_, index) => (
+              {[...Array(Math.max(0, 10 - characterCount))].map((_, index) => (
                 <EmptyCharacterCard key={index}>
                   {(!showCreateCharacter && index === 0) && (
                     <FlashingFab onClick={showCharacterHandler} color="success" size="small"
