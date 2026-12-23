@@ -1,3 +1,10 @@
+# [1.22.0-rc.10](https://github.com/mpeki/dod/compare/v1.22.0-rc.9...v1.22.0-rc.10) (2026-12-23)
+
+
+### Bug Fixes
+
+* match Barracks cards to existing image menus ([9c138d9](https://github.com/mpeki/dod/commit/9c138d9c7855e8485c67feb7af66cedbb7e7858c))
+
 # [1.22.0-rc.9](https://github.com/mpeki/dod/compare/v1.22.0-rc.8...v1.22.0-rc.9) (2026-12-23)
 
 
