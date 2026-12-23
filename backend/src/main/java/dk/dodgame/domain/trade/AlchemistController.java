@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/alchemist")
 @RequiredArgsConstructor
-@ConditionalOnProperty(name = "dodgame.alchemist.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "dodgame.alchemist.enabled", havingValue = "true", matchIfMissing = true)
 public class AlchemistController {
   private final AlchemistService service;
 

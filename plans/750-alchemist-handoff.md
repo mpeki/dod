@@ -2,9 +2,13 @@
 
 [Issue #750 and acceptance checks](https://github.com/mpeki/dod/issues/750#issuecomment-7985662016)
 
-The skeleton keeps the shop closed. The authenticated page lives at `/city/alchemist`.
-The API defaults to disabled. Enabling `dodgame.alchemist.enabled` requires a
-`PotionTrade` bean, which the implementation phase must supply.
+The shop now has catalogue migrations, a startup profile, transactional inventory
+trading and buyer controls at `/city/alchemist`. The API is enabled by default.
+Set `dodgame.alchemist.enabled=false` to disable checkout.
+
+The original implementation order is retained below for review against the plan.
+Trade validation and transfers currently run together in `InventoryPotionTrade`.
+The catalogue bypass guard runs in the existing Drools purchase group.
 
 ## Implementation order
 
@@ -31,3 +35,9 @@ The API defaults to disabled. Enabling `dodgame.alchemist.enabled` requires a
    closed message on the City card as well as the page when opening the shop.
 
 Potion use, healing, crafting, automatic restocking and selling back remain out of scope.
+
+## Approved starting values
+
+Use a human character with profession-generated skills, 100 SP in his purse,
+5 Gul Mennon at 12 SP each and 2 Sølvern Skærmhat at 25 SP each.
+The implementation plan is in [750-alchemist-plan.md](750-alchemist-plan.md).

@@ -26,6 +26,7 @@ public class ProfessionService {
 
   public List<ProfessionDTO> list() {
     return repository.findAll(Sort.by("name")).stream()
+        .filter(profession -> !profession.getName().equals("alchemist"))
         .map(profession -> new ProfessionDTO(profession.getName(), profession.getSkills().stream()
             .map(skill -> skill.getKey().getKeyValue()).sorted().toList()))
         .toList();

@@ -17,7 +17,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 
 @Service
 @RequiredArgsConstructor
-@ConditionalOnProperty(name = "dodgame.alchemist.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "dodgame.alchemist.enabled", havingValue = "true", matchIfMissing = true)
 public class AlchemistService {
   private final CharacterRepository characters;
   private final PotionTrade trade;

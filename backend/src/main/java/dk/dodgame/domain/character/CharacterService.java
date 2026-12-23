@@ -62,6 +62,10 @@ public class CharacterService {
     if (isCharacterLimitReached(owner)) {
       throw new MaxCharactersReachedException();
     }
+    if ("alchemist".equals(newCharacter.getProfession())) {
+      throw new org.springframework.web.server.ResponseStatusException(
+          org.springframework.http.HttpStatus.BAD_REQUEST, "Reserved NPC profession");
+    }
     newCharacter = characterFactory.createCharacterDTO(newCharacter);
     DODCharacter characterEntity = characterRepository.save(characterFactory.createDODCharacter(newCharacter, owner));
     newCharacter.setId(characterEntity.getId());

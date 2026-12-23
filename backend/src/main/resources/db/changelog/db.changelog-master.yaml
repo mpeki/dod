@@ -11,3 +11,5 @@ databaseChangeLog:
       file: "db/changelog/05-professions.yaml"
   - include:
       file: "db/changelog/06-npc.yaml"
+  - include:
+      file: "db/changelog/07-alchemist.yaml"

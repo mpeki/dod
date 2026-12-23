@@ -35,7 +35,7 @@ public interface PotionTrade {
   /**
    * Validate eligibility, stock and funds against the locked characters. Transfer one
    * unit and its price in opposite directions, or throw to roll back both sides.
-   * Use a dedicated trade rule group, separate from single-character NEW_ITEM rules.
+   * Keep the two-character transaction separate from single-character NEW_ITEM rules.
    */
   void exchange(Trade trade);
 }

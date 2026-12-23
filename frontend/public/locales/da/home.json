@@ -2,7 +2,16 @@
   "alchemist": {
     "title": "Alkymisten",
     "closed": "Butikken er lukket for tiden.",
-    "back": "Tilbage til byen"
+    "back": "Tilbage til byen",
+    "buyer": "Køber",
+    "buy": "Køb én",
+    "soldOut": "Udsolgt",
+    "stock": "{{count}} på lager",
+    "success": "Købet er gennemført.",
+    "conflict": "Lageret er ændret. Tjek beholdningen og prøv igen.",
+    "funds": "Ikke nok penge.",
+    "error": "Butikken kunne ikke gennemføre din anmodning.",
+    "description": "Eliksirer fra byens alkymist"
   },
   "title": "Velkommen til Drager & Dæmoner",
   "bodyText": {

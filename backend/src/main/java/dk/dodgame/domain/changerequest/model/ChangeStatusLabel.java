@@ -2,6 +2,7 @@ package dk.dodgame.domain.changerequest.model;
 
 public enum ChangeStatusLabel {
 
+  ITEM_REQUIRES_TRADE("item.requires.trade"),
   SKILL_NOT_BOUGHT("skill.not.bought"),
   OK_ITEM_BOUGHT("ok.item.bought"),
   OK_ITEM_REMOVED("ok.item.removed"),

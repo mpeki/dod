@@ -35,7 +35,7 @@ export const CityImageMenu = () => {
     {
       img: alchemistImg,
       title: t("alchemist.title"),
-      description: t("alchemist.closed"),
+      description: t("alchemist.description"),
       loginRequired: true,
       page: "/city/alchemist"
     }
