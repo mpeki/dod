@@ -2,6 +2,7 @@
 
 - [#750 implementation plan](750-alchemist-plan.md)
 - [#750 handoff and approved starting values](750-alchemist-handoff.md)
+- [#752 using items](752-using-items.md)
 
 The Alchemist implementation includes a shared persistent NPC, finite potion stock,
 coin and item transfers in one transaction, and the shop at `/city/alchemist`.

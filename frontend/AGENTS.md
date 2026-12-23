@@ -4,19 +4,19 @@ Guidance for automated tools (CI, build bots, Dependabot/Renovate, container bui
 
 ---
 
-## 1 Overview
+## 1 Overview
 
 * **Stack** : React, TypeScript, Vite, and Jest.
 * **Purpose** : Static SPA served by NGINX inside Docker; consumed by the main platform at `/ui`.
 
-## 2 Prerequisites
+## 2 Prerequisites
 
 | Tool | Required Version                     | Notes                                                 |
 | ---- | ------------------------------------ | ----------------------------------------------------- |
 | Node | **24.24.0** | Pinned in `.node-version` and the Docker builder.            |
 | npm  | **11.x**                         | Bundled with Node 24; lockfile created with npm `ci`. |
 
-## 3 Local commands
+## 3 Local commands
 
 ```bash
 npm ci          # install from lockfile
@@ -29,7 +29,7 @@ npm run typecheck
 
 All scripts are defined under `package.json > scripts`.
 
-## 4 Docker build (multi‑stage)
+## 4 Docker build (multi‑stage)
 
 ```dockerfile
 # build
@@ -50,19 +50,19 @@ CMD ["nginx","-g","daemon off;"]
 
 Use `docker build -t frontend-ui .`.
 
-## 5 Branch & PR conventions
+## 5 Branch & PR conventions
 
-* **main** = deploy branch (auto‑built image tag `latest`).
+* **main** = deploy branch (auto‑built image tag `latest`).
 * Feature branches follow the root AGENTS.md  → PR → squash‑merge.
 * Dependabot & Renovate PRs must pass GitHub Actions before merge.
 
-## 6 CI pipeline (GitHub Actions)
+## 6 CI pipeline (GitHub Actions)
 
-1. Node setup (`actions/setup-node` using `frontend/.node-version`).
+1. Node setup (`actions/setup-node` using `frontend/.node-version`).
 2. `npm ci && npm run lint && npm run typecheck && npm test -- --ci --runInBand`.
 3. Build & push Docker image on merge to **main**.
 
-## 7 Directory structure (top‑level)
+## 7 Directory structure (top‑level)    
 
 ```
 ├── public/           # static assets root
@@ -75,7 +75,7 @@ Use `docker build -t frontend-ui .`.
 └── nginx-custom.conf
 ```
 
-## 8 Contacts / Ownership
+## 8 Contacts / Ownership
 
 | Area          | Slack / GitHub handle |
 | ------------- | --------------------- |
@@ -84,4 +84,4 @@ Use `docker build -t frontend-ui .`.
 
 ---
 
-*Document version : 2025‑07‑08*
+*Document version : 2025-07-08*

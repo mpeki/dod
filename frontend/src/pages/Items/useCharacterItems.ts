@@ -8,10 +8,10 @@ function useCharacterItems(currentCharacter: Character | undefined) {
 
   useEffect(() => {
     let itemJSON = localStorage.getItem("items");
-    if (itemJSON !== null && currentCharacter && currentCharacter.items) {
-      const items: Item[] = JSON.parse(itemJSON);
+    if (currentCharacter) {
+      const items: Item[] = JSON.parse(itemJSON ?? "[]");
       const itemsMap = new Map(items.map((item) => [item.itemKey, item]));
-      const charItems: Map<string, CharacterItem> = new Map(Object.entries(currentCharacter.items));
+      const charItems: Map<string, CharacterItem> = new Map(Object.entries(currentCharacter.items ?? {}));
 
       charItems.forEach((charItem, key) => {
         const matchingItem = itemsMap.get(charItem.item.itemKey);

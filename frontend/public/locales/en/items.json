@@ -1,4 +1,16 @@
 {
+  "actions": {
+    "refreshFailed": "Action completed. Refresh the character to see updated inventory and health.",
+    "confirmDrop": "Drop one {{item}}?",
+    "dropped": "Item dropped.",
+    "consumed": "Restored {{count}} total KP.",
+    "failed": "Action failed. Check your inventory and health.",
+
+    "menu": "Actions for {{item}}",
+    "consume": "Drink/eat",
+    "drop": "Drop",
+    "give": "Give"
+  },
   "gul.mennon": "Sunmend",
   "solvern.skaermhat": "Moonveil",
   "gold": "Gold",
