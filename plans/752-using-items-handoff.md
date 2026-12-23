@@ -1,18 +1,19 @@
-# Using items — skeleton handoff
+# Using items — implementation notes
 
-Follow [the agreed plan](752-using-items.md). The menu is visible for READY_TO_PLAY and
-its actions are disabled until ItemsContainer supplies onSelect. Creation refunds still
-use INIT_COMPLETE. The API defaults to off.
+The implementation follows [the agreed plan](752-using-items.md).
 
-1. Supply an ItemAction.Handler bean before enabling dodgame.item-actions.enabled.
-   ItemActionService already locks the owned player character, validates state and
-   stack presence, and evicts cached characters after commit. Reject coins and
-   unsupported consumption server-side. Resolve the product from the locked stack.
-2. Implement one-unit drop and consumption, equipment cleanup and capped Gul Mennon
-   healing. Reject full health before rolling. Return the inventory key, remaining
-   quantity and actual restored KP. Throw on failure so both changes roll back.
-3. Connect ItemActionMenu.onSelect to useItemActionService through ItemsContainer.
-   Confirm drops, block repeat submissions and refresh character data after success
-   or HTTP 409. Add localized feedback. Keep Give disabled and omit targeted healing.
-4. Complete the plan's acceptance tests, including concurrent use of the last unit.
-   Enable the endpoint with the finished UI. No schema migration is required.
+- ItemActionService locks the owned player character, validates READY_TO_PLAY and
+  stack presence, and evicts character caches after commit.
+- DefaultItemActionHandler drops one unit without refund or consumes Gul Mennon
+  to restore 1d6 total KP, capped at maximum. Full health is rejected before rolling.
+- Inventory and body changes share one transaction. Equipment displays derive
+  from the remaining inventory. Permanent injury percentages remain untouched.
+- ItemsContainer connects the bilingual menu to the typed service, confirms drops,
+  prevents repeat submissions and refreshes character and inventory data.
+- Give is disabled. Targeted healing and ground loot remain deferred.
+- The API is enabled by default. Set dodgame.item-actions.enabled=false to disable it.
+
+Tests cover action eligibility and ownership, selected stack identity, capped
+healing for rolls of 1 and 6, full-health rejection, drops, UI cancellation and
+confirmation, and concurrent consumption of the last dose. Concurrency is tested
+on H2. Browser and MySQL verification are separate release checks.

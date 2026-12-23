@@ -1,3 +1,5 @@
+import { isAxiosError } from "axios";
+import { ItemActionRequest, useItemActionService } from "../../services/itemAction.service";
 import { ItemActionMenu } from "./ItemActionMenu";
 import { inventoryWeight } from "./inventoryWeight";
 import { itemTranslationKeys } from "./itemTranslation";
@@ -20,6 +22,8 @@ import CharacterContext from "../Character/CharacterContext";
 export const ItemsContainer = () => {
 
     const {t} = useTranslation("items");
+    const performAction = useItemActionService();
+    const [busy, setBusy] = useState(false);
     const {doCharacterChange} = useChangeService();
     const charContext = useContext(CharacterContext);
     if (!charContext || !charContext.currentCharacter) {
@@ -30,6 +34,27 @@ export const ItemsContainer = () => {
     const {currentCharacter, fetchCharHandler} = charContext;
     const baseTraitMap: Map<string, BaseTraitValue> = currentCharacter.baseTraits ? new Map(Object.entries(currentCharacter.baseTraits)) : new Map();
     const items = useCharacterItems(currentCharacter);
+
+    const handleAction = async (request: ItemActionRequest) => {
+        if (!currentCharacter.id || busy) return;
+        const stack = currentCharacter.items?.[request.itemName];
+        if (!stack) return;
+        if (request.action === "DROP" && !window.confirm(t("actions.confirmDrop", {
+            item: t(itemTranslationKeys(stack.item)), count: 1
+        }))) return;
+        setBusy(true);
+        try {
+            const result = await performAction(currentCharacter.id, request);
+            showSuccessSnackbar(t(request.action === "DROP" ? "actions.dropped" : "actions.consumed", { count: result.restoredKp }));
+            await Promise.all([fetchCharHandler(currentCharacter.id), charContext.fetchAllCharsHandler()])
+                .catch(() => showWarningSnackbar(t("actions.refreshFailed")));
+        } catch (error) {
+            if (isAxiosError(error) && error.response?.status === 409) {
+                await fetchCharHandler(currentCharacter.id).catch(() => undefined);
+            }
+            showWarningSnackbar(t("actions.failed"));
+        } finally { setBusy(false); }
+    };
 
     const weightCarried = currentCharacter.weightCarried || 0;
     const ratioCarried = (weightCarried) / (baseTraitMap.get("STRENGTH")?.currentValue || 1);
@@ -67,7 +92,7 @@ export const ItemsContainer = () => {
                             <RemoveCircleOutlined fontSize="small" color="error" onClick={removeItemHandler(charItem)} />
                         )}
                         {currentCharacter.state === "READY_TO_PLAY" && (
-                            <ItemActionMenu itemName={key} itemKey={charItem.item.itemKey} label={itemName} />
+                            <ItemActionMenu itemName={key} itemKey={charItem.item.itemKey} label={itemName} busy={busy || charItem.quantity === 0} onSelect={request => void handleAction(request)} />
                         )}
                     </TableCell>
                 </TableRow>

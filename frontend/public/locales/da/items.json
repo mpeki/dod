@@ -1,5 +1,11 @@
 {
   "actions": {
+    "refreshFailed": "Handlingen er gennemført. Genindlæs karakteren for at se opdaterede genstande og helbred.",
+    "confirmDrop": "Smid én {{item}}?",
+    "dropped": "Genstanden er smidt.",
+    "consumed": "Gendannede {{count}} totale KP.",
+    "failed": "Handlingen mislykkedes. Tjek genstande og helbred.",
+
     "menu": "Handlinger for {{item}}",
     "consume": "Drik/spis",
     "drop": "Smid",

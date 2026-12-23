@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@ConditionalOnProperty(name = "dodgame.item-actions.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "dodgame.item-actions.enabled", havingValue = "true", matchIfMissing = true)
 public class ItemActionController {
   private final ItemActionService service;
 

@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
-@ConditionalOnProperty(name = "dodgame.item-actions.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "dodgame.item-actions.enabled", havingValue = "true", matchIfMissing = true)
 public class ItemActionService {
   private final CharacterRepository characters;
   private final ItemAction.Handler handler;
