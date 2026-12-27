@@ -1,0 +1,3 @@
+item_key,book,printed_page,table,danish_name,sale_unit,source_price,currency,price_silver,weight_bep,storage_bep,status
+small.backpack,,,,Lille rygsæk,,,,5,,2,existing seed only - verify scan
+medium.backpack,,,,Medium rygsæk,,,,10,,4,existing seed only - verify scan

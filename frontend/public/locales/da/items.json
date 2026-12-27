@@ -1,4 +1,11 @@
 {
+  "buy": {
+    "EQUIPMENT": {
+      "title": "Køb udstyr",
+      "selectPlaceholder": "Vælg udstyr",
+      "empty": "Der er intet udstyr til salg."
+    }
+  },
   "actions": {
     "refreshFailed": "Handlingen er gennemført. Genindlæs karakteren for at se opdaterede genstande og helbred.",
     "confirmDrop": "Smid én {{item}}?",

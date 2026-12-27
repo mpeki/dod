@@ -1,4 +1,11 @@
 {
+  "buy": {
+    "EQUIPMENT": {
+      "title": "Buy equipment",
+      "selectPlaceholder": "Select equipment",
+      "empty": "No equipment is available."
+    }
+  },
   "actions": {
     "refreshFailed": "Action completed. Refresh the character to see updated inventory and health.",
     "confirmDrop": "Drop one {{item}}?",
