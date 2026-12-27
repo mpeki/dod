@@ -136,7 +136,7 @@ public class PaymentHandler {
       int goldRefund = changeAmount > 10 ? (int)Math.floor(changeAmount / 10) : 0;
       changeAmount = changeAmount - (goldRefund * 10);
       int silverRefund = (int)Math.floor(changeAmount);
-      int copperRefund = changeAmount % 1 == 0 ? 0 : (int)Math.ceil((changeAmount - silverRefund) * 10);
+      int copperRefund = changeAmount % 1 == 0 ? 0 : (int)Math.round((changeAmount - silverRefund) * 10);
       payingParty.addCoins(goldRefund, Coin.GOLD_PIECE);
       payingParty.addCoins(silverRefund, Coin.SILVER_PIECE);
       payingParty.addCoins(copperRefund, Coin.COPPER_PIECE);
@@ -174,17 +174,17 @@ public class PaymentHandler {
       payment.setStatusLabel(ChangeStatusLabel.NO_ITEMS_IN_PAYMENT);
       return 0.0;
     }
-    double totalPrice = 0.0;
+    java.math.BigDecimal totalPrice = java.math.BigDecimal.ZERO;
     for (CharacterItemDTO itemBought : itemsBought) {
       if (itemBought.getCurrentPrice() != null) {
-        totalPrice += itemBought.getCurrentPrice();
+        totalPrice = totalPrice.add(java.math.BigDecimal.valueOf(itemBought.getCurrentPrice()));
       } else if (itemBought.getItem().getPrice() != null) {
-        totalPrice += itemBought.getItem().getPrice();
+        totalPrice = totalPrice.add(java.math.BigDecimal.valueOf(itemBought.getItem().getPrice()));
       } else {
         payment.setStatus(ChangeStatus.REJECTED);
         payment.setStatusLabel(ChangeStatusLabel.NO_PRICE_CALCULATED);
       }
     }
-    return totalPrice;
+    return totalPrice.doubleValue();
   }
 }

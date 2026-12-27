@@ -121,3 +121,29 @@ production build and ESLint (92 warnings, zero errors). New backend tests cover
 catalogue mapping and quantity/fractional purchases in both states. Backend tests
 could not start because services.gradle.org did not resolve, including an
 escalated retry. CI must verify migrations and Drools compilation before merge.
+
+## Magibogen catalogue expansion
+
+Changelog 11 imports 155 further sale units from printed pp. 45–47 (PDF pp.
+47–49). The original changelog 10 is unchanged so existing installations receive
+this expansion through a forward migration. The audit sheet is
+351-magibogen-expansion-review.csv and includes the printed page, both localized
+sale-unit names, silver price, BEP weight and any explicit BEP storage capacity.
+
+This covers the remaining directly weighted tools, kitchenware, containers,
+field gear and miscellaneous goods on pp. 45–46, plus riding equipment and
+transport on p. 47. Transport is purchasable inventory with the listed BEP
+capacity. Draft-animal requirements, speed and vehicle damage are not modeled.
+No capacity is inferred from litres or coin counts. All empty containers retain
+the printed empty weight. Bundled nails, screws, hooks, wedges and snares remain
+intact sale units. Rope and other measured goods display the listed length.
+
+Rows with a dash or no weight column remain omitted, including cutlery,
+clothing, drugs, food and drink, thieves' tools and gambling equipment. The
+thieves' tool bag has a weight only when filled with its whole kit, so no empty
+weight was inferred. Animal armor uses size-dependent weights and retains its
+separate armor scope. Silver flask variants and generic metal plating are not separately imported
+variants in this expansion. The explicitly priced silver-plated drinking horn
+is included. Spade and pitchfork already exist in the weapon catalogue and
+are not duplicated. Wooden plate and mug prices are printed as 1,2 silver
+(12 copper), distinct from the slash used for half-BEP weights.

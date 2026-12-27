@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: dod-351-magibogen-equipment-expansion
+      author: dod
+      comment: Magibogen printed pp. 45–47. Empty container weights and intact sale units.
+      changes:
+        - loadData:
+            file: db/data/config/item_equipment_expansion.csv
+            encoding: UTF-8
+            separator: ;
+            tableName: item
