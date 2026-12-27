@@ -1,3 +1,10 @@
+# [1.22.0-rc.14](https://github.com/mpeki/dod/compare/v1.22.0-rc.13...v1.22.0-rc.14) (2026-12-27)
+
+
+### Features
+
+* **DOD-756:** add missing rulebook weapons and localized names ([9cf1b4a](https://github.com/mpeki/dod/commit/9cf1b4ac6a1463325abe452ba0174e964c467fcd))
+
 # [1.22.0-rc.13](https://github.com/mpeki/dod/compare/v1.22.0-rc.12...v1.22.0-rc.13) (2026-12-27)
 
 
