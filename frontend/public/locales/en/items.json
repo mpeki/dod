@@ -1,8 +1,18 @@
 {
+  "large.backpack": "Large backpack (6 BEP)",
+  "torch": "Torch",
+  "oil.lamp": "Oil lamp",
+  "oil.lantern": "Lantern",
+  "lamp.oil": "Lamp oil (0.5 litre)",
+  "tent.canvas.two": "Canvas tent (2 people)",
+  "nails.small": "Small nails (100)",
+  "rope.half.inch": "Half-inch rope (20 metres)",
+  "pan.iron.small": "Small iron frying pan",
   "buy": {
     "EQUIPMENT": {
       "title": "Buy equipment",
       "selectPlaceholder": "Select equipment",
+      "failed": "Could not load equipment.",
       "empty": "No equipment is available."
     }
   },

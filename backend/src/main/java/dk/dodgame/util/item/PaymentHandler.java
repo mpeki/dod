@@ -16,6 +16,15 @@ import java.util.List;
 
 public class PaymentHandler {
 
+  public static int purchaseQuantity(Object value) {
+    try {
+      int quantity = new java.math.BigDecimal(String.valueOf(value)).intValueExact();
+      return quantity >= 1 && quantity <= 10 ? quantity : 0;
+    } catch (RuntimeException invalid) {
+      return 0;
+    }
+  }
+
   private PaymentHandler() {
   }
 
@@ -35,6 +44,12 @@ public class PaymentHandler {
 
     CharacterDTO character = payment.getPayingParty();
     List<CharacterItemDTO> charItems = new ArrayList<>();
+    if (quantity < 1 || quantity > 10) {
+      payment.setStatus(ChangeStatus.REJECTED);
+      payment.setStatusLabel(ChangeStatusLabel.PAYMENT_ERROR);
+      payment.setItemsExchanged(new ArrayList<>());
+      return payment;
+    }
     if(quantity > 0){
       for (int i = 0; i < quantity; i++) {
 
@@ -65,11 +80,18 @@ public class PaymentHandler {
       payment.setStatusLabel(ChangeStatusLabel.NO_PAYING_PARTY);
       return payment;
     }
-    if (payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE) {
+    if (payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE &&
+        payment.getPayingParty().getState() != CharacterState.READY_TO_PLAY) {
       throw new IllegalStateException(
           "Character State should be: " + CharacterState.INIT_COMPLETE + " but was: " + payingParty.getState());
     }
 
+    if (payment.getStatus() == ChangeStatus.REJECTED) return payment;
+    if (payment.getGold() < 0 || payment.getSilver() < 0 || payment.getCopper() < 0) {
+      payment.setStatus(ChangeStatus.REJECTED);
+      payment.setStatusLabel(ChangeStatusLabel.FUNDING_MISMATCH);
+      return payment;
+    }
     doFundsCheck(payment);
 
     if(payment.getStatus() != ChangeStatus.REJECTED){
@@ -96,7 +118,7 @@ public class PaymentHandler {
   private static void giveBackChange(PaymentDTO payment){
     CharacterDTO payingParty = payment.getPayingParty();
 
-    long silverPayed = getAmountPayedInSilver(payment);
+    double silverPayed = getAmountPayedInSilver(payment);
     double silverPrice = getPriceInSilver(payment);
     if ( silverPayed > silverPrice) {
       double changeAmount = silverPayed - silverPrice;
@@ -123,15 +145,15 @@ public class PaymentHandler {
     if(payment.getStatus() == ChangeStatus.REJECTED){
       return;
     }
-    long amountPayedInSilver = getAmountPayedInSilver(payment);
+    double amountPayedInSilver = getAmountPayedInSilver(payment);
     if(amountPayedInSilver < priceInSilver){
       payment.setStatus(ChangeStatus.REJECTED);
       payment.setStatusLabel(ChangeStatusLabel.INSUFFICIENT_FUNDS);
     }
   }
 
-  private static long getAmountPayedInSilver(PaymentDTO payment){
-      return (payment.getGold() * 10L) + payment.getSilver() + (payment.getCopper() / 10);
+  private static double getAmountPayedInSilver(PaymentDTO payment){
+      return (payment.getGold() * 10L) + payment.getSilver() + (payment.getCopper() / 10.0);
   }
 
   private static double getPriceInSilver(PaymentDTO payment) {

@@ -49,6 +49,8 @@ rule "Validate item change request"
     character : CharacterDTO( state == CharacterState.INIT_COMPLETE )
   then
     String itemKey = ((ItemKey) changeRequest.getChangeKey()).getKeyValue();
+    storeItem = null;
+    drools.getKieRuntime().setGlobal("storeItem", null);
     try {
       storeItem = itemService.findItemByKey(itemKey);
     } catch (ItemNotFoundException e) {
@@ -69,13 +71,14 @@ rule "Check Payment"
     character : CharacterDTO( state == CharacterState.INIT_COMPLETE )
     changeRequest : ChangeRequest( changeType == ChangeType.NEW_ITEM_INIT_COMPLETE && status == ChangeStatus.PENDING )
    then
+    drools.getKieRuntime().setGlobal("payment", null);
     if( changeRequest.getSecondaryChangeKey() != null && changeRequest.getSecondaryChangeKey().getChangeItem() != null) {
       ChangeItem changeItem = changeRequest.getSecondaryChangeKey().getChangeItem();
         if( changeItem instanceof PaymentDTO ) {
           PaymentDTO paymentItem = PaymentHandler.setPayingParty((PaymentDTO) changeItem, character);
 
           storeItem = (ItemDTO) drools.getKieRuntime().getGlobal("storeItem");
-          int numItems = Integer.parseInt(changeRequest.getModifier().toString());
+          int numItems = dk.dodgame.util.item.PaymentHandler.purchaseQuantity(changeRequest.getModifier());
           paymentItem = PaymentHandler.setPaymentItems(paymentItem, storeItem, numItems);
 
           drools.getKieRuntime().setGlobal("payment", paymentItem);

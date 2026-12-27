@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: dod-351-equipment
+      author: dod
+      comment: Magibogen printed pages 45–46. Prices are per sale unit, weights in BEP.
+      changes:
+        - update:
+            tableName: item
+            columns:
+              - column:
+                  name: weight
+                  valueNumeric: 1
+            where: "item_key IN ('small.backpack', 'medium.backpack') AND weight IS NULL"
+        - loadData:
+            file: db/data/config/item_equipment.csv
+            encoding: UTF-8
+            separator: ;
+            tableName: item

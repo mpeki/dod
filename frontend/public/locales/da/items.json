@@ -1,8 +1,18 @@
 {
+  "large.backpack": "Stor rygsæk (1 bag)",
+  "torch": "Fakkel (1 torch)",
+  "oil.lamp": "Olielampe (1 lamp)",
+  "oil.lantern": "Olielygte (1 lantern)",
+  "lamp.oil": "Lampeolie (0.5 litre)",
+  "tent.canvas.two": "Lærredstelt (2 person tent)",
+  "nails.small": "Småsøm (100 nails)",
+  "rope.half.inch": "1/2 tomme reb (20 metres)",
+  "pan.iron.small": "Lille stegepande i jern (1 pan)",
   "buy": {
     "EQUIPMENT": {
       "title": "Køb udstyr",
       "selectPlaceholder": "Vælg udstyr",
+      "failed": "Kunne ikke hente udstyr.",
       "empty": "Der er intet udstyr til salg."
     }
   },

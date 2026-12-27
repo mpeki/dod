@@ -17,3 +17,5 @@ databaseChangeLog:
       file: "db/changelog/08-weapons.yaml"
   - include:
       file: "db/changelog/09-armor.yaml"
+  - include:
+      file: "db/changelog/10-equipment.yaml"

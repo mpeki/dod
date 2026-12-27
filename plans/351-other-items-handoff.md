@@ -100,3 +100,24 @@ From the repository root run
 after adding the new tests. Exercise quantities 1, 2 and 10 plus invalid
 0 and 11, unknown keys, invalid states and potion bypass attempts. Compare
 purse, persisted count and total carried BEP before and after each request.
+
+## Implementation delivered
+
+The inventory + now opens the catalogue for INIT_COMPLETE and READY_TO_PLAY
+characters. Checkout uses the common payment pipeline in both states, validates
+quantities 1–10 and negative tender, accepts copper fractions and delivers one
+persisted item per purchased sale unit. An approval closes checkout before
+refreshing so a failed refresh does not offer a second charge. Submission is
+locked while a payment is pending.
+
+Changelog 10 adds the nine reviewed goods with known weights and backfills both
+backpacks. Bundles remain intact catalogue sale units. The review sheet's belt
+and field rations still need weight/encumbrance decisions before import. Other
+rulebook rows have not been transcribed into this release. Ammunition, drugs,
+services, mounts and vehicles retain their existing handling.
+
+Verification in this workspace passed 22 item-page tests, TypeScript, the frontend
+production build and ESLint (92 warnings, zero errors). New backend tests cover
+catalogue mapping and quantity/fractional purchases in both states. Backend tests
+could not start because services.gradle.org did not resolve, including an
+escalated retry. CI must verify migrations and Drools compilation before merge.
