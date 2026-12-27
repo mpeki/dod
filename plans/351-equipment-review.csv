@@ -1,3 +1,14 @@
 item_key,book,printed_page,table,danish_name,sale_unit,source_price,currency,price_silver,weight_bep,storage_bep,status
-small.backpack,,,,Lille rygsæk,,,,5,,2,existing seed only - verify scan
-medium.backpack,,,,Medium rygsæk,,,,10,,4,existing seed only - verify scan
+small.backpack,Magibogen,46,Feltudrustning,Lille rygsæk,1 bag,5,sm,5,1,2,existing key - backfill null weight
+medium.backpack,Magibogen,46,Feltudrustning,Mellemstor rygsæk,1 bag,10,sm,10,1,4,existing key - backfill null weight
+large.backpack,Magibogen,46,Feltudrustning,Stor rygsæk,1 bag,20,sm,20,1,6,proposed key
+torch,Magibogen,46,Feltudrustning,Fakkel,1 torch,1,sm,1,0.5,,proposed key
+oil.lamp,Magibogen,46,Feltudrustning,Olielampe,1 lamp,7,sm,7,0.5,,proposed key
+oil.lantern,Magibogen,46,Feltudrustning,Olielygte,1 lantern,40,sm,40,1,,proposed key
+lamp.oil,Magibogen,46,Feltudrustning,Lampeolie,0.5 litre,2.5,sm,2.5,0.5,,test fractional payment
+tent.canvas.two,Magibogen,46,Feltudrustning,Lærredstelt,2 person tent,125,sm,125,5,,proposed key
+nails.small,Magibogen,45,Diverse værktøj,Småsøm,100 nails,75,sm,75,0.5,,keep bundle intact
+rope.half.inch,Magibogen,45,Diverse værktøj,1/2 tomme reb,20 metres,12,sm,12,2,,keep bundle intact
+pan.iron.small,Magibogen,45,Køkkenudstyr,Lille stegepande i jern,1 pan,15,sm,15,1,,proposed key
+belt,Magibogen,46,Tøj,Bælte,1 belt,20,km,2,,,weight unspecified - review worn clothing
+field.rations,Magibogen,46,Mad og drikke,Feltproviant,1 daily ration,16,km,1.6,,,weight unspecified - review

@@ -5,10 +5,10 @@
 ## Start here
 
 The first end-to-end check should buy two small backpacks for a character in
-creation. Verify the unit and weight against the scan first. At the current
-seed price of 5 silver each, the purse should fall by 10 silver in total and
-two bags should persist after reloading. Check storage capacity separately
-from carried weight. Repeat with one newly extracted ordinary good.
+creation. Magibogen p. 46 confirms 5 silver, 1 BEP empty weight and 2 BEP
+capacity per small backpack. After reloading expect two bags, 10 silver
+spent and 2 BEP of bag weight. Account separately for the removed coins
+in total encumbrance. Repeat with two torches (2 silver, 1 BEP combined).
 
 The scaffold is based on develop at `1f6c232`. In `frontend/src/pages/Items`,
 `OtherItemsDialog.tsx` accepts a loaded catalogue and an onClose callback.
@@ -19,13 +19,31 @@ unwired. No data migration, rule change or live checkout is included.
 
 ## Source review
 
-Use the scans of Grundreglerne.pdf (“Penge og udstyr”) and Regelbogen-expert.pdf
+Start with **Expert – Magibogen v2**, file 9, 300 dpi mono. The scan has two
+front pages before printed page 1. The appendix Udrustningsoversigter is
+the primary source for this issue. The [review sheet](351-equipment-review.csv)
+contains 13 visually checked examples. Only the two seeded backpack keys
+are confirmed. Use a forward migration to fill their missing weights.
+
+| Printed | PDF page | What to extract or review |
+| --- | --- | --- |
+| 45 | 47 | Tools, kitchenware and containers. Default units are silver and BEP. Preserve bundle sizes and empty container weights. |
+| 46 | 48 | Containers continued, clothing in copper, field equipment, miscellaneous goods and provisions. The field table continues at the top of the middle column. Separate drugs with availability rules. |
+| 47 | 49 | Review portable tools and riding gear. Keep services, mounts, vehicles and mount armor out of automatic import. |
+| 48 | 50 | Review gaming equipment separately from inn prices, lodging and entertainment. |
+
+Use 10 copper per silver per dodcore_item.csv. Preserve decimal prices
+(e.g. two half-litre units of lamp oil cost 5 silver). Do not infer zero
+weight from a dash or a missing column. Ordinary worn clothing is exempt
+from carried burden on p. 45. Decide how to distinguish worn and packed
+clothes before exposing them.
+
+Cross-check the scans of Grundreglerne.pdf (“Penge og udstyr”) and Regelbogen-expert.pdf
 (look for the Udrustningsoversigten reference). The Word extracts contain
 headings and footnotes but omit table content. Verify page numbers and rows
 visually. Check any supplement tables before claiming coverage. Record one
 row per sale unit using [the review sheet](351-equipment-review.csv).
-Blank fields require review. The two starting rows describe existing database
-values only. Keep the sheet out of Liquibase.
+Blank fields require review. Keep the sheet out of Liquibase.
 
 - Match Danish names to stable item keys. Resolve conflicting editions before
   import and keep a reason for skipped rows. Keep original currency and unit
