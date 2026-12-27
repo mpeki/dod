@@ -2,11 +2,15 @@
 
 The implementation follows [the agreed plan](752-using-items.md).
 
-- ItemActionService locks the owned player character, validates READY_TO_PLAY and
+- ItemActionService locks the owned player character, checks active status and
   stack presence, and evicts character caches after commit.
 - DefaultItemActionHandler drops one unit without refund or consumes Gul Mennon
   to restore 1d6 total KP, capped at maximum. Full health is rejected before rolling.
-- Inventory and body changes share one transaction. Equipment displays derive
+- After healing, a synchronous HPChangeEvent listener applies the combat health
+  rules before commit. Recovery requires positive total, head, chest and stomach
+  KP. Recovered characters return to READY_TO_PLAY. Healthy characters already
+  IN_PLAY stay in play.
+- Inventory, body and state changes share one transaction. Equipment displays derive
   from the remaining inventory. Permanent injury percentages remain untouched.
 - ItemsContainer connects the bilingual menu to the typed service, confirms drops,
   prevents repeat submissions and refreshes character and inventory data.

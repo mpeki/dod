@@ -37,7 +37,7 @@ public class HumanoidBodyConverter {
   protected static Converter<HumanoidBody, Map<BodyPartName, BodyPartDTO>> toHumanoidDTO = context -> initBodyPartsMap(
       context.getSource());
 
-  private static EnumMap<BodyPartName, BodyPartDTO> initBodyPartsMap(HumanoidBody source) {
+  static EnumMap<BodyPartName, BodyPartDTO> initBodyPartsMap(HumanoidBody source) {
 
     return new EnumMap<>(Map.of(
         BodyPartName.TOTAL, convertBodyPartToBodyPartDTO(BodyPartName.TOTAL, source.getTotal()), BodyPartName.HEAD,

@@ -1,6 +1,7 @@
 package dk.dodgame.domain.inventory;
 
 import dk.dodgame.domain.character.CharacterRepository;
+import dk.dodgame.domain.character.HPChangeEvent;
 import dk.dodgame.domain.character.model.CharacterState;
 import dk.dodgame.domain.inventory.ItemAction.Request;
 import dk.dodgame.domain.inventory.ItemAction.Result;
@@ -34,6 +35,9 @@ public class ItemActionService {
       throw new ResponseStatusException(HttpStatus.CONFLICT, "Item no longer available");
     }
     var result = handler.apply(character, stack, request.action());
+    if (result.restoredKp() > 0) {
+      events.publishEvent(new HPChangeEvent(character));
+    }
     events.publishEvent(new InventoryChanged(id));
     return result;
   }
