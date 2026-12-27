@@ -1,3 +1,26 @@
+# [1.22.0-rc.12](https://github.com/mpeki/dod/compare/v1.22.0-rc.11...v1.22.0-rc.12) (2026-12-27)
+
+
+### Bug Fixes
+
+* **DOD-752:** check local Sonar credentials before backend tests ([39a1b60](https://github.com/mpeki/dod/commit/39a1b60cd8fffa7ac4dfa5dd6a10134d2fe0abc3))
+* **DOD-752:** order backend Sonar resolution after Asciidoctor ([a554d59](https://github.com/mpeki/dod/commit/a554d59836ea23d99218b5a516b84e765a6777da))
+
+
+### Features
+
+* **DOD-752:** allow all active chars got buy ([1aafa1f](https://github.com/mpeki/dod/commit/1aafa1fce86f80eb1786eb7c675d9e85d6676d4e))
+* **DOD-752:** also allow INCAPACITATED characters to do item actions ([9e14ebb](https://github.com/mpeki/dod/commit/9e14ebbe9b4d45aae37a3d33d1d7a699d17ea4f4))
+* **DOD-752:** compact inventory actions and remove menu button outline ([9c2754a](https://github.com/mpeki/dod/commit/9c2754ac7dd6271e6da69f92d41e3f3059ab87f8))
+* **DOD-752:** docs update ([e0436fd](https://github.com/mpeki/dod/commit/e0436fde92b0e6cce77363d4fef4d6aa6b05542e))
+* **DOD-752:** export SonarCloud analysis to a local HTML report ([750031f](https://github.com/mpeki/dod/commit/750031f93bfd2085b0f1a2ab6d94357c31159b86))
+* **DOD-752:** implement potion consumption and dropping inventory items ([a06ea94](https://github.com/mpeki/dod/commit/a06ea949e83371ff76bbe85f8546dca2e6fbd046))
+* **DOD-752:** plan inventory actions and potion healing ([19df9eb](https://github.com/mpeki/dod/commit/19df9eb70a4874afeca02dfffe65ba7048bce32d))
+* **DOD-752:** recheck character state after potion healing ([afdcdb5](https://github.com/mpeki/dod/commit/afdcdb59a92aa1ce2106c575ab47bcbcdb0e39d2))
+* **DOD-752:** restrict actions to ready characters and defer targeted healing ([580f844](https://github.com/mpeki/dod/commit/580f844d6316ba1bbed40f74cfd48c4f3e6adbe0))
+* **DOD-752:** reuse BuyItem for the Alchemist and move image left ([70ebad0](https://github.com/mpeki/dod/commit/70ebad062ee6a0680b0651d7efe52563a92e7fe3))
+* **DOD-752:** scaffold character inventory actions and item menu ([bbf609a](https://github.com/mpeki/dod/commit/bbf609a8544e1fd9d5d2144ab10324323d362836))
+
 # [1.22.0-rc.11](https://github.com/mpeki/dod/compare/v1.22.0-rc.10...v1.22.0-rc.11) (2026-12-23)
 
 
