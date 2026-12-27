@@ -1,3 +1,4 @@
+import { BuyItem } from "../Items/BuyItem";
 import { Alert, Box, Button, MenuItem, Stack, TextField, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -34,26 +35,34 @@ export const AlchemistPage = () => {
   };
   return (
     <Stack direction={{ xs: "column", md: "row" }}>
+      <Box component="img" src={alchemist} alt=""
+        sx={{ width: { xs: "100%", md: "25%" }, objectFit: "cover" }} />
       <Stack spacing={2} sx={{ flex: 1, minWidth: 0, p: 2 }}>
         <Typography variant="h5">{t("alchemist.title")}</Typography>
         <TextField select label={t("alchemist.buyer")} value={buyer} disabled={busy}
           onChange={event => setBuyer(event.target.value)}>
-          {(context?.characters ?? []).filter(c => c.state === "READY_TO_PLAY").map(c => (
+          {(context?.characters ?? []).filter(c => (c.state === "READY_TO_PLAY" || c.state === "INCAPACITATED")).map(c => (
             <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>
           ))}
         </TextField>
         {message && <Alert severity={message === "success" ? "success" : "warning"}>{t(`alchemist.${message}`)}</Alert>}
-        {offers.map(offer => <Stack key={offer.itemKey} direction="row" spacing={2} sx={{ alignItems: "center" }}>
-          <Typography sx={{ flex: 1 }}>{t(offer.itemKey, { ns: "items" })}</Typography>
-          <Typography>{offer.price} SP · {t("alchemist.stock", { count: offer.quantity })}</Typography>
-          <Button disabled={busy || !buyer || offer.quantity === 0} onClick={() => void buy(offer)}>
-            {t(offer.quantity === 0 ? "alchemist.soldOut" : "alchemist.buy")}
-          </Button>
-        </Stack>)}
+        {offers.map(offer => <Typography key={offer.itemKey}>
+          {t(offer.itemKey, { ns: "items" })} · {offer.price} SP · {t("alchemist.stock", { count: offer.quantity })}
+        </Typography>)}
+        {context?.characters.find(c => c.id === buyer) && (
+          <BuyItem key={buyer} itemType="POTION" character={context.characters.find(c => c.id === buyer)}
+            availableItems={offers.filter(offer => offer.quantity > 0).map(offer => ({
+              itemKey: offer.itemKey, id: offer.itemKey, itemType: "POTION", price: offer.price, bp: 0
+            }))}
+            busy={busy} onConfirm={() => undefined} t={() => t("alchemist.selectPotion")}
+            purchaseLabel={t("alchemist.buy")}
+            onPurchase={async item => {
+              const offer = offers.find(offer => offer.itemKey === item.itemKey);
+              if (offer) await buy(offer);
+            }} />
+        )}
         <Button component={Link} to="/city" sx={{ alignSelf: "flex-start" }}>{t("alchemist.back")}</Button>
       </Stack>
-      <Box component="img" src={alchemist} alt=""
-        sx={{ width: { xs: "100%", md: "25%" }, objectFit: "cover" }} />
     </Stack>
   );
 };

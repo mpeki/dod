@@ -1,15 +1,16 @@
 package dk.dodgame.util.character;
 
 import java.util.List;
+import java.util.Map;
 
 import lombok.extern.slf4j.Slf4j;
 
-import dk.dodgame.data.BaseTraitDTO;
 import dk.dodgame.data.BodyPartDTO;
 import dk.dodgame.data.CharacterDTO;
 import dk.dodgame.domain.character.model.BaseTraitName;
 import dk.dodgame.domain.character.model.CharacterState;
 import dk.dodgame.domain.character.model.body.BodyPartName;
+import dk.dodgame.domain.character.model.body.HumanoidBody;
 
 @Slf4j
 public class CharacterUtil {
@@ -35,14 +36,22 @@ public class CharacterUtil {
 
 	public static CharacterState determineCharacterState(CharacterDTO character){
 
-		BaseTraitDTO constitution = character.getBaseTraits().get(BaseTraitName.CONSTITUTION);
-		BodyPartDTO totalHp = character.getBodyParts().get(BodyPartName.TOTAL);
-		BodyPartDTO head = character.getBodyParts().get(BodyPartName.HEAD);
-		BodyPartDTO chest = character.getBodyParts().get(BodyPartName.CHEST);
-		BodyPartDTO stomach = character.getBodyParts().get(BodyPartName.STOMACH);
+		return determineCharacterState(character.getBaseTraits().get(BaseTraitName.CONSTITUTION).getCurrentValue(),
+				character.getBodyParts());
+	}
+
+	public static CharacterState determineCharacterState(int constitution, HumanoidBody body) {
+		return determineCharacterState(constitution, HumanoidBodyConverter.initBodyPartsMap(body));
+	}
+
+	private static CharacterState determineCharacterState(int constitution, Map<BodyPartName, BodyPartDTO> parts) {
+		BodyPartDTO totalHp = parts.get(BodyPartName.TOTAL);
+		BodyPartDTO head = parts.get(BodyPartName.HEAD);
+		BodyPartDTO chest = parts.get(BodyPartName.CHEST);
+		BodyPartDTO stomach = parts.get(BodyPartName.STOMACH);
 
 		// Check if the character is dead
-		if (totalHp.getCurrentHP() < - (constitution.getCurrentValue()) ||
+		if (totalHp.getCurrentHP() < -constitution ||
 				(head.getCurrentHP() < - (head.getMaxHP())) ||
 				chest.getCurrentHP() < - (chest.getMaxHP()) ||
 				stomach.getCurrentHP() < - (stomach.getMaxHP())) {

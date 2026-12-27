@@ -1,5 +1,6 @@
 {
   "alchemist": {
+    "selectPotion": "Vælg en eliksir",
     "title": "Alkymisten",
     "closed": "Butikken er lukket for tiden.",
     "back": "Tilbage til byen",

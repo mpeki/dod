@@ -41,6 +41,29 @@ Stop any running development stack that uses the same host ports before starting
 Reports are under `backend/build/reports/tests/test/` and
 `selenium-tests/build/reports/tests/test/`.
 
+## Local SonarCloud report
+
+Run `./gradlew sonarReport` to download the latest main-branch results without
+building or submitting code. Open **`build/reports/sonar/index.html`** in a browser.
+The HTML works offline and includes the quality gate, coverage, duplication,
+issue counts and up to 10,000 open issues with rules and source locations.
+
+- Export a pull request with `./gradlew sonarReport -Dsonar.pullrequest.key=753`.
+- Export an analyzed branch with `./gradlew sonarReport -Dsonar.branch.name=develop`.
+- For a fresh analysis, run `./gradlew sonarLocalReport -Dsonar.branch.name=develop`
+  from the matching branch. This runs backend tests and JaCoCo, submits the
+  checkout to SonarCloud and waits for processing before exporting. Use a branch
+  supported by your SonarCloud plan. Omitting the branch can update main.
+
+Both tasks use Python 3 (standard library) and require access to sonarcloud.io.
+No local SonarQube installation is required. GitHub Actions supplies its own
+secret. For a fresh scan, use a [SonarCloud token](https://sonarcloud.io/account/security)
+with **Execute Analysis** on `mpeki_dod` in organization `mpeki`. Exporting private
+results requires **Browse** access. Set `SONAR_TOKEN` in the shell or IDE running
+Gradle, or set `systemProp.sonar.token` in your personal `~/.gradle/gradle.properties`.
+Keep tokens out of the repository. If SonarCloud rejects a configured token,
+check its expiry, project permissions and organization key.
+
 ## IntelliJ
 When running tests via IntelliJ remember that the `test` profile should be active, this is achieved by setting the 
 environment variable: `SPRING_PROFILES_ACTIVE=test`  
