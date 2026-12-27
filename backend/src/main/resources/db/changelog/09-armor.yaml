@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: dod-758-add-missing-armor
+      author: dod
+      comment: >
+        Rustningstabel is the primary source for these hit-location armor rows.
+        For fixed weights, store the table's price per BEP multiplied by weight.
+        For size-dependent weights, store the price per BEP for checkout to scale.
+      changes:
+        - loadData:
+            file: db/data/config/item_armor_expansion.csv
+            encoding: UTF-8
+            separator: ;
+            tableName: item
