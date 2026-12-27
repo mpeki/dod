@@ -122,7 +122,7 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
           width: "100%"
         }}>
           <ItemSelector label={t(`buy.${itemType}.selectPlaceholder`)} items={FiltersComponent ? filteredItems : items} charSize={charSize} onChange={handleItemChange}
-                        itemType={itemType} showWeight={!onPurchase} value={itemSelected?.itemKey ?? ""} />
+                        showWeight={!onPurchase} value={itemSelected?.itemKey ?? ""} />
           {itemSelected && !onPurchase && (
             <TextField
               value={quantity}
