@@ -23,7 +23,7 @@ class EquipmentPaymentTest {
         .itemType(ItemType.EQUIPMENT).weight(0.5).price(2.5).build();
     var payment = PaymentDTO.builder().payingParty(buyer).silver(5).build();
     PaymentHandler.setPaymentItems(payment, oil, 2);
-    PaymentHandler.handleCharacterCreationPayment(payment);
+    PaymentHandler.handlePurchasePayment(payment);
     assertThat(payment.getStatus()).isEqualTo(ChangeStatus.APPROVED);
     assertThat(buyer.getAmountOf(Coin.SILVER_PIECE)).isEqualTo(5);
     assertThat(buyer.getItems().values().stream().filter(i -> i.getItem().getItemType() == ItemType.EQUIPMENT))
@@ -39,12 +39,12 @@ class EquipmentPaymentTest {
         .itemType(ItemType.EQUIPMENT).weight(0.5).price(2.5).build();
     var invalid = PaymentDTO.builder().payingParty(buyer).copper(25).build();
     PaymentHandler.setPaymentItems(invalid, oil, 11);
-    PaymentHandler.handleCharacterCreationPayment(invalid);
+    PaymentHandler.handlePurchasePayment(invalid);
     assertThat(invalid.getStatus()).isEqualTo(ChangeStatus.REJECTED);
     assertThat(buyer.getAmountOf(Coin.COPPER_PIECE)).isEqualTo(25);
     var payment = PaymentDTO.builder().payingParty(buyer).copper(25).build();
     PaymentHandler.setPaymentItems(payment, oil, 1);
-    PaymentHandler.handleCharacterCreationPayment(payment);
+    PaymentHandler.handlePurchasePayment(payment);
     assertThat(payment.getStatus()).isEqualTo(ChangeStatus.APPROVED);
     assertThat(buyer.getAmountOf(Coin.COPPER_PIECE)).isZero();
   }

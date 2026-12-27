@@ -100,7 +100,7 @@ rule "In-play Add Item"
     payment = (PaymentDTO) drools.getKieRuntime().getGlobal("payment");
     if( payment != null ){
       try {
-        payment = PaymentHandler.handleCharacterCreationPayment(payment);
+        payment = PaymentHandler.handlePurchasePayment(payment);
         if(payment.getStatus() == ChangeStatus.APPROVED){
           changeRequest.setStatus(ChangeStatus.APPROVED);
           changeRequest.setStatusLabel(ChangeStatusLabel.OK_ITEM_BOUGHT);

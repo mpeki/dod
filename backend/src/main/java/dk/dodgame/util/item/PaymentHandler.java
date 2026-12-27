@@ -69,7 +69,18 @@ public class PaymentHandler {
     return payment;
   }
 
+  /** Preserves the creation-only entry point used by character initialization. */
   public static PaymentDTO handleCharacterCreationPayment(PaymentDTO payment) {
+    if (payment != null && payment.getPayingParty() != null &&
+        payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE) {
+      throw new IllegalStateException("Character State should be: " + CharacterState.INIT_COMPLETE
+          + " but was: " + payment.getPayingParty().getState());
+    }
+    return handlePurchasePayment(payment);
+  }
+
+  /** Shared catalogue payment for creation and ready-to-play purchases. */
+  public static PaymentDTO handlePurchasePayment(PaymentDTO payment) {
 
     if (payment == null) {
       throw new PaymentException("Payment is null!");
