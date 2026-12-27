@@ -15,3 +15,5 @@ databaseChangeLog:
       file: "db/changelog/07-alchemist.yaml"
   - include:
       file: "db/changelog/08-weapons.yaml"
+  - include:
+      file: "db/changelog/09-armor.yaml"
