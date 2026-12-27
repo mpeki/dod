@@ -129,6 +129,11 @@ asciidoctor {
     dependsOn test
 }
 
+// Asciidoctor writes static docs under the classes directory read by Sonar.
+tasks.matching { it.name == 'sonarResolver' }.configureEach {
+    mustRunAfter tasks.named('asciidoctor')
+}
+
 jar {
     dependsOn asciidoctor
 }
