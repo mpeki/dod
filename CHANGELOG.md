@@ -1,3 +1,10 @@
+# [1.22.0-rc.15](https://github.com/mpeki/dod/compare/v1.22.0-rc.14...v1.22.0-rc.15) (2026-12-27)
+
+
+### Features
+
+* **DOD-758:** add missing armor and localized names ([29e5c81](https://github.com/mpeki/dod/commit/29e5c8133825017deef62917fa85e4eadea3379e))
+
 # [1.22.0-rc.14](https://github.com/mpeki/dod/compare/v1.22.0-rc.13...v1.22.0-rc.14) (2026-12-27)
 
 
