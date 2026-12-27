@@ -1,3 +1,10 @@
+# [1.22.0-rc.13](https://github.com/mpeki/dod/compare/v1.22.0-rc.12...v1.22.0-rc.13) (2026-12-27)
+
+
+### Bug Fixes
+
+* **DOD-752:** order backend Sonar resolution after Asciidoctor ([e3e940f](https://github.com/mpeki/dod/commit/e3e940fbc14bf80c7517e323f5af89760d33db99))
+
 # [1.22.0-rc.12](https://github.com/mpeki/dod/compare/v1.22.0-rc.11...v1.22.0-rc.12) (2026-12-27)
 
 
