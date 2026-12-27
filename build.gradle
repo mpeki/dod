@@ -49,6 +49,7 @@ gitProperties {
 generateGitProperties.outputs.upToDateWhen { false }
 
 def sonarProjectKey = "mpeki_dod"
+def sonarToken = providers.systemProperty("sonar.token").orElse(providers.environmentVariable("SONAR_TOKEN"))
 
 sonarqube {
 	properties {
@@ -56,18 +57,35 @@ sonarqube {
 		property "sonar.projectKey", sonarProjectKey
 		property "sonar.organization", "mpeki"
 		property "sonar.host.url", "https://sonarcloud.io"
-		property "sonar.token", System.getenv('SONAR_TOKEN') // This should be an environment variable
+		property "sonar.token", sonarToken.orNull
 	}
 }
 
 def sonarReportFile = layout.buildDirectory.file("reports/sonar/index.html")
+def checkSonarToken = tasks.register("checkSonarToken") {
+	doLast {
+		if (!sonarToken.orNull?.trim()) {
+			throw new GradleException("Fresh analysis requires SONAR_TOKEN with Execute Analysis on mpeki_dod " +
+					"(organization mpeki). To download existing results instead, run ./gradlew sonarReport.")
+		}
+	}
+}
+
+// Fail before running tests for a fresh scan. Ordinary tests and exports need no scan token.
+project(":backend").tasks.named("test") {
+	mustRunAfter checkSonarToken
+}
+
 def registerSonarReport = { String taskName, boolean scan ->
 	tasks.register(taskName, Exec) {
 		group = "verification"
 		description = scan ? "Run SonarCloud analysis and export a local HTML report" :
 				"Export the latest SonarCloud analysis to a local HTML report"
 		if (scan) {
-			dependsOn ":backend:jacocoTestReport", "sonar"
+			dependsOn checkSonarToken, ":backend:jacocoTestReport", "sonar"
+		}
+		if (sonarToken.isPresent()) {
+			environment "SONAR_TOKEN", sonarToken.get()
 		}
 		commandLine "python3", "gradle/sonar_report.py", sonarProjectKey, sonarReportFile.get().asFile
 		if (scan) {
@@ -83,7 +101,7 @@ def registerSonarReport = { String taskName, boolean scan ->
 }
 
 tasks.named("sonar") {
-	mustRunAfter ":backend:jacocoTestReport"
+	mustRunAfter checkSonarToken, ":backend:jacocoTestReport"
 }
 registerSonarReport("sonarReport", false)
 registerSonarReport("sonarLocalReport", true)

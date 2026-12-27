@@ -56,8 +56,13 @@ issue counts and up to 10,000 open issues with rules and source locations.
   supported by your SonarCloud plan. Omitting the branch can update main.
 
 Both tasks use Python 3 (standard library) and require access to sonarcloud.io.
-Set `SONAR_TOKEN` in your environment for a fresh scan or private project access.
-No local SonarQube installation is required.
+No local SonarQube installation is required. GitHub Actions supplies its own
+secret. For a fresh scan, use a [SonarCloud token](https://sonarcloud.io/account/security)
+with **Execute Analysis** on `mpeki_dod` in organization `mpeki`. Exporting private
+results requires **Browse** access. Set `SONAR_TOKEN` in the shell or IDE running
+Gradle, or set `systemProp.sonar.token` in your personal `~/.gradle/gradle.properties`.
+Keep tokens out of the repository. If SonarCloud rejects a configured token,
+check its expiry, project permissions and organization key.
 
 ## IntelliJ
 When running tests via IntelliJ remember that the `test` profile should be active, this is achieved by setting the 
