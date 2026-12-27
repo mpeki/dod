@@ -1,7 +1,7 @@
 import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
 import { useItemService } from "../../services/item.service";
 import { Item } from "../../types/item";
-import { Box, TextField } from "@mui/material";
+import { Box, Button, TextField } from "@mui/material";
 import { Payment } from "./Payment";
 import { Change, createChange } from "../../types/change";
 import { useChangeService } from "../../services/change.service";
@@ -9,7 +9,7 @@ import { ItemSelector } from "./ItemSelector";
 import { showWarningSnackbar } from "../../utils/DODSnackbars";
 import CharacterContext from "../Character/CharacterContext";
 import { useTranslation } from "react-i18next";
-import { BaseTraitValue } from "../../types/character";
+import { BaseTraitValue, Character } from "../../types/character";
 import { SecondaryChangeKey } from "../../types/secondary-change-key";
 import { PaymentItem } from "../../types/item"
 import { getPriceForSize } from "../../utils/BuyItemHelper";
@@ -18,21 +18,28 @@ import {ArmorFilters, FilterIProps} from "./ArmorFilters";
 
 interface IProps {
   itemType: string;
+  character?: Character;
+  availableItems?: Item[];
+  onPurchase?: (item: Item) => Promise<void>;
+  busy?: boolean;
+  purchaseLabel?: string;
+
   charSize?: BaseTraitValue;
   onConfirm: any;
   filtersComponent?: React.ComponentType<FilterIProps>;
   t: (key: string) => string;
 }
 
-export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: FiltersComponent, t }: IProps) => {
+export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: FiltersComponent, t, character, availableItems, onPurchase, busy, purchaseLabel }: IProps) => {
 
 
   const charContext = useContext(CharacterContext);
-  if (!charContext || !charContext.currentCharacter) {
+  if (!character && !charContext?.currentCharacter) {
     throw new Error("SkillContainer must be rendered within an ActivateCharContext.Provider");
   }
 
-  const { currentCharacter, fetchCharHandler } = charContext;
+  const currentCharacter = character ?? charContext!.currentCharacter!;
+  const fetchCharHandler = charContext?.fetchCharHandler;
 
   const orgGold = currentCharacter?.items?.gold ? currentCharacter.items.gold.quantity : 0;
   const orgSilver = currentCharacter?.items?.silver ? currentCharacter.items.silver.quantity : 0;
@@ -48,12 +55,13 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
   const [quantity, setQuantity] = useState(1);
 
   const fetchItemsHandler = useCallback(async () => {
+    if (availableItems) { setItems(availableItems); return; }
     await getItemsByType(itemType)
     .then((items) => {
       setItems(items);
     })
     .catch((e) => showWarningSnackbar((e as Error).message));
-  }, [getItemsByType]);
+  }, [getItemsByType, itemType, availableItems]);
 
   const doPaymentRequest = useCallback(async (paymentItem: PaymentItem, numItems: number) => {
     if (!itemSelected || currentCharacter.id == null) {
@@ -75,7 +83,7 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
         return;
       }
 
-      await fetchCharHandler(currentCharacter.id);
+      await fetchCharHandler?.(currentCharacter.id);
       onConfirm();
     } catch (e) {
       showWarningSnackbar((e as Error).message);
@@ -86,6 +94,10 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
     fetchItemsHandler().then();
   }, [fetchItemsHandler]);
 
+
+  useEffect(() => {
+    setItemSelected(selected => selected ? items.find(item => item.itemKey === selected.itemKey) : undefined);
+  }, [items]);
 
   const handleItemChange = (items: Item[], newInputValue: string) => {
     setItemSelected(items.find(item => item.itemKey === newInputValue));
@@ -100,7 +112,7 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
   };
 
   return (
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
+      <Box component="fieldset" disabled={busy} sx={{ border: 0, m: 0, p: 0, minWidth: 0, display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
         {FiltersComponent && <FiltersComponent items={items} setFilteredItems={setFilteredItems} t={t} />}
         <Box sx={{
           display: "grid",
@@ -109,9 +121,9 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
           gap: 2,
           width: "100%"
         }}>
-          <ItemSelector label={t(`buy.${itemType}.selectPlaceholder`)} items={filteredItems} charSize={charSize} onChange={handleItemChange}
-                        itemType={itemType} />
-          {itemSelected && (
+          <ItemSelector label={t(`buy.${itemType}.selectPlaceholder`)} items={FiltersComponent ? filteredItems : items} charSize={charSize} onChange={handleItemChange}
+                        itemType={itemType} showWeight={!onPurchase} value={itemSelected?.itemKey ?? ""} />
+          {itemSelected && !onPurchase && (
             <TextField
               value={quantity}
               type="number"
@@ -121,7 +133,11 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
             />
           )}
         </Box>
-        {itemSelected && (
+        {onPurchase && itemSelected && (
+          <Button disabled={busy || !items.some(item => item.itemKey === itemSelected.itemKey)}
+            onClick={() => void onPurchase(itemSelected)}>{purchaseLabel ?? tItems("form.buy.button")}</Button>
+        )}
+        {itemSelected && !onPurchase && (
           <Payment handleClose={onConfirm} paymentHandler={doPaymentRequest}
                    itemName={itemSelected.itemKey}
                    goldOwned={orgGold} silverOwned={orgSilver} copperOwned={orgCopper}

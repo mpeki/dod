@@ -14,6 +14,8 @@ interface IProps {
     input: string
   ) => void;
   label: string;
+  value?: string;
+  showWeight?: boolean;
 }
 
 export const ItemSelector = ({
@@ -21,11 +23,13 @@ export const ItemSelector = ({
                                itemType,
                                onChange,
                                label,
+                               value,
+                               showWeight = true,
                                charSize = { currentValue: 0, startValue: 0, groupValue: 0 }
                              }: IProps) => {
   const { t } = useTranslation(["items", "char"]);
   const [selectedValue, setSelectedValue] = useState("");
-    console.log("items: ", items);
+
   const itemOptions = items
   .map((item, index) => ({
     id: item.id,
@@ -41,7 +45,7 @@ export const ItemSelector = ({
     bepStorage: item.bepStorage,
     bp: item.bp,
     handGrip: item.handGrip,
-    label: t(itemType ? `items:${itemType.toLowerCase()}.${item.itemKey}` : `items:${item.itemKey}`)
+    label: t(itemType ? [`items:${itemType.toLowerCase()}.${item.itemKey}`, `items:${item.itemKey}`] : `items:${item.itemKey}`)
   }));
   return (
     <FormControl fullWidth variant="standard" sx={{ minWidth: 300 }}>
@@ -49,7 +53,7 @@ export const ItemSelector = ({
       <Select
         labelId="select-label"
         id="select"
-        value={selectedValue}
+        value={value ?? selectedValue}
         onChange={(event) => {
           const newValue = event.target.value;
           onChange(items, newValue);
@@ -60,8 +64,7 @@ export const ItemSelector = ({
         {items.length > 0 ? (itemOptions.map((itemOption) => (
           <MenuItem key={itemOption.id} value={itemOption.name}>
             <Box component="span" sx={{ "& > img": { mr: 2, flexShrink: 0 } }}>
-              {itemOption.label} (🪙: { getPriceForSize(itemOption, charSize)} sp,
-              ⚖️: {itemOption.weight ? itemOption.weight : (itemOption.weightReference ? getWeightForSize(charSize, itemOption.weightReference) || "?" : "?" )} bep)
+              {itemOption.label} (🪙: { getPriceForSize(itemOption, charSize)} sp{showWeight && <>, ⚖️: {itemOption.weight ? itemOption.weight : (itemOption.weightReference ? getWeightForSize(charSize, itemOption.weightReference) || "?" : "?" )} bep</>})
             </Box>
           </MenuItem>
         ))

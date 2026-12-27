@@ -1,5 +1,6 @@
 {
   "alchemist": {
+    "selectPotion": "Select a potion",
     "title": "The Alchemist",
     "closed": "The shop is closed for now.",
     "back": "Back to town",
