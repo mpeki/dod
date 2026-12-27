@@ -12,6 +12,8 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class InventoryPotionTrade implements PotionTrade {
   private final ItemService items;
+  private final List<CharacterState> canBuy = List.of(CharacterState.READY_TO_PLAY, CharacterState.INCAPACITATED);
+  private final List<CharacterState> canSell = List.of(CharacterState.READY_TO_PLAY);
 
   @Override
   public List<Offer> offers(DODCharacter seller) {
@@ -23,7 +25,7 @@ public class InventoryPotionTrade implements PotionTrade {
   public void exchange(Trade trade) {
     var buyer = trade.buyer();
     var seller = trade.seller();
-    if (buyer.getState() != CharacterState.READY_TO_PLAY || seller.getState() != CharacterState.READY_TO_PLAY) {
+    if (!CharacterState.isActive(buyer.getState())) {
       throw new ResponseStatusException(HttpStatus.CONFLICT, "Character is not ready to trade");
     }
     String key = trade.product().key();

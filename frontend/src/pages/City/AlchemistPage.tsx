@@ -38,7 +38,7 @@ export const AlchemistPage = () => {
         <Typography variant="h5">{t("alchemist.title")}</Typography>
         <TextField select label={t("alchemist.buyer")} value={buyer} disabled={busy}
           onChange={event => setBuyer(event.target.value)}>
-          {(context?.characters ?? []).filter(c => c.state === "READY_TO_PLAY").map(c => (
+          {(context?.characters ?? []).filter(c => (c.state === "READY_TO_PLAY" || c.state === "INCAPACITATED")).map(c => (
             <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>
           ))}
         </TextField>

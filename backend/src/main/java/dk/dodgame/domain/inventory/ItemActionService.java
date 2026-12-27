@@ -26,7 +26,7 @@ public class ItemActionService {
   public Result execute(String owner, String id, Request request) {
     var character = characters.findLockedByIdAndOwnerAndNpcFalse(id, owner)
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-    if (character.getState() != CharacterState.READY_TO_PLAY) {
+    if (!CharacterState.isActive(character.getState())) {
       throw new ResponseStatusException(HttpStatus.CONFLICT, "Character is not ready");
     }
     var stack = character.getItems().get(request.itemName());
