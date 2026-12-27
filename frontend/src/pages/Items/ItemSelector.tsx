@@ -1,3 +1,4 @@
+import { itemTranslationKeys } from "./itemTranslation";
 import { Box, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Item } from "../../types/item";
 import { useState } from "react";
@@ -7,7 +8,6 @@ import { BaseTraitValue } from "../../types/character";
 
 interface IProps {
   items: Item[];
-  itemType?: string;
   charSize?: BaseTraitValue;
   onChange: (
     items: Item[],
@@ -20,7 +20,6 @@ interface IProps {
 
 export const ItemSelector = ({
                                items,
-                               itemType,
                                onChange,
                                label,
                                value,
@@ -31,7 +30,7 @@ export const ItemSelector = ({
   const [selectedValue, setSelectedValue] = useState("");
 
   const itemOptions = items
-  .map((item, index) => ({
+  .map((item) => ({
     id: item.id,
     name: item.itemKey,
     itemKey: item.itemKey,
@@ -45,7 +44,7 @@ export const ItemSelector = ({
     bepStorage: item.bepStorage,
     bp: item.bp,
     handGrip: item.handGrip,
-    label: t(itemType ? [`items:${itemType.toLowerCase()}.${item.itemKey}`, `items:${item.itemKey}`] : `items:${item.itemKey}`)
+    label: t(itemTranslationKeys(item))
   }));
   return (
     <FormControl fullWidth variant="standard" sx={{ minWidth: 300 }}>
@@ -62,7 +61,7 @@ export const ItemSelector = ({
         displayEmpty
       >
         {items.length > 0 ? (itemOptions.map((itemOption) => (
-          <MenuItem key={itemOption.id} value={itemOption.name}>
+          <MenuItem key={itemOption.id ?? itemOption.itemKey} value={itemOption.name}>
             <Box component="span" sx={{ "& > img": { mr: 2, flexShrink: 0 } }}>
               {itemOption.label} (🪙: { getPriceForSize(itemOption, charSize)} sp{showWeight && <>, ⚖️: {itemOption.weight ? itemOption.weight : (itemOption.weightReference ? getWeightForSize(charSize, itemOption.weightReference) || "?" : "?" )} bep</>})
             </Box>

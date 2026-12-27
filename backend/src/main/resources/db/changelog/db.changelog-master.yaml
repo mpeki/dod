@@ -13,3 +13,5 @@ databaseChangeLog:
       file: "db/changelog/06-npc.yaml"
   - include:
       file: "db/changelog/07-alchemist.yaml"
+  - include:
+      file: "db/changelog/08-weapons.yaml"

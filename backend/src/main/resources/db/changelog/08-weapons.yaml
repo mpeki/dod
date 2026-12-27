@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: dod-756-add-missing-weapons
+      author: dod
+      comment: >
+        Regelbogen-expert pp. 58–59 takes precedence over Grundreglerne p. 36.
+        For the basic-only flails, thrusting lance and timber axe, use the lengths
+        of the corresponding Expert flails, lance and two-handed axe.
+        Null damage denotes special rules (blowpipe, bola and lasso).
+        The lasso has a fixed range of seven squares and no scaling trait.
+      changes:
+        - loadData:
+            file: db/data/config/item_weapons.csv
+            encoding: UTF-8
+            separator: ;
+            tableName: item
