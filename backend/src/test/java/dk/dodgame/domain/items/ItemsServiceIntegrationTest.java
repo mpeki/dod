@@ -29,6 +29,7 @@ class ItemsServiceIntegrationTest {
   @Test
   void find_all_items(){
     int potionCount = 0;
+    int equipmentCount = 0;
     int armorCount, coinCount, meleeWeaponCount, containerCount, projectileCount, throwingWeaponCount, projectileWeaponCount, defaultCount = 0;
     armorCount = coinCount = meleeWeaponCount = containerCount = projectileCount = throwingWeaponCount = projectileWeaponCount = defaultCount;
     List<ItemDTO> meleeWeapons = cut.findAll();
@@ -43,6 +44,7 @@ class ItemsServiceIntegrationTest {
         case PROJECTILE_WEAPON -> projectileWeaponCount++;
         case ARMOR -> armorCount++;
         case POTION -> potionCount++;
+        case EQUIPMENT -> equipmentCount++;
         default -> defaultCount++;
       }
     }
@@ -53,6 +55,7 @@ class ItemsServiceIntegrationTest {
     assertTrue(throwingWeaponCount > 1);
     assertTrue(projectileWeaponCount > 1);
     assertEquals(2, potionCount);
+    assertTrue(equipmentCount >= 8);
     assertEquals(0, defaultCount);
   }
 

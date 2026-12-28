@@ -1,5 +1,6 @@
 # Feature plans
 
+- [#351 buying other items](351-other-items-handoff.md)
 - [#750 implementation plan](750-alchemist-plan.md)
 - [#750 handoff and approved starting values](750-alchemist-handoff.md)
 - [#752 using items](752-using-items.md)

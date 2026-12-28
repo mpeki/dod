@@ -16,6 +16,15 @@ import java.util.List;
 
 public class PaymentHandler {
 
+  public static int purchaseQuantity(Object value) {
+    try {
+      int quantity = new java.math.BigDecimal(String.valueOf(value)).intValueExact();
+      return quantity >= 1 && quantity <= 10 ? quantity : 0;
+    } catch (RuntimeException invalid) {
+      return 0;
+    }
+  }
+
   private PaymentHandler() {
   }
 
@@ -35,6 +44,12 @@ public class PaymentHandler {
 
     CharacterDTO character = payment.getPayingParty();
     List<CharacterItemDTO> charItems = new ArrayList<>();
+    if (quantity < 1 || quantity > 10) {
+      payment.setStatus(ChangeStatus.REJECTED);
+      payment.setStatusLabel(ChangeStatusLabel.PAYMENT_ERROR);
+      payment.setItemsExchanged(new ArrayList<>());
+      return payment;
+    }
     if(quantity > 0){
       for (int i = 0; i < quantity; i++) {
 
@@ -54,7 +69,18 @@ public class PaymentHandler {
     return payment;
   }
 
+  /** Preserves the creation-only entry point used by character initialization. */
   public static PaymentDTO handleCharacterCreationPayment(PaymentDTO payment) {
+    if (payment != null && payment.getPayingParty() != null &&
+        payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE) {
+      throw new IllegalStateException("Character State should be: " + CharacterState.INIT_COMPLETE
+          + " but was: " + payment.getPayingParty().getState());
+    }
+    return handlePurchasePayment(payment);
+  }
+
+  /** Shared catalogue payment for creation and ready-to-play purchases. */
+  public static PaymentDTO handlePurchasePayment(PaymentDTO payment) {
 
     if (payment == null) {
       throw new PaymentException("Payment is null!");
@@ -65,11 +91,18 @@ public class PaymentHandler {
       payment.setStatusLabel(ChangeStatusLabel.NO_PAYING_PARTY);
       return payment;
     }
-    if (payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE) {
+    if (payment.getPayingParty().getState() != CharacterState.INIT_COMPLETE &&
+        payment.getPayingParty().getState() != CharacterState.READY_TO_PLAY) {
       throw new IllegalStateException(
           "Character State should be: " + CharacterState.INIT_COMPLETE + " but was: " + payingParty.getState());
     }
 
+    if (payment.getStatus() == ChangeStatus.REJECTED) return payment;
+    if (payment.getGold() < 0 || payment.getSilver() < 0 || payment.getCopper() < 0) {
+      payment.setStatus(ChangeStatus.REJECTED);
+      payment.setStatusLabel(ChangeStatusLabel.FUNDING_MISMATCH);
+      return payment;
+    }
     doFundsCheck(payment);
 
     if(payment.getStatus() != ChangeStatus.REJECTED){
@@ -96,14 +129,14 @@ public class PaymentHandler {
   private static void giveBackChange(PaymentDTO payment){
     CharacterDTO payingParty = payment.getPayingParty();
 
-    long silverPayed = getAmountPayedInSilver(payment);
+    double silverPayed = getAmountPayedInSilver(payment);
     double silverPrice = getPriceInSilver(payment);
     if ( silverPayed > silverPrice) {
       double changeAmount = silverPayed - silverPrice;
       int goldRefund = changeAmount > 10 ? (int)Math.floor(changeAmount / 10) : 0;
       changeAmount = changeAmount - (goldRefund * 10);
       int silverRefund = (int)Math.floor(changeAmount);
-      int copperRefund = changeAmount % 1 == 0 ? 0 : (int)Math.ceil((changeAmount - silverRefund) * 10);
+      int copperRefund = changeAmount % 1 == 0 ? 0 : (int)Math.round((changeAmount - silverRefund) * 10);
       payingParty.addCoins(goldRefund, Coin.GOLD_PIECE);
       payingParty.addCoins(silverRefund, Coin.SILVER_PIECE);
       payingParty.addCoins(copperRefund, Coin.COPPER_PIECE);
@@ -123,15 +156,15 @@ public class PaymentHandler {
     if(payment.getStatus() == ChangeStatus.REJECTED){
       return;
     }
-    long amountPayedInSilver = getAmountPayedInSilver(payment);
+    double amountPayedInSilver = getAmountPayedInSilver(payment);
     if(amountPayedInSilver < priceInSilver){
       payment.setStatus(ChangeStatus.REJECTED);
       payment.setStatusLabel(ChangeStatusLabel.INSUFFICIENT_FUNDS);
     }
   }
 
-  private static long getAmountPayedInSilver(PaymentDTO payment){
-      return (payment.getGold() * 10L) + payment.getSilver() + (payment.getCopper() / 10);
+  private static double getAmountPayedInSilver(PaymentDTO payment){
+      return (payment.getGold() * 10L) + payment.getSilver() + (payment.getCopper() / 10.0);
   }
 
   private static double getPriceInSilver(PaymentDTO payment) {
@@ -141,17 +174,17 @@ public class PaymentHandler {
       payment.setStatusLabel(ChangeStatusLabel.NO_ITEMS_IN_PAYMENT);
       return 0.0;
     }
-    double totalPrice = 0.0;
+    java.math.BigDecimal totalPrice = java.math.BigDecimal.ZERO;
     for (CharacterItemDTO itemBought : itemsBought) {
       if (itemBought.getCurrentPrice() != null) {
-        totalPrice += itemBought.getCurrentPrice();
+        totalPrice = totalPrice.add(java.math.BigDecimal.valueOf(itemBought.getCurrentPrice()));
       } else if (itemBought.getItem().getPrice() != null) {
-        totalPrice += itemBought.getItem().getPrice();
+        totalPrice = totalPrice.add(java.math.BigDecimal.valueOf(itemBought.getItem().getPrice()));
       } else {
         payment.setStatus(ChangeStatus.REJECTED);
         payment.setStatusLabel(ChangeStatusLabel.NO_PRICE_CALCULATED);
       }
     }
-    return totalPrice;
+    return totalPrice.doubleValue();
   }
 }

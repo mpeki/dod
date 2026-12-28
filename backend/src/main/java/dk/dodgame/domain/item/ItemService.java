@@ -38,12 +38,17 @@ public class ItemService {
     if (item == null) {
       String[] keyAndArmorType = itemKey.split("\\.");
       if(keyAndArmorType.length == 2){
-          item = repo.findByKeyAndType(ItemKey.toItemKey(keyAndArmorType[0]), ArmorType.valueOf(keyAndArmorType[1].toUpperCase()));
+          try {
+            item = repo.findByKeyAndType(ItemKey.toItemKey(keyAndArmorType[0]), ArmorType.valueOf(keyAndArmorType[1].toUpperCase()));
+          } catch (IllegalArgumentException invalidType) {
+            throw new ItemNotFoundException("Item for key: " + itemKey + " not found!");
+          }
       } else {
         throw new ItemNotFoundException("Item for key: " + itemKey + " not found!");
       }
 
     }
+    if (item == null) throw new ItemNotFoundException("Item for key: " + itemKey + " not found!");
     return modelMapper.map(item, ItemDTO.class);
   }
 

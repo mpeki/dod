@@ -1,4 +1,4 @@
-import { ChangeEvent, useCallback, useContext, useEffect, useState } from "react";
+import { ChangeEvent, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useItemService } from "../../services/item.service";
 import { Item } from "../../types/item";
 import { Box, Button, TextField } from "@mui/material";
@@ -53,6 +53,8 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
   const [itemSelected, setItemSelected] = useState<Item>();
   const [filteredItems, setFilteredItems] = useState<Item[]>([]);
   const [quantity, setQuantity] = useState(1);
+  const submitting = useRef(false);
+  const [paying, setPaying] = useState(false);
 
   const fetchItemsHandler = useCallback(async () => {
     if (availableItems) { setItems(availableItems); return; }
@@ -64,7 +66,7 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
   }, [getItemsByType, itemType, availableItems]);
 
   const doPaymentRequest = useCallback(async (paymentItem: PaymentItem, numItems: number) => {
-    if (!itemSelected || currentCharacter.id == null) {
+    if (submitting.current || !itemSelected || currentCharacter.id == null) {
       return;
     }
 
@@ -76,6 +78,8 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
     };
     const changePostData: Change = createChange(changeType, "Buy new item", itemSelected.itemKey, secondaryChange, numItems);
 
+    submitting.current = true;
+    setPaying(true);
     try {
       const response: Change = await doChange(currentCharacter.id, changePostData);
       if (response.status !== "APPROVED") {
@@ -83,11 +87,11 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
         return;
       }
 
-      await fetchCharHandler?.(currentCharacter.id);
       onConfirm();
+      await fetchCharHandler?.(currentCharacter.id);
     } catch (e) {
       showWarningSnackbar((e as Error).message);
-    }
+    } finally { submitting.current = false; setPaying(false); }
   }, [itemSelected, onConfirm, currentCharacter.id, currentCharacter.state, fetchCharHandler, doChange]);
 
   useEffect(() => {
@@ -112,7 +116,7 @@ export const BuyItem = ({ itemType, charSize, onConfirm, filtersComponent: Filte
   };
 
   return (
-      <Box component="fieldset" disabled={busy} sx={{ border: 0, m: 0, p: 0, minWidth: 0, display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
+      <Box component="fieldset" disabled={busy || paying} sx={{ border: 0, m: 0, p: 0, minWidth: 0, display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
         {FiltersComponent && <FiltersComponent items={items} setFilteredItems={setFilteredItems} t={t} />}
         <Box sx={{
           display: "grid",

@@ -1,3 +1,6 @@
+import { OtherItemsDialog } from "./OtherItemsDialog";
+import { useItemService } from "../../services/item.service";
+import type { Item } from "../../types/item";
 import { isAxiosError } from "axios";
 import { ItemActionRequest, useItemActionService } from "../../services/itemAction.service";
 import { ItemActionMenu } from "./ItemActionMenu";
@@ -12,7 +15,7 @@ import {BaseTraitValue} from "../../types/character";
 import useCharacterItems from "./useCharacterItems";
 import {useTranslation} from "react-i18next";
 import {RemoveCircleOutlined} from "@mui/icons-material";
-import React, {useContext, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import {CharacterItem} from "../../types/item";
 import {showSuccessSnackbar, showWarningSnackbar} from "../../utils/DODSnackbars";
 import {Change, createChange} from "../../types/change";
@@ -22,6 +25,9 @@ import CharacterContext from "../Character/CharacterContext";
 export const ItemsContainer = () => {
 
     const {t} = useTranslation("items");
+    const { getAllItems } = useItemService();
+    const [catalogue, setCatalogue] = useState<Item[] | null>(null);
+    const [loading, setLoading] = useState(false);
     const performAction = useItemActionService();
     const [busy, setBusy] = useState(false);
     const {doCharacterChange} = useChangeService();
@@ -32,6 +38,7 @@ export const ItemsContainer = () => {
     const [changeData, setChangeData] = useState<Change>(createChange());
 
     const {currentCharacter, fetchCharHandler} = charContext;
+    useEffect(() => { setCatalogue(null); }, [currentCharacter.id]);
     const baseTraitMap: Map<string, BaseTraitValue> = currentCharacter.baseTraits ? new Map(Object.entries(currentCharacter.baseTraits)) : new Map();
     const items = useCharacterItems(currentCharacter);
 
@@ -104,8 +111,19 @@ export const ItemsContainer = () => {
 
     return (
         <>
+            {catalogue && <OtherItemsDialog key={currentCharacter.id} catalogue={catalogue} onClose={() => setCatalogue(null)} />}
             <Stack direction="row-reverse">
-                <IconButton edge="start" aria-label="add item">
+                <IconButton edge="start" aria-label="add item" disabled={loading || busy ||
+                    !["INIT_COMPLETE", "READY_TO_PLAY"].includes(currentCharacter.state ?? "")}
+                    onClick={async () => {
+                      setLoading(true);
+                      try {
+                        const result = await getAllItems();
+                        if (!Array.isArray(result)) throw new Error(t("buy.EQUIPMENT.failed"));
+                        setCatalogue(result);
+                      } catch (error) { showWarningSnackbar((error as Error).message); }
+                      finally { setLoading(false); }
+                    }}>
                     <AddIcon/>
                 </IconButton>
             </Stack>

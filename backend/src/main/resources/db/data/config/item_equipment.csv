@@ -1,0 +1,10 @@
+item_type;id;breakable;item_key;price;weight;bep_storage
+0;0DOD351EQ0000;false;large.backpack;20;1;6
+8;0DOD351EQ0001;false;torch;1;0.5;NULL
+8;0DOD351EQ0002;false;oil.lamp;7;0.5;NULL
+8;0DOD351EQ0003;false;oil.lantern;40;1;NULL
+8;0DOD351EQ0004;false;lamp.oil;2.5;0.5;NULL
+8;0DOD351EQ0005;false;tent.canvas.two;125;5;NULL
+8;0DOD351EQ0006;false;nails.small;75;0.5;NULL
+8;0DOD351EQ0007;false;rope.half.inch;12;2;NULL
+8;0DOD351EQ0008;false;pan.iron.small;15;1;NULL
