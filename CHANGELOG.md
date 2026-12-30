@@ -1,3 +1,10 @@
+## [1.21.9](https://github.com/mpeki/dod/compare/v1.21.8...v1.21.9) (2026-12-30)
+
+
+### Bug Fixes
+
+* **security:** bump io.hypersistence:hypersistence-utils-hibernate-73 ([df255d1](https://github.com/mpeki/dod/commit/df255d15c2eb3ac428388ff6b135ccda14878d0d))
+
 ## [1.21.8](https://github.com/mpeki/dod/compare/v1.21.7...v1.21.8) (2026-12-22)
 
 
