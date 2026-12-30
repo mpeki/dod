@@ -1,80 +1,9 @@
-# [1.22.0-rc.15](https://github.com/mpeki/dod/compare/v1.22.0-rc.14...v1.22.0-rc.15) (2026-12-27)
-
-
-### Features
-
-* **DOD-758:** add missing armor and localized names ([29e5c81](https://github.com/mpeki/dod/commit/29e5c8133825017deef62917fa85e4eadea3379e))
-
-# [1.22.0-rc.14](https://github.com/mpeki/dod/compare/v1.22.0-rc.13...v1.22.0-rc.14) (2026-12-27)
-
-
-### Features
-
-* **DOD-756:** add missing rulebook weapons and localized names ([9cf1b4a](https://github.com/mpeki/dod/commit/9cf1b4ac6a1463325abe452ba0174e964c467fcd))
-
-# [1.22.0-rc.13](https://github.com/mpeki/dod/compare/v1.22.0-rc.12...v1.22.0-rc.13) (2026-12-27)
+## [1.21.9](https://github.com/mpeki/dod/compare/v1.21.8...v1.21.9) (2026-12-30)
 
 
 ### Bug Fixes
 
-* **DOD-752:** order backend Sonar resolution after Asciidoctor ([e3e940f](https://github.com/mpeki/dod/commit/e3e940fbc14bf80c7517e323f5af89760d33db99))
-
-# [1.22.0-rc.12](https://github.com/mpeki/dod/compare/v1.22.0-rc.11...v1.22.0-rc.12) (2026-12-27)
-
-
-### Bug Fixes
-
-* **DOD-752:** check local Sonar credentials before backend tests ([39a1b60](https://github.com/mpeki/dod/commit/39a1b60cd8fffa7ac4dfa5dd6a10134d2fe0abc3))
-* **DOD-752:** order backend Sonar resolution after Asciidoctor ([a554d59](https://github.com/mpeki/dod/commit/a554d59836ea23d99218b5a516b84e765a6777da))
-
-
-### Features
-
-* **DOD-752:** allow all active chars got buy ([1aafa1f](https://github.com/mpeki/dod/commit/1aafa1fce86f80eb1786eb7c675d9e85d6676d4e))
-* **DOD-752:** also allow INCAPACITATED characters to do item actions ([9e14ebb](https://github.com/mpeki/dod/commit/9e14ebbe9b4d45aae37a3d33d1d7a699d17ea4f4))
-* **DOD-752:** compact inventory actions and remove menu button outline ([9c2754a](https://github.com/mpeki/dod/commit/9c2754ac7dd6271e6da69f92d41e3f3059ab87f8))
-* **DOD-752:** docs update ([e0436fd](https://github.com/mpeki/dod/commit/e0436fde92b0e6cce77363d4fef4d6aa6b05542e))
-* **DOD-752:** export SonarCloud analysis to a local HTML report ([750031f](https://github.com/mpeki/dod/commit/750031f93bfd2085b0f1a2ab6d94357c31159b86))
-* **DOD-752:** implement potion consumption and dropping inventory items ([a06ea94](https://github.com/mpeki/dod/commit/a06ea949e83371ff76bbe85f8546dca2e6fbd046))
-* **DOD-752:** plan inventory actions and potion healing ([19df9eb](https://github.com/mpeki/dod/commit/19df9eb70a4874afeca02dfffe65ba7048bce32d))
-* **DOD-752:** recheck character state after potion healing ([afdcdb5](https://github.com/mpeki/dod/commit/afdcdb59a92aa1ce2106c575ab47bcbcdb0e39d2))
-* **DOD-752:** restrict actions to ready characters and defer targeted healing ([580f844](https://github.com/mpeki/dod/commit/580f844d6316ba1bbed40f74cfd48c4f3e6adbe0))
-* **DOD-752:** reuse BuyItem for the Alchemist and move image left ([70ebad0](https://github.com/mpeki/dod/commit/70ebad062ee6a0680b0651d7efe52563a92e7fe3))
-* **DOD-752:** scaffold character inventory actions and item menu ([bbf609a](https://github.com/mpeki/dod/commit/bbf609a8544e1fd9d5d2144ab10324323d362836))
-
-# [1.22.0-rc.11](https://github.com/mpeki/dod/compare/v1.22.0-rc.10...v1.22.0-rc.11) (2026-12-23)
-
-
-### Features
-
-* **DOD-750:** implement shared Alchemist inventory and potion purchases ([350e6cf](https://github.com/mpeki/dod/commit/350e6cf4ba0e7abcb18bf43081cf3834f4e54077))
-* **DOD-750:** isolate Alchemist startup and repair backend regression tests ([3eae1fc](https://github.com/mpeki/dod/commit/3eae1fc7450e802ba1a6dd16aade949ed896cbe4))
-* **DOD-750:** scaffold the town Alchemist and shared potion trades ([9612023](https://github.com/mpeki/dod/commit/96120230fce437eacd85569de835e5f075d58389))
-* **DOD-750:** show inventory quantities and total stack weights ([6813d12](https://github.com/mpeki/dod/commit/6813d126e2229d918689a7c0c6b217f02ee105ec))
-
-# [1.22.0-rc.10](https://github.com/mpeki/dod/compare/v1.22.0-rc.9...v1.22.0-rc.10) (2026-12-23)
-
-
-### Bug Fixes
-
-* match Barracks cards to existing image menus ([9c138d9](https://github.com/mpeki/dod/commit/9c138d9c7855e8485c67feb7af66cedbb7e7858c))
-
-# [1.22.0-rc.9](https://github.com/mpeki/dod/compare/v1.22.0-rc.8...v1.22.0-rc.9) (2026-12-23)
-
-
-### Bug Fixes
-
-* prevent character overview crash with more than ten characters ([1f68cd4](https://github.com/mpeki/dod/commit/1f68cd4ad7c01150a4d50e9d131b2ea791722a86))
-* **security:** bump org.sonarqube from 7.2.2.6593 to 7.6.0.18749 ([3cc2e02](https://github.com/mpeki/dod/commit/3cc2e021d3f8ae56c940fc9c3dc36c0efd8e2c28))
-* **security:** bump org.springframework.boot from 4.2.0 to 4.2.1 ([eb53cb4](https://github.com/mpeki/dod/commit/eb53cb4950e57a5d773422fe1584d3d6c14a7736))
-* **security:** bump org.springframework.retry:spring-retry ([91b15f2](https://github.com/mpeki/dod/commit/91b15f2cb6c552f9f9826b2cf1b798c6822acac2))
-
-
-### Features
-
-* add Barracks navigation and locations ([#734](https://github.com/mpeki/dod/issues/734)) ([c4e6a15](https://github.com/mpeki/dod/commit/c4e6a15c5c36a8dcdb201fc95a12a03c400a3e68))
-* **DOD-737:** complete the test character and remove duplicate spring-retry catalog entry blocking CI ([d1d68fc](https://github.com/mpeki/dod/commit/d1d68fcb9469d6d74a4924481ec38b6d587d9670))
-* **DOD-737:** show current and maximum total HP after duels ([16f5e55](https://github.com/mpeki/dod/commit/16f5e55a962c98a76a53fa634bc76137d681cd8b))
+* **security:** bump io.hypersistence:hypersistence-utils-hibernate-73 ([df255d1](https://github.com/mpeki/dod/commit/df255d15c2eb3ac428388ff6b135ccda14878d0d))
 
 ## [1.21.8](https://github.com/mpeki/dod/compare/v1.21.7...v1.21.8) (2026-12-22)
 
